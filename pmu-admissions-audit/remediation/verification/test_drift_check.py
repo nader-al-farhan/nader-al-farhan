@@ -46,6 +46,27 @@ class G3VerifierTest(unittest.TestCase):
         pages, errors = dc.load_pages(cfg, None, None)
         self.assertIn("portal", errors)
 
+    def test_cdn_block_is_reported_as_cdn_not_missing(self):
+        # regression 2026-11-05: Akamai answers 403 "Access Denied" to custom User-Agents
+        import io, urllib.error
+        from unittest import mock
+        err = urllib.error.HTTPError("https://pmu.edu.sa/x", 403, "Forbidden", {},
+                                     io.BytesIO(b"<H1>Access Denied</H1> errors.edgesuite.net"))
+        with mock.patch.object(dc.urllib.request, "urlopen", side_effect=err):
+            with self.assertRaises(dc.CDNBlocked):
+                dc.fetch("https://pmu.edu.sa/x")
+
+    def test_default_request_sends_no_custom_user_agent(self):
+        from unittest import mock
+        seen = {}
+        def fake(req, timeout):
+            seen["ua"] = req.get_header("User-agent")
+            raise OSError("stop")
+        with mock.patch.object(dc.urllib.request, "urlopen", side_effect=fake):
+            with self.assertRaises(OSError):
+                dc.fetch("https://pmu.edu.sa/x")
+        self.assertIsNone(seen["ua"])  # urllib then adds its own Python-urllib/3.x
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,6 +5,12 @@ Usage
   python3 drift_check.py --fixtures DIR        # offline: DIR/<page_key>.txt holds page text
   python3 drift_check.py --out report          # writes report.md and report.json
   python3 drift_check.py --rendered DIR        # text for client-rendered pages ('render' in checks.json)
+  python3 drift_check.py --user-agent UA       # override the HTTP User-Agent (default: the library's own)
+
+Note (2026-11-05): PMU's CDN (Akamai) answers 403 "Access Denied" to custom
+User-Agent strings such as "PMU-Admissions-G3-Verifier/1.0" but serves the
+library default ("Python-urllib/3.x"). The default is therefore left untouched;
+a CDN refusal is reported as such, never as a missing page.
 
 Exit code 0 = G3 PASS (no forbidden text, no contradictions, every consistency
 group has exactly one value and matches the approved canonical value if set).
@@ -17,16 +23,30 @@ import json
 import pathlib
 import re
 import sys
+import urllib.error
 import urllib.request
 
 HERE = pathlib.Path(__file__).parent
 CANONICAL = HERE.parent / "canonical" / "admissions-canonical.json"
 
 
+USER_AGENT = None  # None = urllib's own "Python-urllib/3.x"
+
+
+class CDNBlocked(Exception):
+    """The site's CDN refused the request (bot filter), so the page is unprovable."""
+
+
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "PMU-Admissions-G3-Verifier/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        raw = r.read().decode("utf-8", "replace")
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT} if USER_AGENT else {})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        body = e.read(2000).decode("utf-8", "replace")
+        if e.code == 403 and ("Access Denied" in body or "edgesuite" in body):
+            raise CDNBlocked(f"403 from site CDN (bot filter); try --user-agent or the default agent: {url}") from None
+        raise
     return html_to_text(raw)
 
 
@@ -127,7 +147,10 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--rendered", help="DIR/<page_key>.txt: headless-browser text for pages listed in checks.json 'render'")
     ap.add_argument("--config", default=str(HERE / "checks.json"))
+    ap.add_argument("--user-agent", help="HTTP User-Agent for live fetches (default: urllib's own)")
     a = ap.parse_args(argv)
+    global USER_AGENT
+    USER_AGENT = a.user_agent
     cfg = json.loads(pathlib.Path(a.config).read_text(encoding="utf-8"))
     pages, errors = load_pages(cfg, a.fixtures, a.rendered)
     issues, groups = run(cfg, pages, errors)
