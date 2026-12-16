@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محور المكتب التنفيذي</title>
+<meta name="claude:search" content="منصة تشغيل تفاعلية للمكتب التنفيذي في شركة محاماة: استقبال طلبات الخدمة بمهلة يوم عمل، فحص تعارض المصالح، المسائل والمواعيد عبر ثمانية مسارات قانونية، الاجتماعات والمحاضر، الصادر والوارد، الموافقات ومصفوفة الصلاحيات، محرك أتمتة، حماية البيانات، الفعاليات والتقارير. واجهة عربية بيضاء بخط واضح وكتلة صفراء للمؤشر الأهم، وتعمل على الجوال. Legal operations command center, executive assistant workspace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--sub:light-dark(#4a5560,#a9b3bd);
+--line:light-dark(#e3e7eb,#262d35);--soft:light-dark(#f4f6f8,#171d23);--card:light-dark(#ffffff,#141a20);
+--y:#ffd84a;--yink:#101418;--slate:light-dark(#33414e,#c6d0d9);
+--red:light-dark(#c62828,#ff7b72);--amb:light-dark(#a15c00,#f0b45a);--grn:light-dark(#1d7a46,#5fd08f);--blu:light-dark(#1f5fa8,#7fb4ff);
+--redbg:light-dark(#fdecea,#3a1b1b);--ambbg:light-dark(#fff4dc,#3a2c12);--grnbg:light-dark(#e6f5ec,#12301f);--blubg:light-dark(#e8f0fb,#14263d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.num,.k b{font-family:Manrope,"IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:44px;font-weight:600}
+button:hover{border-color:var(--slate)}
+button.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.y{background:var(--y);color:var(--yink);border-color:var(--y)}
+button.d{color:var(--red)}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:var(--blu)}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(26px,3.4vw,40px);font-weight:700}
+h2{font-size:clamp(20px,2.2vw,26px);font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:.4em 0}
+small,.mut{color:var(--sub)}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
+aside{background:var(--ink);color:var(--bg);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
+.brand i{width:38px;height:38px;border-radius:9px;background:var(--y);display:grid;place-items:center;flex:none}
+.brand b{font-size:19px;display:block;line-height:1.1}
+.brand span{font-size:13px;opacity:.7}
+nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;color:inherit;text-decoration:none;padding:9px 10px;border-radius:8px;font-size:15px;opacity:.82}
+nav a:hover{opacity:1;background:rgba(127,127,127,.18)}
+nav a.on{opacity:1;background:var(--y);color:var(--yink);font-weight:700}
+nav a em{font-style:normal;font-size:12px;background:#ff5c5c;color:#fff;border-radius:20px;padding:0 7px;min-width:22px;text-align:center}
+.side-foot{margin-top:auto;font-size:13px;opacity:.7;padding:12px 8px 0;border-top:1px solid rgba(127,127,127,.3)}
+main{min-width:0}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px max(2.5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:20}
+.top .srch{flex:1 1 220px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px;color:var(--sub);background:var(--soft);cursor:pointer;font-weight:500;justify-content:flex-start}
+.top .srch kbd{margin-inline-start:auto;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.top label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub)}
+.top select{width:auto;min-width:170px}
+.today{font-size:14px;color:var(--sub);white-space:nowrap}
+.view{padding:clamp(16px,2.5vw,32px) max(2.5vw,16px) 60px;max-width:1320px}
+.mnav{display:none}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hd p{max-width:70ch}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card>h3{margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px}
+.hero .big{background:var(--y);color:var(--yink);padding:clamp(18px,3vw,34px)}
+.hero .big .n{font:800 clamp(56px,8vw,96px)/1 Manrope,sans-serif}
+.hero .big p{font-size:17px;max-width:46ch}
+.hero .brief{padding:clamp(16px,2.4vw,28px);background:var(--card)}
+.k{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);cursor:pointer;text-align:start;display:block;width:100%}
+.k b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.k span{font-size:14px;color:var(--sub)}
+.k.r b{color:var(--red)}.k.a b{color:var(--amb)}.k.g b{color:var(--grn)}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:20px;background:var(--soft);border:1px solid var(--line);white-space:nowrap;font-weight:500}
+.t-r{background:var(--redbg);color:var(--red);border-color:transparent}
+.t-a{background:var(--ambbg);color:var(--amb);border-color:transparent}
+.t-g{background:var(--grnbg);color:var(--grn);border-color:transparent}
+.t-b{background:var(--blubg);color:var(--blu);border-color:transparent}
+.t-y{background:var(--y);color:var(--yink);border-color:transparent}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:600;color:var(--sub);font-size:13px;border-bottom:1px solid var(--line);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--slate);border-radius:6px}
+.bar .tr i.y{background:var(--y)}
+.bar b{text-align:end}
+.list{display:grid;gap:0}
+.li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .grow{flex:1}
+.li .when{font-size:13px;color:var(--sub);white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:8px;background:var(--slate)}
+.dot.r{background:var(--red)}.dot.a{background:var(--amb)}.dot.g{background:var(--grn)}.dot.b{background:var(--blu)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border-radius:20px;min-height:38px;font-weight:500}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--soft);border-radius:12px;padding:10px;min-height:200px}
+.col h3{font-size:15px;margin:2px 4px 10px;display:flex;justify-content:space-between}
+.col.over{outline:2px dashed var(--slate)}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:grab;font-size:15px}
+.tk .row{margin-top:6px;font-size:13px}
+.stp{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.stp span{flex:1 1 90px;font-size:12.5px;text-align:center;padding:5px 4px;border-radius:6px;background:var(--soft);color:var(--sub)}
+.stp span.done{background:var(--slate);color:var(--bg)}
+.stp span.cur{background:var(--y);color:var(--yink);font-weight:700}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--grn)}
+.fm{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.fm label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fm .full{grid-column:1/-1}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--sub)}
+.warn{background:var(--redbg);color:var(--red);border-radius:10px;padding:10px 14px;font-weight:600}
+.ok{background:var(--grnbg);color:var(--grn);border-radius:10px;padding:10px 14px;font-weight:600}
+.doc{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:15px;line-height:1.8;max-height:60vh;overflow:auto}
+.ov{position:fixed;inset:0;background:rgba(10,14,18,.55);display:none;z-index:50;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}
+.ov.on{display:flex}
+.dlg{background:var(--bg);color:var(--ink);border-radius:14px;width:min(760px,100%);padding:20px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg .hd{margin-bottom:12px;align-items:center}
+.pal{width:min(640px,100%);padding:0;overflow:hidden}
+.pal input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:17px}
+.pal .res{max-height:55vh;overflow:auto}
+.pal .res button{display:flex;width:100%;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;font-weight:500;background:transparent}
+.pal .res button.on,.pal .res button:hover{background:var(--soft)}
+#toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);display:grid;gap:8px;z-index:60;width:min(520px,92vw)}
+.tst{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tst button{background:transparent;color:var(--y);border-color:transparent;min-height:32px;padding:2px 8px}
+.chk{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:15px}
+.chk input{width:22px;height:22px;min-height:0;flex:none}
+.sw{position:relative;width:46px;height:26px;flex:none;min-height:0;padding:0;border-radius:13px;background:var(--line);border:0}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset .15s}
+.sw.on{background:var(--grn)}.sw.on::after{inset-inline-start:23px}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.empty{padding:28px;text-align:center;color:var(--sub);border:1px dashed var(--line);border-radius:12px}
+.disc{font-size:13px;color:var(--sub);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr)}
+aside{display:none}
+.mnav{display:flex;gap:6px;overflow-x:auto;padding:8px max(2.5vw,16px);border-bottom:1px solid var(--line);background:var(--ink);position:sticky;top:0;z-index:21}
+.mnav a{flex:none;gap:6px;color:var(--bg);text-decoration:none;padding:8px 12px;border-radius:20px;font-size:14px;opacity:.85;min-height:40px;display:flex;align-items:center}
+.mnav a.on{background:var(--y);color:var(--yink);opacity:1;font-weight:700}
+.top{position:static}
+.hero{grid-template-columns:minmax(0,1fr)}
+.today{display:none}
+}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub);font-size:13px}.stack td:empty{display:none}
+.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em}.map{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{aside,.top,.mnav,.noprint{display:none!important}.app{display:block}.view{padding:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101418" stroke-width="2.4" stroke-linecap="round"><path d="M4 18 L10 6 L14 14 L20 4"/><circle cx="20" cy="4" r="1.6" fill="#101418"/></svg></i><div><b>محور</b><span>منظومة المكتب التنفيذي</span></div></div>
+  <nav id="nav"></nav>
+  <div class="side-foot">نموذج مستقل من إعداد نادر آل فرحان. جميع البيانات افتراضية.</div>
+</aside>
+<main>
+  <div class="mnav" id="mnav"></div>
+  <div class="top">
+    <button class="srch" id="openPal" type="button">بحث أو أمر سريع… <kbd>Ctrl K</kbd></button>
+    <label for="role">الدور الحالي <select id="role"></select></label>
+    <span class="today" id="today"></span>
+  </div>
+  <div class="view" id="view"><p>جارٍ تحميل المنصة…</p></div>
+</main>
+</div>
+<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="palOv"><div class="dlg pal"><input id="palIn" placeholder="ابحث عن مسألة أو مهمة أو خطاب، أو اكتب أمرًا: مهمة: إعداد مذكرة غدًا @محامٍ أول" autocomplete="off"><div class="res" id="palRes"></div></div></div>
+<div id="toast" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+/* ========== أدوات عامة ========== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtN = n => Number(n || 0).toLocaleString('ar-SA-u-nu-latn');
+const sar = n => fmtN(n) + ' ر.س';
+const uid = p => p + Math.random().toString(36).slice(2, 8);
+const KEY = 'mihwar-eos-v1';
+
+/* ========== التواريخ (التاريخ المحلي، عطلة الجمعة والسبت) ========== */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseD = s => { const [y, m, d] = String(s).slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); };
+const todayD = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const today = () => ymd(todayD());
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return ymd(d); };
+const isWeekend = d => d.getDay() === 5 || d.getDay() === 6;
+const addBD = (s, n) => { const d = parseD(s); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); if (!isWeekend(d)) k++; } return ymd(d); };
+const nextBD = s => { const d = parseD(s); while (isWeekend(d)) d.setDate(d.getDate() + 1); return ymd(d); };
+const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+const daysLeft = s => diffDays(today(), s);
+const bdBetween = (a, b) => { let d = parseD(a), e = parseD(b), n = 0, sg = 1; if (d > e) { [d, e] = [e, d]; sg = -1; } while (d < e) { d.setDate(d.getDate() + 1); if (!isWeekend(d)) n++; } return n * sg; };
+const gFmt = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { weekday: 'short', day: 'numeric', month: 'short' });
+let hFmt; try { hFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { hFmt = null; }
+const dG = s => s ? gFmt.format(parseD(s)) : '—';
+const dH = s => { try { return hFmt ? hFmt.format(parseD(s)) : ''; } catch (e) { return ''; } };
+const nowStamp = () => { const d = new Date(); return ymd(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const relDay = s => { const n = daysLeft(s); if (n === 0) return 'اليوم'; if (n === 1) return 'غدًا'; if (n === -1) return 'أمس'; return n > 0 ? 'بعد ' + n + ' يوم' : 'متأخر ' + (-n) + ' يوم'; };
+/* تطبيع النص العربي لفحص التعارض والبحث */
+const norm = s => String(s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\b(شركة|مؤسسة|ال)\s*/g, '').replace(/\s+/g, ' ').trim();
+
+/* ========== مرجعيات الشركة المعلنة (من الموقع العام legaltracks.sa) ========== */
+const TRACKS = [
+  { id: 'leg', n: 'صياغة التشريعات والتطوير التنظيمي', s: 'التشريعات' },
+  { id: 'lit', n: 'التقاضي وحل النزاعات', s: 'التقاضي' },
+  { id: 'nat', n: 'الاستشارة للمشاريع الوطنية', s: 'المشاريع الوطنية' },
+  { id: 'gov', n: 'أطر الحوكمة واللوائح الداخلية', s: 'الحوكمة' },
+  { id: 'emp', n: 'خدمات العمل المتخصصة', s: 'العمل' },
+  { id: 'con', n: 'صياغة العقود والشراكات', s: 'العقود' },
+  { id: 'pm', n: 'إدارة المشاريع القانونية المعقدة', s: 'المشاريع القانونية' },
+  { id: 'cap', n: 'أسواق المال والصناديق والاندماجات', s: 'أسواق المال' }
+];
+const trk = id => TRACKS.find(t => t.id === id) || { n: id, s: id };
+const OFFICES = ['الرياض', 'الظهران'];
+const PEOPLE = ['الرئيس التنفيذي', 'شريك التقاضي', 'شريك الحوكمة', 'شريك أسواق المال', 'مدير فرع الظهران', 'محامٍ أول', 'مستشار قانوني', 'مسؤول الامتثال', 'السكرتير التنفيذي'];
+const PARTNER_OF = { lit: 'شريك التقاضي', emp: 'شريك التقاضي', gov: 'شريك الحوكمة', leg: 'شريك الحوكمة', nat: 'شريك الحوكمة', pm: 'شريك الحوكمة', cap: 'شريك أسواق المال', con: 'شريك أسواق المال' };
+
+/* ========== الأدوار والصلاحيات ========== */
+const ROLES = {
+  sec: { n: 'السكرتير التنفيذي', can: ['create', 'edit', 'draft', 'schedule', 'intake', 'run'] },
+  ceo: { n: 'الرئيس التنفيذي', can: ['create', 'edit', 'draft', 'schedule', 'intake', 'run', 'approve', 'approveAny', 'send', 'clear', 'close', 'config'] },
+  partner: { n: 'شريك', can: ['create', 'edit', 'draft', 'schedule', 'intake', 'run', 'approve', 'send', 'close'] },
+  comp: { n: 'مسؤول الامتثال', can: ['edit', 'run', 'clear', 'dsr', 'config'] }
+};
+const PERM_LABEL = { create: 'إنشاء السجلات', edit: 'تعديل السجلات', draft: 'صياغة المراسلات', schedule: 'جدولة الاجتماعات', intake: 'استقبال الطلبات', run: 'تشغيل الأتمتة', approve: 'اعتماد حتى حد الشريك', approveAny: 'اعتماد بلا حد', send: 'اعتماد إرسال الصادر', clear: 'تصفية تعارض المصالح', close: 'إغلاق المسائل', dsr: 'معالجة طلبات حماية البيانات', config: 'تعديل الضوابط' };
+const can = p => (ROLES[S.role] || ROLES.sec).can.includes(p) || (p === 'dsr' && S.role === 'ceo');
+
+/* ========== الحالة ========== */
+let S;
+function seed() {
+  const t = today();
+  const D = n => addDays(t, n);
+  const m = (id, title, track, office, client, opp, owner, stage, value, dls, conf = 'سري') => ({ id, title, track, office, client, opp, owner, stage, value, conf, opened: D(-40 - Math.floor(value % 30)), status: 'مفتوحة', notes: [], deadlines: dls.map(([tt, n, done]) => ({ id: uid('d'), t: tt, date: D(n), done: !!done })) });
+  return {
+    v: 1, role: 'sec', seq: { in: 41, out: 87, m: 118, ap: 23, dsr: 6 },
+    doa: [{ max: 25000, who: 'الشريك المسؤول', role: 'partner' }, { max: 100000, who: 'الشريك المسؤول + إشعار الرئيس التنفيذي', role: 'partner' }, { max: Infinity, who: 'الرئيس التنفيذي', role: 'ceo' }],
+    matters: [
+      m('M-2026-101', 'اعتراض على تقدير رسوم أراضٍ بيضاء', 'lit', 'الرياض', 'شركة الوادي العقارية', 'جهة حكومية', 'شريك التقاضي', 'الاستئناف', 2400000, [['تقديم مذكرة الاستئناف', 1], ['جلسة محكمة الاستئناف الإدارية', 6]]),
+      m('M-2026-102', 'نزاع استحواذ بين مساهمين', 'lit', 'الرياض', 'مجموعة نخبة القابضة', 'شركة أفق للاستثمار', 'شريك التقاضي', 'المرافعة', 9000000, [['جلسة المحكمة التجارية', 2], ['تقديم بينات إضافية', -1]]),
+      m('M-2026-103', 'لائحة تنفيذية لنظام قطاعي', 'leg', 'الرياض', 'هيئة تنظيمية', '', 'شريك الحوكمة', 'المسودة الثانية', 850000, [['تسليم المسودة للجنة', 9], ['ورشة أصحاب المصلحة', 15]], 'سري للغاية'),
+      m('M-2026-104', 'هيكلة مشروع تخصيص وشراكة', 'nat', 'الرياض', 'جهة حكومية خدمية', '', 'شريك الحوكمة', 'العناية الواجبة', 1600000, [['تقرير العناية الواجبة', 4], ['اجتماع لجنة المشروع', 11]]),
+      m('M-2026-105', 'مصفوفة صلاحيات ولائحة حوكمة', 'gov', 'الظهران', 'شركة الساحل الصناعية', '', 'مدير فرع الظهران', 'المراجعة', 320000, [['عرض المصفوفة على المجلس', 3, 0], ['اعتماد النسخة النهائية', 13]]),
+      m('M-2026-106', 'دعوى عمالية وإجراءات تحقيق', 'emp', 'الظهران', 'مصنع الخليج للبلاستيك', 'موظف سابق', 'مدير فرع الظهران', 'المرافعة', 180000, [['جلسة الهيئة العمالية', 0], ['مذكرة الرد', 5]]),
+      m('M-2026-107', 'اتفاقية توريد ثنائية اللغة', 'con', 'الظهران', 'شركة طاقة الشرق', 'مورد دولي', 'محامٍ أول', 'التفاوض', 140000, [['ملاحظات الطرف الآخر', 2, 1], ['جولة تفاوض', 7]]),
+      m('M-2026-108', 'تأسيس صندوق استثمار عقاري', 'cap', 'الرياض', 'شركة مدار المالية', '', 'شريك أسواق المال', 'الملف النظامي', 2100000, [['رفع الملف للهيئة', 8], ['اعتماد الشروط والأحكام', 20]]),
+      m('M-2026-109', 'برنامج امتثال لنظام حماية البيانات', 'pm', 'الرياض', 'مؤسسة سوق مالية', '', 'شريك الحوكمة', 'التنفيذ', 600000, [['سجل أنشطة المعالجة', -3], ['تدريب الموظفين', 10]]),
+      m('M-2026-110', 'إطار حوكمة الذكاء الاصطناعي', 'gov', 'الرياض', 'مؤسسة سوق مالية', '', 'شريك الحوكمة', 'المسودة الأولى', 540000, [['مسودة السياسة', 6], ['جلسة مراجعة المخاطر', 12]]),
+      m('M-2026-111', 'تصفية تركة وأموال مشتركة', 'lit', 'الظهران', 'ورثة آل سالم', '', 'مدير فرع الظهران', 'الحصر', 3300000, [['حصر الأصول', 1, 1], ['جلسة القسمة', 1, 1]]),
+      m('M-2026-112', 'اندماج شركتين تقنيتين', 'cap', 'الرياض', 'شركة سحابة الخليج', 'شركة نبض التقنية', 'شريك أسواق المال', 'العناية الواجبة', 5200000, [['قائمة طلب المستندات', 3], ['مسودة اتفاقية الاندماج', 18]]),
+      m('M-2026-113', 'قوالب عقود موحدة للمشتريات', 'con', 'الرياض', 'شركة الوادي العقارية', '', 'مستشار قانوني', 'الصياغة', 95000, [['تسليم القوالب', 12]]),
+      m('M-2026-114', 'إدارة مشروع قانوني متعدد الأطراف', 'pm', 'الظهران', 'تحالف مقاولات الشرقية', '', 'محامٍ أول', 'التخطيط', 410000, [['خطة العمل المعتمدة', 5], ['اجتماع الأطراف', 9]])
+    ],
+    intake: [
+      { id: 'IN-0041', received: D(-2), client: 'شركة أفق للاستثمار', ctype: 'شركة', opp: 'مجموعة نخبة القابضة', track: 'lit', office: 'الرياض', subject: 'طلب تمثيل في نزاع مساهمين', channel: 'نموذج الموقع', stage: 0, conflict: null, kyc: {}, fee: 0, owner: 'السكرتير التنفيذي', replied: false },
+      { id: 'IN-0040', received: D(0), client: 'شركة رواد التعليم', ctype: 'شركة', opp: '', track: 'emp', office: 'الظهران', subject: 'مراجعة لائحة تنظيم العمل والسعودة', channel: 'واتساب', stage: 2, conflict: { st: 'clear', by: 'مسؤول الامتثال', at: D(0) }, kyc: { cr: true, id: true, auth: false }, fee: 0, owner: 'مدير فرع الظهران', replied: true },
+      { id: 'IN-0039', received: D(-1), client: 'جمعية بر خيرية', ctype: 'غير ربحي', opp: '', track: 'gov', office: 'الرياض', subject: 'إعداد لائحة حوكمة ووقف', channel: 'هاتف', stage: 3, conflict: { st: 'clear', by: 'مسؤول الامتثال', at: D(-1) }, kyc: { cr: true, id: true, auth: true }, fee: 75000, owner: 'شريك الحوكمة', replied: true },
+      { id: 'IN-0038', received: D(-3), client: 'مستثمر فرد', ctype: 'فرد', opp: 'شركة الوادي العقارية', track: 'lit', office: 'الرياض', subject: 'مطالبة مالية عقارية', channel: 'نموذج الموقع', stage: 1, conflict: null, kyc: {}, fee: 0, owner: 'السكرتير التنفيذي', replied: false }
+    ],
+    meetings: [
+      { id: uid('mt'), title: 'اجتماع الشركاء الأسبوعي', date: D(1), time: '09:30', dur: 60, place: 'الرياض — قاعة الاجتماعات', att: 'الرئيس التنفيذي، الشركاء', agenda: ['مستجدات المسائل الحرجة', 'طلبات الخدمة الجديدة', 'الموافقات المعلقة'], minutes: '', done: false },
+      { id: uid('mt'), title: 'متابعة مشروع التخصيص مع العميل', date: D(0), time: '13:00', dur: 45, place: 'عن بعد', att: 'شريك الحوكمة، مستشار قانوني', agenda: [], minutes: '', done: false },
+      { id: uid('mt'), title: 'لجنة فرع الظهران', date: D(3), time: '11:00', dur: 60, place: 'الظهران — برج الخالدي', att: 'مدير فرع الظهران، الفريق', agenda: ['عبء العمل', 'الجلسات القادمة'], minutes: '', done: false },
+      { id: uid('mt'), title: 'مراجعة الامتثال الشهرية', date: D(-2), time: '10:00', dur: 60, place: 'الرياض', att: 'مسؤول الامتثال، الرئيس التنفيذي', agenda: ['طلبات أصحاب البيانات', 'سجل التدقيق'], minutes: 'قرار: اعتماد تحديث سياسة الاحتفاظ بالبيانات\nإجراء: تحديث سجل أنشطة المعالجة @مسؤول الامتثال بتاريخ ' + D(4), done: true }
+    ],
+    corr: [
+      { id: uid('c'), dir: 'in', ref: 'و-2026-0039', date: D(-4), party: 'المحكمة التجارية', subject: 'إشعار بموعد جلسة', matter: 'M-2026-102', status: 'مسجل', due: addBD(D(-4), 3), replied: false },
+      { id: uid('c'), dir: 'in', ref: 'و-2026-0040', date: D(-1), party: 'شركة طاقة الشرق', subject: 'ملاحظات على مسودة الاتفاقية', matter: 'M-2026-107', status: 'مسجل', due: addBD(D(-1), 3), replied: false },
+      { id: uid('c'), dir: 'out', ref: 'ص-2026-0086', date: D(-2), party: 'جمعية بر خيرية', subject: 'عرض أتعاب', matter: '', status: 'بانتظار الاعتماد', body: '' },
+      { id: uid('c'), dir: 'out', ref: 'ص-2026-0085', date: D(-5), party: 'شركة الساحل الصناعية', subject: 'تسليم مسودة المصفوفة', matter: 'M-2026-105', status: 'مُرسل', body: '' }
+    ],
+    approvals: [
+      { id: 'AP-021', type: 'عرض أتعاب', subject: 'عرض أتعاب — جمعية بر خيرية', amount: 75000, req: 'شريك الحوكمة', date: D(-4), status: 'معلق', reason: '' },
+      { id: 'AP-022', type: 'مصروف', subject: 'رسوم ترجمة معتمدة — اتفاقية التوريد', amount: 8500, req: 'محامٍ أول', date: D(-1), status: 'معلق', reason: '' },
+      { id: 'AP-023', type: 'خطاب تكليف', subject: 'خطاب تكليف — اندماج شركتين تقنيتين', amount: 480000, req: 'شريك أسواق المال', date: D(-2), status: 'معلق', reason: '' },
+      { id: 'AP-020', type: 'نشر محتوى', subject: 'مقال: سبع مسائل عملية في حماية البيانات', amount: 0, req: 'مستشار قانوني', date: D(-6), status: 'معتمد', reason: '', by: 'شريك الحوكمة' }
+    ],
+    tasks: [
+      { id: uid('t'), title: 'تجهيز ملف جلسة الهيئة العمالية', owner: 'محامٍ أول', due: D(0), col: 1, matter: 'M-2026-106', src: 'يدوي' },
+      { id: uid('t'), title: 'تحديث سجل أنشطة المعالجة', owner: 'مسؤول الامتثال', due: D(4), col: 1, matter: 'M-2026-109', src: 'محضر اجتماع' },
+      { id: uid('t'), title: 'إعداد عرض الربع للشركاء', owner: 'السكرتير التنفيذي', due: D(5), col: 0, matter: '', src: 'يدوي' },
+      { id: uid('t'), title: 'استكمال وثائق اعرف عميلك — رواد التعليم', owner: 'السكرتير التنفيذي', due: D(1), col: 2, matter: '', src: 'استقبال' },
+      { id: uid('t'), title: 'مراجعة ترجمة الاتفاقية', owner: 'مستشار قانوني', due: D(-1), col: 1, matter: 'M-2026-107', src: 'يدوي' },
+      { id: uid('t'), title: 'أرشفة ملف التسوية المنتهية', owner: 'السكرتير التنفيذي', due: D(-3), col: 3, matter: '', src: 'يدوي' }
+    ],
+    dsr: [
+      { id: 'DSR-006', type: 'حق الوصول', subject: 'عميل سابق', received: D(-24), verified: true, status: 'قيد المعالجة' },
+      { id: 'DSR-005', type: 'حق التصحيح', subject: 'متقدم لوظيفة', received: D(-9), verified: false, status: 'بانتظار التحقق' },
+      { id: 'DSR-004', type: 'حق الإتلاف', subject: 'مشترك في النشرة', received: D(-40), verified: true, status: 'مغلق' }
+    ],
+    events: [
+      { id: uid('e'), title: 'لقاء مفتوح حول رسوم الأراضي البيضاء', date: D(10), place: 'الرياض — قاعة فعاليات', kind: 'لقاء مفتوح', track: 'lit', checks: { hall: true, invite: true, speakers: true, live: false, material: false, follow: false } },
+      { id: uid('e'), title: 'ورشة مراحل إعداد الأنظمة واللوائح', date: D(24), place: 'مقر الجهة المستضيفة', kind: 'ورشة عمل', track: 'leg', checks: { hall: true, invite: false, speakers: true, live: false, material: false, follow: false } }
+    ],
+    content: [
+      { id: uid('a'), title: 'قراءة في ضريبة القيمة المضافة على العقار', track: 'cap', stage: 3, owner: 'شريك أسواق المال', date: D(-10) },
+      { id: uid('a'), title: 'الحوكمة الرقمية — العدد الفصلي القادم', track: 'gov', stage: 1, owner: 'شريك الحوكمة', date: D(14) },
+      { id: uid('a'), title: 'دليل سريع لنزاعات الشركاء', track: 'lit', stage: 0, owner: 'محامٍ أول', date: D(21) }
+    ],
+    kb: [
+      { id: uid('k'), title: 'إجراء استقبال طلب الخدمة وفحص التعارض', owner: 'مسؤول الامتثال', source: 'دليل العمليات الداخلي', review: D(40) },
+      { id: uid('k'), title: 'قالب خطاب التكليف الثنائي اللغة', owner: 'شريك أسواق المال', source: 'مكتبة القوالب', review: D(-5) },
+      { id: uid('k'), title: 'حساب المهل النظامية وأيام العمل', owner: 'السكرتير التنفيذي', source: 'الأنظمة المنشورة رسميًا', review: D(70) }
+    ],
+    rules: {}, fired: {}, notifs: [], audit: [], undo: null
+  };
+}
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && o.v === 1) { o.doa.forEach(x => { if (x.max === null) x.max = Infinity; }); return o; } } } catch (e) { }
+  return seed();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S, (k, v) => v === Infinity ? null : v)); } catch (e) { } }
+function snap() { S.undo = JSON.stringify(Object.assign({}, S, { undo: null }), (k, v) => v === Infinity ? null : v); }
+function undo() {
+  if (!S.undo) return toast('لا يوجد إجراء للتراجع عنه');
+  const o = JSON.parse(S.undo); o.doa.forEach(x => { if (x.max === null) x.max = Infinity; }); o.undo = null;
+  S = o; log('تراجع عن آخر إجراء', '—'); save(); render(); toast('تم التراجع');
+}
+function log(action, ref, ok = true, note = '') { S.audit.unshift({ at: nowStamp(), who: ROLES[S.role].n, action, ref, ok, note }); if (S.audit.length > 400) S.audit.length = 400; }
+function notify(text, lvl = 'a', to = '', ref = '') { S.notifs.unshift({ id: uid('n'), at: nowStamp(), text, lvl, to, ref, read: false }); if (S.notifs.length > 200) S.notifs.length = 200; }
+function deny(what) { log(what, '—', false, 'رفض بسبب الصلاحية'); save(); toast('غير مسموح لدور «' + ROLES[S.role].n + '»: ' + what); return false; }
+function guard(p, what) { return can(p) ? true : deny(what); }
+
+/* ========== حسابات مشتركة ========== */
+const allDeadlines = () => S.matters.filter(m => m.status === 'مفتوحة').flatMap(m => m.deadlines.filter(d => !d.done).map(d => ({ ...d, m })));
+const dlClass = s => { const n = daysLeft(s); return n < 0 ? 'r' : n <= 2 ? 'r' : n <= 7 ? 'a' : 'g'; };
+const dlLabel = s => { const n = daysLeft(s); return n < 0 ? 'متأخر' : n <= 2 ? 'خلال 48 ساعة' : n <= 7 ? 'خلال 7 أيام' : 'لاحق'; };
+function risk(m) {
+  if (m.status !== 'مفتوحة') return 0;
+  let r = 0; const open = m.deadlines.filter(d => !d.done);
+  open.forEach(d => { const n = daysLeft(d.date); r += n < 0 ? 40 : n <= 2 ? 25 : n <= 7 ? 10 : 2; });
+  r += m.value >= 5e6 ? 20 : m.value >= 1e6 ? 12 : m.value >= 3e5 ? 6 : 2;
+  if (m.conf === 'سري للغاية') r += 5;
+  return Math.min(100, r);
+}
+const riskTag = r => r >= 50 ? '<span class="tag t-r">مرتفع ' + r + '</span>' : r >= 25 ? '<span class="tag t-a">متوسط ' + r + '</span>' : '<span class="tag t-g">منخفض ' + r + '</span>';
+const intakeDue = i => addBD(i.received, 1);
+const intakeLate = i => !i.replied && daysLeft(intakeDue(i)) < 0;
+const dsrDue = d => addDays(d.received, 30);
+const approver = a => { const tier = S.doa.find(x => a.amount <= x.max) || S.doa[S.doa.length - 1]; return tier; };
+const myApprovals = () => S.approvals.filter(a => a.status === 'معلق' && canApprove(a, true));
+function canApprove(a, silent) {
+  if (can('approveAny')) return true;
+  if (!can('approve')) return false;
+  return approver(a).role === 'partner';
+}
+const overdueTasks = () => S.tasks.filter(t => t.col !== 3 && t.due && daysLeft(t.due) < 0);
+const findMatter = id => S.matters.find(m => m.id === id);
+/* ========== الهيكل: التنقل والحوارات والتنبيهات ========== */
+const VIEWS = [
+  ['dash', 'الإحاطة التنفيذية'], ['intake', 'استقبال الطلبات'], ['matters', 'المسائل والمواعيد'], ['agenda', 'الاجتماعات والمحاضر'],
+  ['corr', 'الصادر والوارد'], ['approvals', 'الموافقات والصلاحيات'], ['tasks', 'المهام والمتابعة'], ['auto', 'محرك الأتمتة'],
+  ['gov', 'الحوكمة وحماية البيانات'], ['events', 'الفعاليات والمحتوى'], ['reports', 'التقارير'], ['plan', 'القيمة وخطة 90 يومًا']
+];
+let cur = 'dash', sub = {};
+function badge(v) {
+  if (v === 'intake') return S.intake.filter(i => i.stage < 5 && intakeLate(i)).length;
+  if (v === 'matters') return allDeadlines().filter(d => daysLeft(d.date) <= 2).length;
+  if (v === 'approvals') return myApprovals().length;
+  if (v === 'tasks') return overdueTasks().length;
+  if (v === 'auto') return S.notifs.filter(n => !n.read).length;
+  if (v === 'corr') return S.corr.filter(c => c.dir === 'in' && !c.replied && daysLeft(c.due) < 0).length + S.corr.filter(c => c.status === 'بانتظار الاعتماد').length;
+  return 0;
+}
+function renderNav() {
+  const h = VIEWS.map(([id, n]) => { const b = badge(id); return `<a href="#${id}" class="${id === cur ? 'on' : ''}">${n}${b ? `<em>${b}</em>` : ''}</a>`; }).join('');
+  $('#nav').innerHTML = h; $('#mnav').innerHTML = h;
+  const a = $('#mnav a.on'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function render() {
+  renderNav();
+  $('#role').value = S.role;
+  const fn = { dash: vDash, intake: vIntake, matters: vMatters, agenda: vAgenda, corr: vCorr, approvals: vApprovals, tasks: vTasks, auto: vAuto, gov: vGov, events: vEvents, reports: vReports, plan: vPlan }[cur] || vDash;
+  $('#view').innerHTML = fn() + `<p class="disc">نموذج تشغيلي مستقل من إعداد نادر آل فرحان، موجّه للنقاش مع مسارات قانونية، وليس منتجًا رسميًا للشركة. جميع الأسماء والمسائل والمبالغ افتراضية، والبيانات تبقى في هذا المتصفح فقط.</p>`;
+  after[cur] && after[cur]();
+}
+const after = {};
+let pend = null;
+function runPend() { if (pend) { const f = pend; pend = null; f(); } }
+function go(v, s, then) { if (s) sub[v] = Object.assign(sub[v] || {}, s); pend = then || null; if (location.hash !== '#' + v) location.hash = v; else { cur = v; render(); runPend(); } }
+function commit(msg) { save(); render(); if (msg) toast(msg, true); }
+function toast(msg, withUndo) {
+  const d = document.createElement('div'); d.className = 'tst';
+  d.innerHTML = `<span>${esc(msg)}</span>${withUndo && S.undo ? '<button type="button">تراجع</button>' : ''}`;
+  const b = d.querySelector('button'); if (b) b.onclick = () => { d.remove(); undo(); };
+  $('#toast').appendChild(d); setTimeout(() => d.remove(), 4800);
+}
+function dlg(html, onBind) { $('#dlg').innerHTML = html; $('#ov').classList.add('on'); onBind && onBind($('#dlg')); const f = $('#dlg input,#dlg select,#dlg textarea'); f && f.focus(); }
+function closeDlg() { $('#ov').classList.remove('on'); }
+const dlgHead = t => `<div class="hd"><h2>${t}</h2><button type="button" class="sm" data-close>إغلاق</button></div>`;
+async function copyText(t) { try { await navigator.clipboard.writeText(t); toast('تم النسخ'); } catch (e) { dlg(dlgHead('انسخ النص') + `<textarea style="min-height:300px">${esc(t)}</textarea>`); } }
+const opt = (arr, sel) => arr.map(x => { const [v, n] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(n)}</option>`; }).join('');
+const trackOpts = sel => opt(TRACKS.map(t => [t.id, t.n]), sel);
+const matterOpts = sel => '<option value="">— بدون —</option>' + opt(S.matters.filter(m => m.status === 'مفتوحة').map(m => [m.id, m.id + ' · ' + m.title]), sel);
+const formData = f => Object.fromEntries(new FormData(f).entries());
+
+/* ========== 1) الإحاطة التنفيذية ========== */
+function vDash() {
+  const dls = allDeadlines().sort((a, b) => a.date.localeCompare(b.date));
+  const crit = dls.filter(d => daysLeft(d.date) <= 2);
+  const week = dls.filter(d => daysLeft(d.date) >= 0 && daysLeft(d.date) <= 7);
+  const late = dls.filter(d => daysLeft(d.date) < 0);
+  const open = S.matters.filter(m => m.status === 'مفتوحة');
+  const tMeet = S.meetings.filter(m => m.date === today()).sort((a, b) => a.time.localeCompare(b.time));
+  const pendAp = S.approvals.filter(a => a.status === 'معلق');
+  const lateIn = S.intake.filter(i => i.stage < 5 && intakeLate(i));
+  const slaBase = S.intake.filter(i => i.replied || intakeLate(i));
+  const sla = slaBase.length ? Math.round(100 * S.intake.filter(i => i.replied).length / slaBase.length) : 100;
+  const maxT = Math.max(1, ...TRACKS.map(t => open.filter(m => m.track === t.id).length));
+  const top = [...open].sort((a, b) => risk(b) - risk(a)).slice(0, 5);
+  const brief = [
+    ...tMeet.map(m => ['b', `اجتماع ${m.time}: ${m.title}`, m.place, 'agenda']),
+    ...crit.map(d => [daysLeft(d.date) < 0 ? 'r' : 'r', `${d.t} — ${d.m.title}`, relDay(d.date) + ' · ' + d.m.owner, 'matters']),
+    ...lateIn.map(i => ['r', `طلب خدمة تجاوز مهلة يوم العمل: ${i.client}`, i.id, 'intake']),
+    ...myApprovals().map(a => ['a', `بانتظار اعتمادك: ${a.subject}`, a.amount ? sar(a.amount) : '', 'approvals'])
+  ].slice(0, 6);
+  const unread = S.notifs.filter(n => !n.read).slice(0, 5);
+  return `
+  <div class="hd"><div><h1>صباح الخير، هذه إحاطة اليوم</h1><p class="mut">${dG(today())} · ${dH(today())} · الدور: ${ROLES[S.role].n}</p></div>
+  <div class="row noprint"><button type="button" class="y" data-act="quick">إضافة سريعة</button><button type="button" data-act="copyBrief">نسخ الإحاطة</button></div></div>
+  <section class="hero">
+    <div class="big"><div class="n num">${crit.length}</div><h2>مواعيد حرجة خلال 48 ساعة أو متأخرة</h2>
+      <p>${late.length} متأخر، و${week.length} موعدًا خلال سبعة أيام عبر ${new Set(week.map(d => d.m.track)).size} مسارات. يتولى محرك الأتمتة التصعيد للشريك المسؤول دون تكرار.</p>
+      <div class="row" style="margin-top:14px"><button type="button" class="p" data-go="matters" data-sub="dl">فتح لوحة المواعيد</button><button type="button" data-act="runRules">تشغيل المحرك الآن</button></div></div>
+    <div class="brief"><h3 style="margin-bottom:6px">جدول اليوم وأولوياته</h3><div class="list">
+      ${brief.length ? brief.map(([c, t, s, v]) => `<div class="li"><span class="dot ${c}"></span><div class="grow"><a href="#${v}">${esc(t)}</a><br><small>${esc(s)}</small></div></div>`).join('') : '<div class="empty">لا أولويات عاجلة اليوم</div>'}
+    </div></div>
+  </section>
+  <div class="grid g4" style="margin-bottom:16px">
+    <button type="button" class="k" data-go="matters"><b class="num">${open.length}</b><span>مسألة مفتوحة في ${new Set(open.map(m => m.track)).size} مسارات</span></button>
+    <button type="button" class="k ${lateIn.length ? 'r' : 'g'}" data-go="intake"><b class="num">${sla}%</b><span>الالتزام بالرد خلال يوم عمل</span></button>
+    <button type="button" class="k ${pendAp.length ? 'a' : 'g'}" data-go="approvals"><b class="num">${pendAp.length}</b><span>موافقات معلقة · ${sar(pendAp.reduce((s, a) => s + a.amount, 0))}</span></button>
+    <button type="button" class="k ${overdueTasks().length ? 'r' : 'g'}" data-go="tasks"><b class="num">${overdueTasks().length}</b><span>مهام متأخرة من ${S.tasks.filter(t => t.col !== 3).length} مفتوحة</span></button>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>المسائل المفتوحة حسب المسار <small>الرياض / الظهران</small></h3><div class="bars">
+      ${TRACKS.map(t => { const ms = open.filter(m => m.track === t.id); const r = ms.filter(m => m.office === 'الرياض').length; return `<a class="bar" href="#matters" data-track="${t.id}" style="color:inherit;text-decoration:none"><span>${t.s}</span><span class="tr"><i class="${ms.some(m => risk(m) >= 50) ? 'y' : ''}" style="width:${100 * ms.length / maxT}%"></i></span><b class="num">${ms.length}</b></a><small style="margin-top:-6px;padding-inline-start:0">${r} الرياض · ${ms.length - r} الظهران</small>`; }).join('')}
+    </div><p class="mut" style="font-size:13px;margin-top:10px">الشريط الأصفر: مسار فيه مسألة عالية المخاطر.</p></div>
+    <div class="card"><h3>أعلى المسائل مخاطرةً <a href="#matters" style="font-size:14px">الكل</a></h3>
+      <div class="scroll"><table><thead><tr><th>المسألة</th><th>المسار</th><th>المخاطر</th></tr></thead><tbody>
+      ${top.map(m => `<tr class="click" data-matter="${m.id}"><td>${esc(m.title)}<br><small>${m.id} · ${esc(m.owner)}</small></td><td>${trk(m.track).s}</td><td>${riskTag(risk(m))}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="mut" style="font-size:13px">درجة المخاطر معلنة: قرب المواعيد وتأخرها + قيمة المسألة + درجة السرية.</p></div>
+    <div class="card"><h3>آخر تنبيهات المحرك <a href="#auto" style="font-size:14px">صندوق التنبيهات</a></h3><div class="list">
+      ${unread.length ? unread.map(n => `<div class="li"><span class="dot ${n.lvl}"></span><div class="grow">${esc(n.text)}<br><small>${esc(n.to)} · ${n.at}</small></div></div>`).join('') : '<div class="empty">لا تنبيهات غير مقروءة</div>'}
+    </div></div>
+    <div class="card"><h3>المكتبان</h3><div class="grid" style="grid-template-columns:1fr 1fr">
+      ${OFFICES.map(o => { const ms = open.filter(m => m.office === o); const dd = dls.filter(d => d.m.office === o && daysLeft(d.date) <= 7).length; return `<div><h3>${o}</h3><p><b class="num" style="font-size:28px">${ms.length}</b> مسألة</p><p class="mut">${dd} موعد خلال أسبوع<br>${S.meetings.filter(m => m.date >= today() && m.place.includes(o)).length} اجتماع قادم</p></div>`; }).join('')}
+    </div></div>
+  </div>`;
+}
+function briefText() {
+  const dls = allDeadlines().filter(d => daysLeft(d.date) <= 7).sort((a, b) => a.date.localeCompare(b.date));
+  const L = [`إحاطة المكتب التنفيذي — ${dG(today())} (${dH(today())})`, ''];
+  L.push('اجتماعات اليوم:'); S.meetings.filter(m => m.date === today()).forEach(m => L.push(`• ${m.time} ${m.title} — ${m.place}`));
+  L.push('', 'المواعيد خلال 7 أيام:'); dls.forEach(d => L.push(`• ${dG(d.date)} | ${d.t} | ${d.m.title} | ${d.m.owner} | ${dlLabel(d.date)}`));
+  L.push('', 'موافقات معلقة:'); S.approvals.filter(a => a.status === 'معلق').forEach(a => L.push(`• ${a.subject} — ${a.amount ? sar(a.amount) : 'بدون مبلغ'} — المعتمد: ${approver(a).who}`));
+  L.push('', 'طلبات خدمة جديدة:'); S.intake.filter(i => i.stage < 5).forEach(i => L.push(`• ${i.id} ${i.client} — ${trk(i.track).s} — ${i.replied ? 'تم الرد' : 'الرد مستحق ' + dG(intakeDue(i))}`));
+  return L.join('\n');
+}
+
+/* ========== 2) استقبال الطلبات ========== */
+const IN_STAGES = ['تسجيل الطلب', 'فحص التعارض', 'اعرف عميلك', 'عرض الأتعاب', 'خطاب التكليف', 'تحويل لمسألة'];
+const KYC = [['cr', 'السجل التجاري أو الهوية'], ['id', 'هوية المفوض بالتوقيع'], ['auth', 'التفويض أو الوكالة']];
+function conflictScan(i) {
+  const c = norm(i.client), o = norm(i.opp), hits = [];
+  S.matters.forEach(m => {
+    if (o && norm(m.client) === o) hits.push(`الطرف المقابل «${i.opp}» عميل قائم في ${m.id}`);
+    if (c && m.opp && norm(m.opp) === c) hits.push(`مقدم الطلب «${i.client}» طرف مقابل في ${m.id}`);
+  });
+  S.intake.forEach(x => { if (x.id !== i.id && o && norm(x.client) === o) hits.push(`الطرف المقابل مقدم طلب آخر ${x.id}`); });
+  return hits;
+}
+function vIntake() {
+  const f = sub.intake?.f || 'open';
+  const list = S.intake.filter(i => f === 'all' ? true : f === 'done' ? i.stage >= 5 : i.stage < 5);
+  return `<div class="hd"><div><h1>استقبال طلبات الخدمة</h1><p class="mut">مسار موحد من الطلب إلى المسألة: رد خلال يوم عمل كما تلتزم الشركة، ثم فحص تعارض المصالح، فـ«اعرف عميلك»، فعرض الأتعاب قبل بدء العمل، فخطاب التكليف.</p></div>
+  <button type="button" class="y" data-act="newIntake">طلب خدمة جديد</button></div>
+  <div class="tabs">${[['open', 'قيد المعالجة'], ['done', 'محوّلة'], ['all', 'الكل']].map(([k, n]) => `<button type="button" class="${f === k ? 'on' : ''}" data-sub="intake" data-k="f" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="grid g2">${list.length ? list.map(i => intakeCard(i)).join('') : '<div class="empty">لا طلبات في هذا التصنيف</div>'}</div>`;
+}
+function intakeCard(i) {
+  const due = intakeDue(i), late = intakeLate(i), hits = conflictScan(i);
+  const kycOk = KYC.every(([k]) => i.kyc[k]);
+  let act = '';
+  if (i.stage === 0) act = `<button type="button" class="p" data-in="reply" data-id="${i.id}" ${i.replied ? 'disabled' : ''}>تسجيل الرد الأولي</button><button type="button" data-in="next" data-id="${i.id}">إحالة لفحص التعارض</button>`;
+  if (i.stage === 1) act = hits.length ? `<div class="warn" style="width:100%">تعارض محتمل:<br>${hits.map(esc).join('<br>')}</div><button type="button" data-in="clear" data-id="${i.id}">تصفية بقرار موثق</button><button type="button" class="d" data-in="decline" data-id="${i.id}">اعتذار عن الطلب</button>` : `<div class="ok" style="width:100%">لا تعارض في السجل الحالي</div><button type="button" class="p" data-in="clear" data-id="${i.id}">اعتماد نتيجة الفحص</button>`;
+  if (i.stage === 2) act = KYC.map(([k, n]) => `<label class="chk"><input type="checkbox" data-kyc="${k}" data-id="${i.id}" ${i.kyc[k] ? 'checked' : ''}>${n}</label>`).join('') + `<button type="button" class="p" data-in="next" data-id="${i.id}" ${kycOk ? '' : 'disabled'}>اكتمل التحقق</button>`;
+  if (i.stage === 3) act = i.fee ? `<span class="tag t-b">عرض الأتعاب ${sar(i.fee)}</span> <span class="tag">${feeStatus(i)}</span><button type="button" data-in="next" data-id="${i.id}" ${feeStatus(i) === 'معتمد' ? '' : 'disabled'}>إعداد خطاب التكليف</button>` : `<button type="button" class="p" data-in="fee" data-id="${i.id}">إعداد عرض الأتعاب ورفعه للاعتماد</button>`;
+  if (i.stage === 4) act = `<button type="button" data-in="letter" data-id="${i.id}">معاينة خطاب التكليف</button><button type="button" class="p" data-in="convert" data-id="${i.id}">توقيع العميل وفتح المسألة</button>`;
+  if (i.stage >= 5) act = i.stage === 6 ? '<span class="tag t-r">معتذر عنه</span>' : `<span class="tag t-g">حُوّل إلى ${esc(i.matter || '')}</span>`;
+  return `<div class="card"><h3><span>${esc(i.client)} <small>${i.id}</small></span>${i.stage < 5 ? (i.replied ? '<span class="tag t-g">تم الرد</span>' : late ? '<span class="tag t-r">تجاوز مهلة الرد</span>' : `<span class="tag t-a">الرد قبل ${dG(due)}</span>`) : ''}</h3>
+  <p>${esc(i.subject)}</p><p class="mut" style="font-size:14px">${trk(i.track).n} · ${i.office} · ${esc(i.ctype)} · ورد عبر ${esc(i.channel)} في ${dG(i.received)}${i.opp ? ' · الطرف المقابل: ' + esc(i.opp) : ''}</p>
+  <div class="stp">${IN_STAGES.map((s, k) => `<span class="${k < Math.min(i.stage, 5) ? 'done' : k === i.stage ? 'cur' : ''}">${s}</span>`).join('')}</div>
+  ${i.conflict ? `<p style="font-size:13.5px" class="mut">نتيجة التعارض: ${i.conflict.st === 'clear' ? 'مصفّى' : 'تعارض'} — ${esc(i.conflict.by)} ${i.conflict.note ? '— ' + esc(i.conflict.note) : ''}</p>` : ''}
+  <div class="row">${act}</div></div>`;
+}
+const feeStatus = i => { const a = S.approvals.find(x => x.src === i.id); return a ? a.status : 'غير مرفوع'; };
+function intakeAct(kind, id) {
+  const i = S.intake.find(x => x.id === id); if (!i) return;
+  if (kind === 'reply') { if (!guard('intake', 'تسجيل الرد على طلب خدمة')) return; snap(); i.replied = true; i.repliedAt = nowStamp(); log('رد أولي على طلب خدمة', id); return commit('سُجّل الرد الأولي ضمن المهلة' + (intakeLate(i) ? '' : '')); }
+  if (kind === 'next') { if (!guard('intake', 'نقل طلب خدمة')) return; if (i.stage === 0 && !i.replied) return toast('سجّل الرد الأولي أولًا: الشركة تلتزم بالرد خلال يوم عمل'); snap(); i.stage++; log('نقل طلب خدمة إلى: ' + IN_STAGES[i.stage], id); return commit('انتقل الطلب إلى: ' + IN_STAGES[i.stage]); }
+  if (kind === 'clear') {
+    if (!can('clear')) { notify(`طلب تصفية تعارض للطلب ${id} بانتظار مسؤول الامتثال`, 'a', 'مسؤول الامتثال', id); return deny('تصفية تعارض المصالح (أُرسل إشعار لمسؤول الامتثال)'); }
+    const hits = conflictScan(i);
+    return dlg(dlgHead('قرار فحص التعارض — ' + esc(i.id)) + `<form id="fClear" class="fm"><p class="full">${hits.length ? '<span class="warn">' + hits.map(esc).join('<br>') + '</span>' : 'لا تعارض في السجل.'}</p>
+      <label class="full">مسوّغ القرار (إلزامي)<textarea name="note" required placeholder="مثال: الطرف المقابل في مسألة منتهية دون معلومات سرية مرتبطة، وأُخذت موافقة كتابية من الطرفين"></textarea></label>
+      <div class="row full"><button class="p">اعتماد التصفية</button></div></form>`, d => d.querySelector('#fClear').onsubmit = e => { e.preventDefault(); const note = formData(e.target).note.trim(); if (!note) return; snap(); i.conflict = { st: 'clear', by: ROLES[S.role].n, at: today(), note, hits: hits.length }; i.stage = 2; log('تصفية تعارض المصالح', id, true, note); closeDlg(); commit('اعتُمدت نتيجة فحص التعارض'); });
+  }
+  if (kind === 'decline') { if (!guard('clear', 'الاعتذار عن طلب')) return; snap(); i.stage = 6; i.conflict = { st: 'conflict', by: ROLES[S.role].n, at: today() }; log('اعتذار عن طلب بسبب التعارض', id); return commit('سُجّل الاعتذار عن الطلب'); }
+  if (kind === 'fee') {
+    return dlg(dlgHead('عرض الأتعاب — ' + esc(i.client)) + `<form id="fFee" class="fm"><label>المبلغ (ر.س)<input name="fee" type="number" min="1000" step="500" value="60000" required></label><label>أساس التسعير<select name="basis">${opt(['مبلغ مقطوع', 'ساعات عمل بسقف', 'مراحل'])}</select></label>
+      <p class="full note">يُحدّد المعتمِد تلقائيًا من مصفوفة الصلاحيات بحسب المبلغ.</p><div class="row full"><button class="p">رفع للاعتماد</button></div></form>`, d => d.querySelector('#fFee').onsubmit = e => {
+      e.preventDefault(); const v = formData(e.target); snap(); i.fee = +v.fee; S.seq.ap++;
+      const a = { id: 'AP-' + pad(S.seq.ap).padStart(3, '0'), type: 'عرض أتعاب', subject: 'عرض أتعاب — ' + i.client + ' (' + v.basis + ')', amount: i.fee, req: ROLES[S.role].n, date: today(), status: 'معلق', reason: '', src: i.id };
+      S.approvals.unshift(a); notify(`عرض أتعاب ${sar(i.fee)} بانتظار ${approver(a).who}`, 'a', approver(a).who, a.id); log('رفع عرض أتعاب للاعتماد', a.id, true, sar(i.fee)); closeDlg(); commit('رُفع العرض إلى: ' + approver(a).who);
+    });
+  }
+  if (kind === 'letter') return showTemplate('engage', { client: i.client, matter: i.subject, fee: sar(i.fee), track: trk(i.track).n, office: i.office });
+  if (kind === 'convert') {
+    if (!guard('create', 'فتح مسألة')) return; snap(); S.seq.m++;
+    const id2 = 'M-2026-' + S.seq.m; const owner = PARTNER_OF[i.track] || 'محامٍ أول';
+    S.matters.unshift({ id: id2, title: i.subject, track: i.track, office: i.office, client: i.client, opp: i.opp, owner, stage: 'البدء', value: i.fee, conf: 'سري', opened: today(), status: 'مفتوحة', notes: [], deadlines: [{ id: uid('d'), t: 'اجتماع انطلاق مع العميل', date: addBD(today(), 3), done: false }] });
+    S.tasks.unshift({ id: uid('t'), title: 'فتح الملف ومنح صلاحيات الفريق — ' + id2, owner: 'السكرتير التنفيذي', due: addBD(today(), 1), col: 0, matter: id2, src: 'استقبال' });
+    i.stage = 5; i.matter = id2; log('تحويل طلب إلى مسألة', id2, true, i.id); notify(`فُتحت المسألة ${id2} وأُسندت إلى ${owner}`, 'g', owner, id2); return commit('فُتحت المسألة ' + id2);
+  }
+}
+function newIntake() {
+  if (!guard('intake', 'تسجيل طلب خدمة')) return;
+  dlg(dlgHead('طلب خدمة جديد') + `<form id="fIn" class="fm">
+  <label>اسم العميل<input name="client" required></label><label>نوع العميل<select name="ctype">${opt(['شركة', 'جهة حكومية', 'فرد', 'غير ربحي', 'شركة دولية'])}</select></label>
+  <label>الطرف المقابل (إن وجد)<input name="opp" placeholder="يُفحص تلقائيًا مقابل السجل"></label><label>المسار<select name="track">${trackOpts()}</select></label>
+  <label>المكتب<select name="office">${opt(OFFICES)}</select></label><label>قناة الورود<select name="channel">${opt(['نموذج الموقع', 'هاتف', 'واتساب', 'بريد', 'حضوري'])}</select></label>
+  <label class="full">موضوع الطلب<input name="subject" required></label>
+  <div class="row full"><button class="p">تسجيل وحساب مهلة الرد</button></div></form>`, d => d.querySelector('#fIn').onsubmit = e => {
+    e.preventDefault(); const v = formData(e.target); snap(); S.seq.in++;
+    const i = { id: 'IN-' + String(S.seq.in).padStart(4, '0'), received: today(), ...v, stage: 0, conflict: null, kyc: {}, fee: 0, owner: 'السكرتير التنفيذي', replied: false };
+    S.intake.unshift(i); const hits = conflictScan(i); log('تسجيل طلب خدمة', i.id);
+    if (hits.length) notify(`تعارض محتمل في ${i.id}: ${hits[0]}`, 'r', 'مسؤول الامتثال', i.id);
+    closeDlg(); sub.intake = { f: 'open' }; commit(`سُجّل ${i.id} — الرد مستحق قبل ${dG(intakeDue(i))}${hits.length ? ' · تنبيه تعارض محتمل' : ''}`);
+  });
+}
+
+/* ========== 3) المسائل والمواعيد ========== */
+function vMatters() {
+  const st = sub.matters || {}; const mode = st.mode || 'list', tr = st.track || '', of = st.office || '', q = norm(st.q || '');
+  let ms = S.matters.filter(m => (st.closed ? true : m.status === 'مفتوحة') && (!tr || m.track === tr) && (!of || m.office === of) && (!q || norm(m.title + m.client + m.id + m.owner).includes(q)));
+  ms.sort((a, b) => risk(b) - risk(a));
+  const head = `<div class="hd"><div><h1>المسائل والمواعيد</h1><p class="mut">سجل واحد لكل مسائل المسارات الثمانية في المكتبين. المهل تُحسب بأيام العمل (الأحد–الخميس) وتظهر بالهجري والميلادي.</p></div>
+  <div class="row"><button type="button" class="y" data-act="newMatter">مسألة جديدة</button><button type="button" data-act="csvMatters">نسخ CSV</button></div></div>
+  <div class="tabs">${[['list', 'سجل المسائل'], ['dl', 'لوحة المواعيد'], ['track', 'حسب المسار']].map(([k, n]) => `<button type="button" class="${mode === k ? 'on' : ''}" data-sub="matters" data-k="mode" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="fm noprint" style="margin-bottom:14px"><label>بحث<input id="mq" value="${esc(st.q || '')}" placeholder="اسم مسألة أو عميل أو رقم"></label>
+  <label>المسار<select id="mtr"><option value="">كل المسارات</option>${trackOpts(tr)}</select></label><label>المكتب<select id="mof"><option value="">المكتبان</option>${opt(OFFICES, of)}</select></label>
+  <label class="chk" style="align-self:end"><input type="checkbox" id="mcl" ${st.closed ? 'checked' : ''}>إظهار المغلقة</label></div>`;
+  if (mode === 'dl') {
+    const ids = new Set(ms.map(m => m.id));
+    const dls = allDeadlines().filter(d => ids.has(d.m.id)).sort((a, b) => a.date.localeCompare(b.date));
+    const groups = [['متأخر', 'r'], ['خلال 48 ساعة', 'r'], ['خلال 7 أيام', 'a'], ['لاحق', 'g']];
+    return head + `<div class="grid g2">${groups.map(([g, c]) => { const x = dls.filter(d => dlLabel(d.date) === g); return `<div class="card"><h3>${g} <span class="tag t-${c}">${x.length}</span></h3><div class="list">${x.length ? x.map(d => `<div class="li"><label class="chk" style="padding:0"><input type="checkbox" data-dldone="${d.m.id}|${d.id}" aria-label="إنجاز"></label><div class="grow"><b>${esc(d.t)}</b><br><a href="#matters" data-matter="${d.m.id}">${esc(d.m.title)}</a><br><small>${esc(d.m.owner)} · ${d.m.office}</small></div><div class="when">${dG(d.date)}<br>${dH(d.date)}<br>${relDay(d.date)}</div></div>`).join('') : '<div class="empty">لا شيء</div>'}</div></div>`; }).join('')}</div>`;
+  }
+  if (mode === 'track') {
+    return head + `<div class="grid g3">${TRACKS.filter(t => !tr || t.id === tr).map(t => { const x = ms.filter(m => m.track === t.id); return `<div class="card"><h3>${t.n}</h3><p class="mut" style="font-size:14px">${x.length} مسألة · ${sar(x.reduce((s, m) => s + m.value, 0))}</p><div class="list">${x.map(m => `<div class="li"><span class="dot ${risk(m) >= 50 ? 'r' : risk(m) >= 25 ? 'a' : 'g'}"></span><div class="grow"><a href="#matters" data-matter="${m.id}">${esc(m.title)}</a><br><small>${m.stage} · ${m.office}</small></div></div>`).join('') || '<div class="empty">لا مسائل</div>'}</div></div>`; }).join('')}</div>`;
+  }
+  return head + `<div class="card scroll"><table class="stack"><thead><tr><th>المسألة</th><th>المسار</th><th>المكتب</th><th>المسؤول</th><th>المرحلة</th><th>الموعد القادم</th><th>المخاطر</th></tr></thead><tbody>
+  ${ms.map(m => { const nx = m.deadlines.filter(d => !d.done).sort((a, b) => a.date.localeCompare(b.date))[0]; return `<tr class="click" data-matter="${m.id}"><td><b>${esc(m.title)}</b><br><small>${m.id} · ${esc(m.client)}</small></td><td>${trk(m.track).s}</td><td>${m.office}</td><td>${esc(m.owner)}</td><td>${m.status === 'مفتوحة' ? esc(m.stage) : '<span class="tag">مغلقة</span>'}</td><td>${nx ? `<span class="tag t-${dlClass(nx.date)}">${dG(nx.date)}</span><br><small>${esc(nx.t)}</small>` : '—'}</td><td>${riskTag(risk(m))}</td></tr>`; }).join('') || '<tr><td colspan="7"><div class="empty">لا نتائج مطابقة</div></td></tr>'}
+  </tbody></table></div>`;
+}
+after.matters = () => {
+  const upd = (k, v) => { sub.matters = Object.assign(sub.matters || {}, { [k]: v }); render(); };
+  const q = $('#mq'); if (q) { q.oninput = () => { sub.matters = Object.assign(sub.matters || {}, { q: q.value }); clearTimeout(q._t); q._t = setTimeout(() => { render(); const n = $('#mq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); }; }
+  $('#mtr') && ($('#mtr').onchange = e => upd('track', e.target.value));
+  $('#mof') && ($('#mof').onchange = e => upd('office', e.target.value));
+  $('#mcl') && ($('#mcl').onchange = e => upd('closed', e.target.checked));
+};
+function openMatter(id) {
+  const m = findMatter(id); if (!m) return;
+  const dl = [...m.deadlines].sort((a, b) => a.date.localeCompare(b.date));
+  const rel = { t: S.tasks.filter(t => t.matter === id), c: S.corr.filter(c => c.matter === id) };
+  dlg(dlgHead(esc(m.title)) + `<p class="mut">${m.id} · ${trk(m.track).n} · ${m.office} · العميل: ${esc(m.client)}${m.opp ? ' · الطرف المقابل: ' + esc(m.opp) : ''} · ${esc(m.conf)}</p>
+  <div class="row" style="margin:8px 0">${riskTag(risk(m))}<span class="tag">${esc(m.stage)}</span><span class="tag">${sar(m.value)}</span><span class="tag">المسؤول: ${esc(m.owner)}</span></div>
+  <div class="fm" style="margin:10px 0"><label>المرحلة<input id="mStage" value="${esc(m.stage)}"></label><label>المسؤول<select id="mOwner">${opt(PEOPLE, m.owner)}</select></label></div>
+  <h3 style="margin:14px 0 6px">المواعيد</h3><div class="list">${dl.map(d => `<div class="li"><label class="chk" style="padding:0"><input type="checkbox" data-mdl="${d.id}" ${d.done ? 'checked' : ''} aria-label="إنجاز"></label><div class="grow" style="${d.done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(d.t)}</div><div class="when">${dG(d.date)} · ${dH(d.date)}<br>${d.done ? 'منجز' : `<span class="tag t-${dlClass(d.date)}">${relDay(d.date)}</span>`}</div></div>`).join('') || '<div class="empty">لا مواعيد</div>'}</div>
+  <form id="fDl" class="fm" style="margin-top:8px"><label>موعد جديد<input name="t" required placeholder="مثال: جلسة، تقديم مذكرة"></label><label>بعد (أيام عمل)<input name="bd" type="number" min="0" value="5"></label><label>أو بتاريخ<input name="date" type="date"></label><div class="row" style="align-self:end"><button class="p">إضافة</button></div></form>
+  <h3 style="margin:14px 0 6px">ملاحظات المتابعة</h3><div class="list">${m.notes.map(n => `<div class="li"><div class="grow">${esc(n.t)}<br><small>${esc(n.by)} · ${n.at}</small></div></div>`).join('') || '<small class="mut">لا ملاحظات</small>'}</div>
+  <form id="fNote" class="row" style="margin-top:6px"><input name="t" placeholder="أضف ملاحظة" style="flex:1"><button>حفظ</button></form>
+  <p class="mut" style="font-size:14px;margin-top:12px">مرتبط: ${rel.t.length} مهمة · ${rel.c.length} مراسلة</p>
+  <div class="row" style="margin-top:12px"><button type="button" data-mx="task">مهمة مرتبطة</button><button type="button" data-mx="letter">خطاب إشعار موعد</button><button type="button" class="d" data-mx="close">${m.status === 'مفتوحة' ? 'إغلاق المسألة' : 'إعادة فتح'}</button></div>`, d => {
+    d.querySelector('#mStage').onchange = e => { snap(); m.stage = e.target.value; log('تحديث مرحلة', id, true, m.stage); save(); render(); };
+    d.querySelector('#mOwner').onchange = e => { if (!guard('edit', 'تغيير المسؤول')) return; snap(); m.owner = e.target.value; log('إسناد المسألة', id, true, m.owner); notify(`أُسندت إليك المسألة ${id}`, 'b', m.owner, id); save(); render(); };
+    d.querySelectorAll('[data-mdl]').forEach(c => c.onchange = () => { const x = m.deadlines.find(y => y.id === c.dataset.mdl); snap(); x.done = c.checked; log(c.checked ? 'إنجاز موعد' : 'إلغاء إنجاز موعد', id, true, x.t); save(); render(); openMatter(id); });
+    d.querySelector('#fDl').onsubmit = e => { e.preventDefault(); const v = formData(e.target); const date = v.date || addBD(today(), +v.bd || 0); snap(); m.deadlines.push({ id: uid('d'), t: v.t, date, done: false }); log('إضافة موعد', id, true, v.t + ' ' + date); save(); render(); openMatter(id); toast('أُضيف الموعد: ' + dG(date)); };
+    d.querySelector('#fNote').onsubmit = e => { e.preventDefault(); const t = formData(e.target).t.trim(); if (!t) return; snap(); m.notes.unshift({ t, by: ROLES[S.role].n, at: nowStamp() }); log('ملاحظة متابعة', id); save(); openMatter(id); };
+    d.querySelector('[data-mx=task]').onclick = () => { closeDlg(); newTask({ matter: id, owner: m.owner }); };
+    d.querySelector('[data-mx=letter]').onclick = () => { const nx = dl.find(x => !x.done); showTemplate('hearing', { client: m.client, matter: m.title, date: nx ? dG(nx.date) + ' (' + dH(nx.date) + ')' : '', event: nx ? nx.t : '' }, id); };
+    d.querySelector('[data-mx=close]').onclick = () => {
+      if (!guard('close', 'إغلاق أو فتح مسألة')) return;
+      if (m.status === 'مفتوحة' && m.deadlines.some(x => !x.done)) return toast('لا تُغلق المسألة وفيها مواعيد غير منجزة');
+      snap(); m.status = m.status === 'مفتوحة' ? 'مغلقة' : 'مفتوحة'; log(m.status === 'مغلقة' ? 'إغلاق مسألة' : 'إعادة فتح مسألة', id); closeDlg(); commit(m.status === 'مغلقة' ? 'أُغلقت المسألة' : 'أُعيد فتح المسألة');
+    };
+  });
+}
+function newMatter() {
+  if (!guard('create', 'إنشاء مسألة')) return;
+  dlg(dlgHead('مسألة جديدة') + `<form id="fM" class="fm"><label class="full">عنوان المسألة<input name="title" required></label>
+  <label>المسار<select name="track">${trackOpts()}</select></label><label>المكتب<select name="office">${opt(OFFICES)}</select></label>
+  <label>العميل<input name="client" required></label><label>الطرف المقابل<input name="opp"></label>
+  <label>القيمة التقديرية (ر.س)<input name="value" type="number" min="0" value="100000"></label><label>السرية<select name="conf">${opt(['سري', 'سري للغاية', 'داخلي'])}</select></label>
+  <p class="full note">يُسند تلقائيًا إلى شريك المسار، ويُفحص الطرف المقابل مقابل العملاء القائمين.</p>
+  <div class="row full"><button class="p">إنشاء</button></div></form>`, d => d.querySelector('#fM').onsubmit = e => {
+    e.preventDefault(); const v = formData(e.target);
+    const hits = S.matters.filter(m => v.opp && norm(m.client) === norm(v.opp)).map(m => m.id);
+    if (hits.length && !can('clear')) { notify(`محاولة فتح مسألة ضد عميل قائم (${hits.join('، ')}) — مطلوب قرار الامتثال`, 'r', 'مسؤول الامتثال'); log('منع فتح مسألة لتعارض محتمل', hits.join(','), false); save(); closeDlg(); render(); return toast('أوقِف الإنشاء: الطرف المقابل عميل قائم. أُشعر مسؤول الامتثال'); }
+    snap(); S.seq.m++; const id = 'M-2026-' + S.seq.m;
+    S.matters.unshift({ id, title: v.title, track: v.track, office: v.office, client: v.client, opp: v.opp, owner: PARTNER_OF[v.track], stage: 'البدء', value: +v.value, conf: v.conf, opened: today(), status: 'مفتوحة', notes: [], deadlines: [] });
+    log('إنشاء مسألة', id); closeDlg(); commit('أُنشئت ' + id); openMatter(id);
+  });
+}
+function csvMatters() {
+  const rows = [['الرقم', 'العنوان', 'المسار', 'المكتب', 'العميل', 'المسؤول', 'المرحلة', 'القيمة', 'المخاطر', 'الموعد القادم']];
+  S.matters.forEach(m => { const nx = m.deadlines.filter(d => !d.done).sort((a, b) => a.date.localeCompare(b.date))[0]; rows.push([m.id, m.title, trk(m.track).s, m.office, m.client, m.owner, m.status === 'مفتوحة' ? m.stage : 'مغلقة', m.value, risk(m), nx ? nx.date + ' ' + nx.t : '']); });
+  copyText(rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n'));
+}
+/* ========== 4) الاجتماعات والمحاضر ========== */
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+function clashes(mt) { return S.meetings.filter(x => x.id !== mt.id && x.date === mt.date && !(toMin(x.time) + x.dur <= toMin(mt.time) || toMin(mt.time) + mt.dur <= toMin(x.time))); }
+function vAgenda() {
+  const days = Array.from({ length: 7 }, (_, k) => addDays(today(), k));
+  const past = S.meetings.filter(m => m.date < today()).sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="hd"><div><h1>الاجتماعات والمحاضر</h1><p class="mut">جدول الأسبوع للإدارة العليا، مع كشف التعارض في المواعيد، وجدول أعمال لكل اجتماع، ومحضر تُستخرج منه القرارات والإجراءات تلقائيًا إلى المهام.</p></div>
+  <button type="button" class="y" data-act="newMeeting">اجتماع جديد</button></div>
+  <div class="grid g3">${days.map(d => { const ms = S.meetings.filter(m => m.date === d).sort((a, b) => a.time.localeCompare(b.time)); return `<div class="card" ${isWeekend(parseD(d)) ? 'style="background:var(--soft)"' : ''}><h3><span>${dG(d)}</span><small>${dH(d)}</small></h3>${isWeekend(parseD(d)) ? '<small class="mut">عطلة نهاية الأسبوع</small>' : ''}<div class="list">${ms.map(m => mtRow(m)).join('') || (isWeekend(parseD(d)) ? '' : '<small class="mut">لا اجتماعات</small>')}</div></div>`; }).join('')}</div>
+  <h2 style="margin:24px 0 10px">اجتماعات سابقة</h2><div class="card"><div class="list">${past.map(m => mtRow(m, true)).join('') || '<div class="empty">لا اجتماعات سابقة</div>'}</div></div>`;
+}
+function mtRow(m, past) {
+  const cl = clashes(m);
+  return `<div class="li"><span class="dot ${cl.length ? 'r' : m.agenda.length ? 'g' : 'a'}"></span><div class="grow"><a href="#agenda" data-meet="${m.id}"><b>${m.time}</b> ${esc(m.title)}</a><br><small>${esc(m.place)} · ${m.dur} دقيقة${past ? ' · ' + dG(m.date) : ''}</small>
+  ${cl.length ? `<br><span class="tag t-r">تعارض مع: ${esc(cl[0].title)}</span>` : ''}${!m.agenda.length && !past ? '<br><span class="tag t-a">بلا جدول أعمال</span>' : ''}${m.minutes ? ' <span class="tag t-g">محضر</span>' : ''}</div></div>`;
+}
+function openMeeting(id) {
+  const m = S.meetings.find(x => x.id === id); if (!m) return;
+  dlg(dlgHead(esc(m.title)) + `<p class="mut">${dG(m.date)} · ${dH(m.date)} · ${m.time} · ${m.dur} دقيقة · ${esc(m.place)}<br>الحضور: ${esc(m.att)}</p>
+  <h3 style="margin:12px 0 6px">جدول الأعمال</h3><ol>${m.agenda.map(a => `<li>${esc(a)}</li>`).join('')}</ol>
+  <form id="fAg" class="row"><input name="a" placeholder="بند جديد" style="flex:1"><button>إضافة بند</button><button type="button" id="autoAg">اقتراح من البيانات</button></form>
+  <h3 style="margin:14px 0 6px">المحضر</h3><p class="mut" style="font-size:14px">اكتب كل قرار بسطر يبدأ بـ «قرار:» وكل إجراء بسطر يبدأ بـ «إجراء:» مع @المسؤول و«بتاريخ YYYY-MM-DD» أو «غدًا» أو «بعد N أيام».</p>
+  <textarea id="mins" style="min-height:150px">${esc(m.minutes)}</textarea>
+  <div class="row" style="margin-top:8px"><button type="button" id="tplMin">قالب محضر</button><button type="button" class="p" id="saveMin">حفظ واستخراج الإجراءات</button><button type="button" id="copyMin">نسخ المحضر</button><button type="button" class="d" id="delMt">حذف الاجتماع</button></div>`, d => {
+    d.querySelector('#fAg').onsubmit = e => { e.preventDefault(); const a = formData(e.target).a.trim(); if (!a) return; snap(); m.agenda.push(a); log('إضافة بند جدول أعمال', m.title); save(); render(); openMeeting(id); };
+    d.querySelector('#autoAg').onclick = () => {
+      snap(); const add = [];
+      const crit = allDeadlines().filter(x => daysLeft(x.date) <= 7).slice(0, 3).map(x => 'موعد: ' + x.t + ' — ' + x.m.title);
+      const ap = S.approvals.filter(a => a.status === 'معلق').slice(0, 2).map(a => 'اعتماد: ' + a.subject);
+      const inn = S.intake.filter(i => i.stage < 5).length; if (inn) add.push(`طلبات الخدمة الجديدة (${inn})`);
+      [...crit, ...ap, ...add].forEach(x => { if (!m.agenda.includes(x)) m.agenda.push(x); });
+      log('اقتراح جدول أعمال من البيانات', m.title); save(); render(); openMeeting(id);
+    };
+    d.querySelector('#tplMin').onclick = () => { const t = d.querySelector('#mins'); t.value = `محضر: ${m.title}\nالتاريخ: ${dG(m.date)} (${dH(m.date)}) — ${m.time}\nالحضور: ${m.att}\n\n${m.agenda.map((a, k) => `البند ${k + 1}: ${a}\nالنقاش: \n`).join('\n')}\nقرار: \nإجراء:  @السكرتير التنفيذي غدًا`; };
+    d.querySelector('#saveMin').onclick = () => {
+      const txt = d.querySelector('#mins').value; snap(); m.minutes = txt; m.done = m.date <= today();
+      const acts = parseActions(txt, m.title); acts.forEach(t => S.tasks.unshift(t));
+      const dec = txt.split('\n').filter(l => l.trim().startsWith('قرار:') && l.trim().length > 6).length;
+      log('حفظ محضر اجتماع', m.title, true, `${dec} قرار، ${acts.length} إجراء`); closeDlg(); commit(`حُفظ المحضر: ${dec} قرار، و${acts.length} مهمة أُنشئت`);
+    };
+    d.querySelector('#copyMin').onclick = () => copyText(d.querySelector('#mins').value);
+    d.querySelector('#delMt').onclick = () => { snap(); S.meetings = S.meetings.filter(x => x.id !== id); log('حذف اجتماع', m.title); closeDlg(); commit('حُذف الاجتماع'); };
+  });
+}
+function parseDue(s) {
+  let mt = s.match(/(\d{4}-\d{2}-\d{2})/); if (mt) return mt[1];
+  if (/اليوم/.test(s)) return today(); if (/غدا|غدًا|غداً/.test(s)) return addDays(today(), 1);
+  mt = s.match(/بعد\s*(\d+)\s*(يوم|أيام|ايام)/); if (mt) return addDays(today(), +mt[1]);
+  mt = s.match(/بعد\s*(\d+)\s*(أسبوع|اسبوع|أسابيع)/); if (mt) return addDays(today(), 7 * mt[1]);
+  return '';
+}
+function parseOwner(s) { const mt = s.match(/@([^\s،,]+(?:\s[^\s،,@]+)?)/); if (!mt) return ''; const c = mt[1].trim(); return PEOPLE.find(p => p === c || p.startsWith(c) || c.startsWith(p.split(' ')[0]) && p.includes(c.split(' ')[1] || '')) || c; }
+function cleanTitle(s) { return s.replace(/^(إجراء|مهمة)\s*:\s*/, '').replace(/@[^\s،,]+(\s(أول|قانوني|التنفيذي|الامتثال|التقاضي|الحوكمة|الظهران))?/g, '').replace(/بتاريخ\s*\d{4}-\d{2}-\d{2}|\d{4}-\d{2}-\d{2}|اليوم|غدًا|غداً|غدا|بعد\s*\d+\s*(يوم|أيام|ايام|أسبوع|اسبوع|أسابيع)/g, '').replace(/\s+/g, ' ').trim(); }
+function parseActions(txt, src) {
+  return txt.split('\n').map(l => l.trim()).filter(l => l.startsWith('إجراء:')).map(l => ({ id: uid('t'), title: cleanTitle(l), owner: parseOwner(l) || 'السكرتير التنفيذي', due: parseDue(l) || addBD(today(), 3), col: 0, matter: '', src: 'محضر: ' + src })).filter(t => t.title.length > 2);
+}
+function newMeeting() {
+  if (!guard('schedule', 'جدولة اجتماع')) return;
+  dlg(dlgHead('اجتماع جديد') + `<form id="fMt" class="fm"><label class="full">العنوان<input name="title" required></label>
+  <label>التاريخ<input name="date" type="date" value="${addBD(today(), 1)}" required></label><label>الوقت<input name="time" type="time" value="10:00" required></label>
+  <label>المدة (دقيقة)<input name="dur" type="number" value="60" min="15" step="15"></label><label>المكان<select name="place">${opt(['الرياض — قاعة الاجتماعات', 'الظهران — برج الخالدي', 'عن بعد', 'مقر العميل'])}</select></label>
+  <label class="full">الحضور<input name="att" value="الرئيس التنفيذي"></label><p class="full mut" id="clashMsg"></p>
+  <div class="row full"><button class="p">جدولة</button></div></form>`, d => {
+    const f = d.querySelector('#fMt');
+    const chk = () => { const v = formData(f); const c = clashes({ id: '', date: v.date, time: v.time || '00:00', dur: +v.dur || 60 }); const wk = v.date && isWeekend(parseD(v.date)); d.querySelector('#clashMsg').innerHTML = (c.length ? `<span class="warn">يتعارض مع: ${esc(c.map(x => x.time + ' ' + x.title).join('، '))}</span> ` : '') + (wk ? '<span class="warn">التاريخ يوافق عطلة نهاية الأسبوع</span>' : '') || (v.date ? `<span class="tag t-g">لا تعارض</span> ${dH(v.date)}` : ''); };
+    f.oninput = chk; chk();
+    f.onsubmit = e => { e.preventDefault(); const v = formData(f); snap(); const mt = { id: uid('mt'), title: v.title, date: v.date, time: v.time, dur: +v.dur, place: v.place, att: v.att, agenda: [], minutes: '', done: false }; S.meetings.push(mt); log('جدولة اجتماع', v.title, true, v.date + ' ' + v.time); closeDlg(); commit('جُدول الاجتماع'); openMeeting(mt.id); };
+  });
+}
+
+/* ========== 5) الصادر والوارد والقوالب ========== */
+const TPL = {
+  engage: { n: 'خطاب تكليف', ar: 'السادة/ {client}          المحترمين\nالسلام عليكم ورحمة الله وبركاته،\n\nالموضوع: خطاب تكليف — {matter}\n\nإشارة إلى طلبكم، يسرنا تأكيد قبول التكليف في مسار «{track}» عن طريق مكتبنا في {office}، وفق النطاق التالي:\n1. نطاق العمل: ................................\n2. الأتعاب: {fee}، وفق عرض الأتعاب المعتمد.\n3. السرية: نلتزم بالمحافظة على سرية جميع المعلومات والمستندات.\n4. تعارض المصالح: أُجري الفحص ولم يظهر ما يمنع قبول التكليف.\n\nنأمل التكرم بالتوقيع على هذا الخطاب وإعادته إيذانًا ببدء العمل.\n\nوتقبلوا خالص التحية،', en: 'To: {client}\n\nRe: Engagement Letter — {matter}\n\nFurther to your request, we are pleased to confirm our engagement under the "{track}" practice through our {office} office.\n1. Scope: ................................\n2. Fees: {fee}, per the approved fee proposal.\n3. Confidentiality: all information and documents will be kept strictly confidential.\n4. Conflicts: a conflict check was completed with no impediment found.\n\nKindly countersign and return this letter to commence the work.\n\nYours sincerely,' },
+  hearing: { n: 'إشعار بموعد', ar: 'السادة/ {client}          المحترمين\nالسلام عليكم ورحمة الله وبركاته،\n\nالموضوع: إشعار بموعد — {matter}\n\nنحيطكم علمًا بأن موعد «{event}» محدد بتاريخ {date}، ونأمل تزويدنا بأي مستندات أو معلومات إضافية قبل الموعد بثلاثة أيام عمل على الأقل.\n\nوتقبلوا خالص التحية،', en: 'To: {client}\n\nRe: Notice of upcoming date — {matter}\n\nPlease note that "{event}" is scheduled for {date}. Kindly provide any further documents at least three business days in advance.\n\nYours sincerely,' },
+  reply: { n: 'رد أولي على طلب خدمة', ar: 'السادة/ {client}          المحترمين\n\nنشكر لكم تواصلكم مع مسارات قانونية. استلمنا طلبكم بشأن «{matter}»، وسيتواصل معكم الفريق المختص بعد استكمال فحص تعارض المصالح، مع قائمة المستندات المطلوبة وعرض الأتعاب قبل بدء العمل.\n\nوتقبلوا خالص التحية،', en: 'Dear {client},\n\nThank you for contacting Legal Tracks. We have received your request regarding "{matter}". Following our conflict check, the relevant team will contact you with the required documents and a fee proposal before any work begins.\n\nKind regards,' },
+  invite: { n: 'دعوة اجتماع', ar: 'السادة/ {client}          المحترمين\n\nيسرنا دعوتكم إلى اجتماع بشأن «{matter}» بتاريخ {date}، ونرفق جدول الأعمال المقترح. نأمل تأكيد الحضور.\n\nوتقبلوا خالص التحية،', en: 'Dear {client},\n\nWe are pleased to invite you to a meeting on "{matter}" on {date}. The proposed agenda is attached. Kindly confirm your attendance.\n\nKind regards,' }
+};
+function fillTpl(s, v) { return s.replace(/\{(\w+)\}/g, (_, k) => v[k] || '..........'); }
+function showTemplate(key, vars = {}, matter = '') {
+  const t = TPL[key]; let lang = 'ar';
+  const body = () => fillTpl(t[lang], vars) + '\n\n' + (lang === 'ar' ? 'التاريخ: ' + dG(today()) + ' — ' + dH(today()) : 'Date: ' + today());
+  dlg(dlgHead(t.n) + `<div class="tabs"><button type="button" class="on" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div>
+  <div class="doc" id="tplBody"></div>
+  <div class="row" style="margin-top:10px"><button type="button" id="tplCopy">نسخ</button><button type="button" class="p" id="tplReg">تسجيل كصادر ورفعه للاعتماد</button></div>
+  <p class="mut" style="font-size:13.5px">لا يُرسل أي خطاب قبل اعتماد الشريك أو الرئيس التنفيذي، ويُسجل برقم صادر متسلسل.</p>`, d => {
+    const draw = () => { const b = d.querySelector('#tplBody'); b.textContent = body(); b.dir = lang === 'ar' ? 'rtl' : 'ltr'; };
+    d.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; d.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+    d.querySelector('#tplCopy').onclick = () => copyText(body());
+    d.querySelector('#tplReg').onclick = () => { if (!guard('draft', 'تسجيل صادر')) return; snap(); S.seq.out++; const c = { id: uid('c'), dir: 'out', ref: 'ص-2026-' + String(S.seq.out).padStart(4, '0'), date: today(), party: vars.client || '', subject: t.n + (vars.matter ? ' — ' + vars.matter : ''), matter, status: 'بانتظار الاعتماد', body: body() }; S.corr.unshift(c); log('تسجيل صادر بانتظار الاعتماد', c.ref); notify(`الصادر ${c.ref} بانتظار اعتماد الإرسال`, 'a', 'الشريك المسؤول', c.ref); closeDlg(); sub.corr = { f: 'out' }; commit('سُجّل الصادر ' + c.ref); };
+    draw();
+  });
+}
+function vCorr() {
+  const f = sub.corr?.f || 'all';
+  const list = S.corr.filter(c => f === 'all' || c.dir === f || (f === 'pend' && c.status === 'بانتظار الاعتماد'));
+  return `<div class="hd"><div><h1>الصادر والوارد</h1><p class="mut">سجل مراسلات مرقم ومرتبط بالمسائل. لكل وارد مهلة رد ثلاثة أيام عمل، ولكل صادر اعتماد قبل الإرسال. القوالب ثنائية اللغة.</p></div>
+  <div class="row"><button type="button" class="y" data-act="newIn">تسجيل وارد</button><button type="button" data-act="tpls">القوالب</button></div></div>
+  <div class="tabs">${[['all', 'الكل'], ['in', 'الوارد'], ['out', 'الصادر'], ['pend', 'بانتظار الاعتماد']].map(([k, n]) => `<button type="button" class="${f === k ? 'on' : ''}" data-sub="corr" data-k="f" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>الرقم</th><th>التاريخ</th><th>الجهة</th><th>الموضوع</th><th>المسألة</th><th>الحالة</th><th></th></tr></thead><tbody>
+  ${list.map(c => `<tr><td class="num">${esc(c.ref)}</td><td>${dG(c.date)}</td><td>${esc(c.party)}</td><td>${esc(c.subject)}</td><td>${c.matter ? `<a href="#matters" data-matter="${esc(c.matter)}">${esc(c.matter)}</a>` : '—'}</td>
+  <td>${c.dir === 'in' ? (c.replied ? '<span class="tag t-g">تم الرد</span>' : `<span class="tag t-${daysLeft(c.due) < 0 ? 'r' : 'a'}">الرد ${relDay(c.due)}</span>`) : `<span class="tag ${c.status === 'مُرسل' ? 't-g' : c.status === 'معتمد' ? 't-b' : c.status === 'مرفوض' ? 't-r' : 't-a'}">${esc(c.status)}</span>`}</td>
+  <td class="row">${c.dir === 'in' && !c.replied ? `<button type="button" class="sm" data-cr="reply" data-id="${c.id}">تسجيل الرد</button>` : ''}${c.dir === 'out' && c.status === 'بانتظار الاعتماد' ? `<button type="button" class="sm" data-cr="ok" data-id="${c.id}">اعتماد</button><button type="button" class="sm d" data-cr="no" data-id="${c.id}">رفض</button>` : ''}${c.dir === 'out' && c.status === 'معتمد' ? `<button type="button" class="sm" data-cr="sent" data-id="${c.id}">تأكيد الإرسال</button>` : ''}${c.body ? `<button type="button" class="sm" data-cr="view" data-id="${c.id}">عرض</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7"><div class="empty">لا مراسلات</div></td></tr>'}
+  </tbody></table></div>`;
+}
+function corrAct(k, id) {
+  const c = S.corr.find(x => x.id === id); if (!c) return;
+  if (k === 'reply') { snap(); c.replied = true; log('تسجيل رد على وارد', c.ref); return commit('سُجّل الرد على ' + c.ref); }
+  if (k === 'ok') { if (!guard('send', 'اعتماد إرسال صادر')) return; snap(); c.status = 'معتمد'; c.by = ROLES[S.role].n; log('اعتماد صادر', c.ref); return commit('اعتُمد ' + c.ref + ' — جاهز للإرسال'); }
+  if (k === 'no') { if (!guard('send', 'رفض صادر')) return; return askReason('سبب رفض الصادر ' + c.ref, r => { snap(); c.status = 'مرفوض'; c.reason = r; log('رفض صادر', c.ref, true, r); commit('رُفض الصادر'); }); }
+  if (k === 'sent') { snap(); c.status = 'مُرسل'; log('تأكيد إرسال صادر', c.ref); return commit('سُجّل إرسال ' + c.ref + ' (الإرسال الفعلي يتم عبر قناة الشركة المعتمدة)'); }
+  if (k === 'view') dlg(dlgHead(esc(c.ref) + ' — ' + esc(c.subject)) + `<div class="doc"></div><div class="row" style="margin-top:10px"><button type="button" id="cpB">نسخ</button></div>`, d => { d.querySelector('.doc').textContent = c.body; d.querySelector('#cpB').onclick = () => copyText(c.body); });
+}
+function askReason(title, cb) {
+  dlg(dlgHead(esc(title)) + `<form id="fR" class="fm"><label class="full">السبب المكتوب (إلزامي)<textarea name="r" required></textarea></label><div class="row full"><button class="p">تأكيد</button></div></form>`, d => d.querySelector('#fR').onsubmit = e => { e.preventDefault(); const r = formData(e.target).r.trim(); if (!r) return; closeDlg(); cb(r); });
+}
+function newIn() {
+  if (!guard('create', 'تسجيل وارد')) return;
+  dlg(dlgHead('تسجيل وارد') + `<form id="fCi" class="fm"><label>الجهة<input name="party" required></label><label>تاريخ الورود<input name="date" type="date" value="${today()}"></label>
+  <label class="full">الموضوع<input name="subject" required></label><label class="full">المسألة المرتبطة<select name="matter">${matterOpts()}</select></label>
+  <div class="row full"><button class="p">تسجيل برقم وارد</button></div></form>`, d => d.querySelector('#fCi').onsubmit = e => { e.preventDefault(); const v = formData(e.target); snap(); S.seq.in++; const c = { id: uid('c'), dir: 'in', ref: 'و-2026-' + String(S.seq.in).padStart(4, '0'), date: v.date, party: v.party, subject: v.subject, matter: v.matter, status: 'مسجل', due: addBD(v.date, 3), replied: false }; S.corr.unshift(c); log('تسجيل وارد', c.ref); closeDlg(); commit(`سُجّل ${c.ref} — الرد مستحق ${dG(c.due)}`); });
+}
+function tplPicker() {
+  dlg(dlgHead('مكتبة القوالب') + `<form id="fTp" class="fm"><label>القالب<select name="k">${opt(Object.entries(TPL).map(([k, t]) => [k, t.n]))}</select></label><label>العميل أو الجهة<input name="client" required></label>
+  <label class="full">الموضوع أو المسألة<input name="matter"></label><label>التاريخ (اختياري)<input name="date" type="date"></label><label>الأتعاب (اختياري)<input name="fee" type="number"></label>
+  <div class="row full"><button class="p">معاينة</button></div></form>`, d => d.querySelector('#fTp').onsubmit = e => { e.preventDefault(); const v = formData(e.target); showTemplate(v.k, { client: v.client, matter: v.matter, date: v.date ? dG(v.date) + ' (' + dH(v.date) + ')' : '', fee: v.fee ? sar(v.fee) : '', event: v.matter, track: '', office: '' }); });
+}
+
+/* ========== 6) الموافقات ومصفوفة الصلاحيات ========== */
+function vApprovals() {
+  const f = sub.approvals?.f || 'معلق';
+  const list = S.approvals.filter(a => f === 'all' || a.status === f);
+  return `<div class="hd"><div><h1>الموافقات ومصفوفة الصلاحيات</h1><p class="mut">كل طلب يُوجَّه تلقائيًا إلى المعتمِد المختص بحسب المبلغ، والرفض يتطلب سببًا مكتوبًا، وكل محاولة ناجحة أو مرفوضة تُسجل في سجل التدقيق. جرّب تغيير «الدور الحالي» أعلى الصفحة.</p></div>
+  <button type="button" class="y" data-act="newAp">طلب موافقة</button></div>
+  <div class="grid g2" style="margin-bottom:16px"><div class="card"><h3>مصفوفة تفويض الصلاحيات المالية</h3>
+  ${S.doa.map((t, k) => `<div class="map"><span class="num">${k === 0 ? 'حتى ' + sar(t.max) : t.max === Infinity ? 'أكثر من ' + sar(S.doa[k - 1].max) : 'حتى ' + sar(t.max)}</span><span>${esc(t.who)}</span>${t.max !== Infinity ? `<button type="button" class="sm" data-doa="${k}">تعديل</button>` : '<span></span>'}</div>`).join('')}
+  <p class="mut" style="font-size:13px">التعديل مقصور على دوري الرئيس التنفيذي ومسؤول الامتثال، ويُسجل.</p></div>
+  <div class="card"><h3>بانتظارك أنت (${ROLES[S.role].n})</h3><div class="list">${myApprovals().map(a => `<div class="li"><span class="dot a"></span><div class="grow">${esc(a.subject)}<br><small>${a.amount ? sar(a.amount) : 'بدون مبلغ'} · منذ ${-daysLeft(a.date)} يوم</small></div></div>`).join('') || '<div class="empty">لا شيء بانتظار دورك الحالي</div>'}</div></div></div>
+  <div class="tabs">${[['معلق', 'معلقة'], ['معتمد', 'معتمدة'], ['مرفوض', 'مرفوضة'], ['all', 'الكل']].map(([k, n]) => `<button type="button" class="${f === k ? 'on' : ''}" data-sub="approvals" data-k="f" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>الرقم</th><th>الطلب</th><th>المبلغ</th><th>مقدم الطلب</th><th>المعتمِد</th><th>العمر</th><th>القرار</th></tr></thead><tbody>
+  ${list.map(a => `<tr><td class="num">${a.id}</td><td>${esc(a.subject)}<br><small>${esc(a.type)}</small></td><td class="num">${a.amount ? sar(a.amount) : '—'}</td><td>${esc(a.req)}</td><td>${esc(approver(a).who)}</td><td>${-daysLeft(a.date)} يوم</td>
+  <td>${a.status === 'معلق' ? `<div class="row"><button type="button" class="sm" data-ap="ok" data-id="${a.id}">اعتماد</button><button type="button" class="sm d" data-ap="no" data-id="${a.id}">رفض</button></div>` : `<span class="tag ${a.status === 'معتمد' ? 't-g' : 't-r'}">${a.status}</span><br><small>${esc(a.by || '')} ${a.reason ? '— ' + esc(a.reason) : ''}</small>`}</td></tr>`).join('') || '<tr><td colspan="7"><div class="empty">لا طلبات</div></td></tr>'}
+  </tbody></table></div>`;
+}
+function apAct(k, id) {
+  const a = S.approvals.find(x => x.id === id); if (!a) return;
+  if (!canApprove(a)) return deny(`${k === 'ok' ? 'اعتماد' : 'رفض'} ${a.id} (${a.amount ? sar(a.amount) : ''}) — المختص: ${approver(a).who}`);
+  if (k === 'ok') { snap(); a.status = 'معتمد'; a.by = ROLES[S.role].n; log('اعتماد طلب', a.id, true, a.subject); notify(`اعتُمد ${a.subject}`, 'g', a.req, a.id); return commit('اعتُمد ' + a.id); }
+  askReason('سبب رفض ' + a.id, r => { snap(); a.status = 'مرفوض'; a.by = ROLES[S.role].n; a.reason = r; log('رفض طلب', a.id, true, r); notify(`رُفض ${a.subject}: ${r}`, 'r', a.req, a.id); commit('رُفض ' + a.id); });
+}
+function newAp() {
+  if (!guard('create', 'إنشاء طلب موافقة')) return;
+  dlg(dlgHead('طلب موافقة') + `<form id="fAp" class="fm"><label>النوع<select name="type">${opt(['مصروف', 'عرض أتعاب', 'خطاب تكليف', 'نشر محتوى', 'تعاقد مع مورد', 'إجازة'])}</select></label><label>المبلغ (ر.س)<input name="amount" type="number" min="0" value="0"></label>
+  <label class="full">الوصف<input name="subject" required></label><p class="full mut" id="apWho"></p><div class="row full"><button class="p">رفع</button></div></form>`, d => {
+    const f = d.querySelector('#fAp'); const w = () => d.querySelector('#apWho').textContent = 'المعتمِد المختص: ' + approver({ amount: +formData(f).amount || 0 }).who; f.oninput = w; w();
+    f.onsubmit = e => { e.preventDefault(); const v = formData(f); snap(); S.seq.ap++; const a = { id: 'AP-' + String(S.seq.ap).padStart(3, '0'), type: v.type, subject: v.subject, amount: +v.amount, req: ROLES[S.role].n, date: today(), status: 'معلق', reason: '' }; S.approvals.unshift(a); notify(`طلب ${a.id} بانتظار ${approver(a).who}`, 'a', approver(a).who, a.id); log('رفع طلب موافقة', a.id); closeDlg(); commit('رُفع ' + a.id + ' إلى ' + approver(a).who); };
+  });
+}
+function editDoa(k) {
+  if (!guard('config', 'تعديل مصفوفة الصلاحيات')) return;
+  const t = S.doa[k];
+  dlg(dlgHead('تعديل الحد') + `<form id="fDo" class="fm"><label>الحد الأعلى (ر.س)<input name="max" type="number" value="${t.max}" min="1000" step="1000"></label><label>المعتمِد<input name="who" value="${esc(t.who)}"></label><label class="full">سبب التعديل (إلزامي)<input name="why" required></label><div class="row full"><button class="p">حفظ</button></div></form>`, d => d.querySelector('#fDo').onsubmit = e => {
+    e.preventDefault(); const v = formData(e.target); const mx = +v.max; const prev = S.doa[k - 1], nx = S.doa[k + 1];
+    if ((prev && mx <= prev.max) || (nx && nx.max !== Infinity && mx >= nx.max)) return toast('الحد يجب أن يقع بين الحدين المجاورين');
+    snap(); log('تعديل مصفوفة الصلاحيات', 'المستوى ' + (k + 1), true, `${sar(t.max)} ← ${sar(mx)} — ${v.why}`); t.max = mx; t.who = v.who; closeDlg(); commit('حُدّثت المصفوفة');
+  });
+}
+
+/* ========== 7) المهام والمتابعة ========== */
+const COLS = ['جديدة', 'قيد التنفيذ', 'بانتظار طرف آخر', 'منجزة'];
+function vTasks() {
+  const who = sub.tasks?.who || '';
+  const ts = S.tasks.filter(t => !who || t.owner === who);
+  const load = PEOPLE.map(p => [p, S.tasks.filter(t => t.owner === p && t.col !== 3).length, S.tasks.filter(t => t.owner === p && t.col !== 3 && t.due && daysLeft(t.due) < 0).length]).filter(x => x[1]);
+  const mx = Math.max(1, ...load.map(x => x[1]));
+  return `<div class="hd"><div><h1>المهام والمتابعة</h1><p class="mut">لوحة واحدة لما يصدر من الاجتماعات والاستقبال والأتمتة والطلبات اليدوية. اسحب البطاقة بين الأعمدة، أو استخدم الأزرار على الجوال.</p></div>
+  <div class="row"><select id="tWho" style="width:auto"><option value="">كل المسؤولين</option>${opt(PEOPLE, who)}</select><button type="button" class="y" data-act="newTask">مهمة جديدة</button></div></div>
+  <div class="kan" id="kan">${COLS.map((c, k) => { const x = ts.filter(t => t.col === k).sort((a, b) => (a.due || '9').localeCompare(b.due || '9')); return `<div class="col" data-col="${k}"><h3>${c}<span class="tag">${x.length}</span></h3>${x.map(t => `<div class="tk" draggable="true" data-tk="${t.id}"><b>${esc(t.title)}</b><div class="row"><span class="tag">${esc(t.owner)}</span>${t.due ? `<span class="tag ${k === 3 ? '' : 't-' + dlClass(t.due)}">${dG(t.due)}</span>` : ''}${t.matter ? `<a href="#matters" data-matter="${esc(t.matter)}">${esc(t.matter)}</a>` : ''}</div><div class="row"><small class="mut">${esc(t.src)}</small><span style="margin-inline-start:auto"></span>${k > 0 ? `<button type="button" class="sm" data-mv="${t.id}" data-d="-1" aria-label="السابق">→</button>` : ''}${k < 3 ? `<button type="button" class="sm" data-mv="${t.id}" data-d="1" aria-label="التالي">←</button>` : ''}<button type="button" class="sm d" data-del="${t.id}" aria-label="حذف">×</button></div></div>`).join('')}</div>`; }).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>عبء العمل حسب المسؤول</h3><div class="bars">${load.map(([p, n, l]) => `<div class="bar"><span>${p}</span><span class="tr"><i class="${l ? 'y' : ''}" style="width:${100 * n / mx}%"></i></span><b class="num">${n}</b></div>`).join('') || '<div class="empty">لا مهام مفتوحة</div>'}</div><p class="mut" style="font-size:13px">الشريط الأصفر: لدى المسؤول مهمة متأخرة.</p></div>`;
+}
+after.tasks = () => {
+  $('#tWho').onchange = e => { sub.tasks = { who: e.target.value }; render(); };
+  let drag = null;
+  $$('.tk').forEach(el => { el.ondragstart = () => { drag = el.dataset.tk; }; });
+  $$('.col').forEach(col => {
+    col.ondragover = e => { e.preventDefault(); col.classList.add('over'); };
+    col.ondragleave = () => col.classList.remove('over');
+    col.ondrop = e => { e.preventDefault(); col.classList.remove('over'); if (drag) moveTask(drag, +col.dataset.col - S.tasks.find(t => t.id === drag).col); };
+  });
+};
+function moveTask(id, d) { const t = S.tasks.find(x => x.id === id); if (!t || !d) return; const n = Math.max(0, Math.min(3, t.col + d)); snap(); t.col = n; log('نقل مهمة إلى: ' + COLS[n], t.title); commit(n === 3 ? 'أُنجزت المهمة' : 'نُقلت إلى ' + COLS[n]); }
+function newTask(pre = {}) {
+  if (!guard('create', 'إنشاء مهمة')) return;
+  dlg(dlgHead('مهمة جديدة') + `<form id="fT" class="fm"><label class="full">المهمة<input name="title" required></label><label>المسؤول<select name="owner">${opt(PEOPLE, pre.owner || 'السكرتير التنفيذي')}</select></label>
+  <label>الاستحقاق<input name="due" type="date" value="${addBD(today(), 2)}"></label><label class="full">المسألة<select name="matter">${matterOpts(pre.matter)}</select></label><div class="row full"><button class="p">إنشاء</button></div></form>`, d => d.querySelector('#fT').onsubmit = e => { e.preventDefault(); const v = formData(e.target); snap(); S.tasks.unshift({ id: uid('t'), ...v, col: 0, src: 'يدوي' }); log('إنشاء مهمة', v.title, true, v.owner); if (v.owner !== ROLES[S.role].n) notify('مهمة جديدة: ' + v.title, 'b', v.owner); closeDlg(); commit('أُنشئت المهمة'); });
+}
+/* ========== 8) محرك الأتمتة: حدث ← شرط ← إجراء، دون تكرار ========== */
+const RULES = [
+  { id: 'R1', n: 'تصعيد المواعيد المستحقة خلال 48 ساعة إلى الشريك المسؤول', when: 'فحص المواعيد', run: fire => allDeadlines().filter(d => daysLeft(d.date) >= 0 && daysLeft(d.date) <= 2).forEach(d => fire(d.id, () => { const p = PARTNER_OF[d.m.track]; notify(`تصعيد: «${d.t}» في ${d.m.id} ${relDay(d.date)}`, 'r', p, d.m.id); })) },
+  { id: 'R2', n: 'تذكير المسؤول بالمواعيد خلال 7 أيام', when: 'فحص المواعيد', run: fire => allDeadlines().filter(d => daysLeft(d.date) > 2 && daysLeft(d.date) <= 7).forEach(d => fire(d.id, () => notify(`تذكير: «${d.t}» — ${d.m.title} ${relDay(d.date)}`, 'a', d.m.owner, d.m.id))) },
+  { id: 'R3', n: 'فتح مهمة معالجة للمواعيد المتأخرة', when: 'فحص المواعيد', run: fire => allDeadlines().filter(d => daysLeft(d.date) < 0).forEach(d => fire(d.id, () => { S.tasks.unshift({ id: uid('t'), title: `معالجة موعد متأخر: ${d.t}`, owner: d.m.owner, due: today(), col: 0, matter: d.m.id, src: 'أتمتة R3' }); notify(`موعد متأخر في ${d.m.id}: فُتحت مهمة معالجة`, 'r', d.m.owner, d.m.id); }, true)) },
+  { id: 'R4', n: 'تصعيد طلب خدمة تجاوز مهلة الرد (يوم عمل)', when: 'فحص الاستقبال', run: fire => S.intake.filter(i => i.stage < 5 && intakeLate(i)).forEach(i => fire(i.id, () => notify(`طلب ${i.id} (${i.client}) تجاوز مهلة الرد`, 'r', 'الرئيس التنفيذي', i.id))) },
+  { id: 'R5', n: 'تذكير المعتمِد بالموافقات المعلقة 3 أيام فأكثر', when: 'فحص الموافقات', run: fire => S.approvals.filter(a => a.status === 'معلق' && -daysLeft(a.date) >= 3).forEach(a => fire(a.id, () => notify(`الموافقة ${a.id} معلقة منذ ${-daysLeft(a.date)} أيام`, 'a', approver(a).who, a.id))) },
+  { id: 'R6', n: 'تنبيه وارد تجاوز مهلة الرد (3 أيام عمل)', when: 'فحص المراسلات', run: fire => S.corr.filter(c => c.dir === 'in' && !c.replied && daysLeft(c.due) < 0).forEach(c => fire(c.id, () => notify(`الوارد ${c.ref} من ${c.party} بلا رد`, 'r', 'السكرتير التنفيذي', c.ref))) },
+  { id: 'R7', n: 'تنبيه الامتثال: طلب صاحب بيانات متبقٍ عليه 7 أيام أو أقل', when: 'فحص حماية البيانات', run: fire => S.dsr.filter(x => x.status !== 'مغلق' && daysLeft(dsrDue(x)) <= 7).forEach(x => fire(x.id, () => notify(`${x.id} (${x.type}) يستحق ${relDay(dsrDue(x))}`, 'r', 'مسؤول الامتثال', x.id))) },
+  { id: 'R8', n: 'مهمة إعداد جدول أعمال لاجتماع خلال 24 ساعة بلا جدول', when: 'فحص الاجتماعات', run: fire => S.meetings.filter(m => !m.agenda.length && daysLeft(m.date) >= 0 && daysLeft(m.date) <= 1).forEach(m => fire(m.id, () => { S.tasks.unshift({ id: uid('t'), title: 'إعداد جدول أعمال: ' + m.title, owner: 'السكرتير التنفيذي', due: m.date, col: 0, matter: '', src: 'أتمتة R8' }); notify('اجتماع بلا جدول أعمال: ' + m.title, 'a', 'السكرتير التنفيذي'); }, true)) },
+  { id: 'R9', n: 'اقتراح إغلاق المسائل المكتملة المواعيد', when: 'فحص المسائل', run: fire => S.matters.filter(m => m.status === 'مفتوحة' && m.deadlines.length && m.deadlines.every(d => d.done)).forEach(m => fire(m.id, () => notify(`اقتراح إغلاق ${m.id}: كل المواعيد منجزة`, 'g', m.owner, m.id), true)) },
+  { id: 'R10', n: 'تذكير مالك المعرفة عند تجاوز تاريخ المراجعة', when: 'فحص المعرفة', run: fire => S.kb.filter(k => daysLeft(k.review) < 0).forEach(k => fire(k.id, () => notify(`مرجع يحتاج مراجعة: ${k.title}`, 'a', k.owner), true)) }
+];
+let lastRun = null;
+function runRules(manual) {
+  if (manual && !guard('run', 'تشغيل محرك الأتمتة')) return;
+  const day = today(); let n = 0, skip = 0; const per = {};
+  RULES.forEach(r => {
+    if (S.rules[r.id] === false) return;
+    per[r.id] = 0;
+    r.run((ent, action, once) => {
+      const k = r.id + '|' + ent + (once ? '' : '|' + day);
+      if (S.fired[k]) { skip++; return; }
+      S.fired[k] = nowStamp(); action(); n++; per[r.id]++;
+    });
+  });
+  lastRun = { at: nowStamp(), n, skip, per };
+  if (n || manual) log('تشغيل محرك الأتمتة', '—', true, `${n} إجراء جديد، ${skip} متجاوز لمنع التكرار`);
+  save();
+  if (manual) { render(); toast(n ? `نُفذ ${n} إجراء جديد، وتُجوهل ${skip} مكرر` : `لا إجراءات جديدة — ${skip} إجراء نُفذ سابقًا ولن يتكرر`); }
+  return n;
+}
+function vAuto() {
+  const f = sub.auto?.f || 'unread';
+  const ns = S.notifs.filter(n => f === 'all' || !n.read);
+  return `<div class="hd"><div><h1>محرك الأتمتة</h1><p class="mut">عشر قواعد تشغيلية على صيغة حدث ← شرط ← إجراء. يعمل المحرك عند الفتح وكل دقيقة، ولا يكرر الإجراء نفسه لنفس السجل في اليوم نفسه. كل تشغيل يُسجل في سجل التدقيق.</p></div>
+  <div class="row"><button type="button" class="y" data-act="runRules">تشغيل المحرك الآن</button><button type="button" data-act="readAll">تعليم الكل كمقروء</button></div></div>
+  ${lastRun ? `<p class="note">آخر تشغيل ${lastRun.at}: ${lastRun.n} إجراء جديد، و${lastRun.skip} تُجوهل لمنع التكرار.</p>` : ''}
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>القواعد</h3>
+  ${RULES.map(r => { const on = S.rules[r.id] !== false; const cnt = Object.keys(S.fired).filter(k => k.startsWith(r.id + '|')).length; return `<div class="li"><button type="button" class="sw ${on ? 'on' : ''}" data-rule="${r.id}" aria-label="تفعيل ${r.id}" aria-pressed="${on}"></button><div class="grow"><b>${r.id}</b> ${esc(r.n)}<br><small>${r.when} · نُفذت ${cnt} مرة</small></div></div>`; }).join('')}
+  </div><div class="card"><h3>صندوق التنبيهات</h3><div class="tabs">${[['unread', 'غير المقروءة'], ['all', 'الكل']].map(([k, n]) => `<button type="button" class="${f === k ? 'on' : ''}" data-sub="auto" data-k="f" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="list">${ns.slice(0, 60).map(n => `<div class="li"><span class="dot ${n.lvl}"></span><div class="grow" style="${n.read ? 'opacity:.6' : ''}">${esc(n.text)}<br><small>إلى: ${esc(n.to || '—')} · ${n.at}</small></div>${n.read ? '' : `<button type="button" class="sm" data-read="${n.id}">تم</button>`}</div>`).join('') || '<div class="empty">لا تنبيهات</div>'}</div></div></div>`;
+}
+
+/* ========== 9) الحوكمة وحماية البيانات ========== */
+function vGov() {
+  const f = sub.gov?.f || 'perm'; const aq = norm(sub.gov?.q || '');
+  const tabs = `<div class="tabs">${[['perm', 'الأدوار والصلاحيات'], ['audit', 'سجل التدقيق'], ['dsr', 'طلبات أصحاب البيانات'], ['kb', 'المعرفة المؤسسية']].map(([k, n]) => `<button type="button" class="${f === k ? 'on' : ''}" data-sub="gov" data-k="f" data-v="${k}">${n}</button>`).join('')}</div>`;
+  let body = '';
+  if (f === 'perm') body = `<div class="card scroll"><table><thead><tr><th>الصلاحية</th>${Object.values(ROLES).map(r => `<th>${r.n}</th>`).join('')}</tr></thead><tbody>${Object.entries(PERM_LABEL).map(([p, n]) => `<tr><td>${n}</td>${Object.keys(ROLES).map(r => `<td>${ROLES[r].can.includes(p) || (p === 'dsr' && r === 'ceo') ? '<span class="tag t-g">نعم</span>' : '<span class="mut">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="grid g3" style="margin-top:16px">${[['أقل صلاحية', 'السكرتير التنفيذي يُعدّ ويُجدول ويُتابع، ولا يعتمد ولا يُصفّي تعارضًا.'], ['فصل المهام', 'من يرفع الطلب لا يعتمده إلا بصلاحية أعلى؛ وتصفية التعارض للامتثال.'], ['أثر قابل للتتبع', 'كل محاولة، ناجحة أو مرفوضة، تُسجل بالوقت والدور والسبب.']].map(([h, p]) => `<div class="card"><h3>${h}</h3><p class="mut">${p}</p></div>`).join('')}</div>`;
+  if (f === 'audit') { const rows = S.audit.filter(a => !aq || norm(a.action + a.ref + a.who + a.note).includes(aq)); body = `<div class="row" style="margin-bottom:10px"><input id="aq" value="${esc(sub.gov?.q || '')}" placeholder="تصفية السجل" style="flex:1;max-width:420px"><button type="button" data-act="csvAudit">نسخ CSV</button><span class="mut">${rows.length} قيد · ${S.audit.filter(a => !a.ok).length} محاولة مرفوضة</span></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>الوقت</th><th>الدور</th><th>الإجراء</th><th>المرجع</th><th>النتيجة</th><th>ملاحظة</th></tr></thead><tbody>${rows.slice(0, 150).map(a => `<tr><td class="num">${a.at}</td><td>${esc(a.who)}</td><td>${esc(a.action)}</td><td>${esc(a.ref)}</td><td>${a.ok ? '<span class="tag t-g">نجح</span>' : '<span class="tag t-r">مرفوض</span>'}</td><td>${esc(a.note)}</td></tr>`).join('') || '<tr><td colspan="6"><div class="empty">لا قيود بعد — أي إجراء تقوم به يظهر هنا</div></td></tr>'}</tbody></table></div>`; }
+  if (f === 'dsr') body = `<div class="row" style="margin-bottom:10px"><button type="button" class="y" data-act="newDsr">تسجيل طلب</button><span class="mut">المهلة الأولية 30 يومًا من الاستلام، والتمديد مشروط ومسبب.</span></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>الرقم</th><th>النوع</th><th>صاحب الطلب</th><th>الاستلام</th><th>الاستحقاق</th><th>التحقق</th><th>الحالة</th><th></th></tr></thead><tbody>${S.dsr.map(x => `<tr><td class="num">${x.id}</td><td>${esc(x.type)}</td><td>${esc(x.subject)}</td><td>${dG(x.received)}</td><td>${x.status === 'مغلق' ? '—' : `<span class="tag t-${daysLeft(dsrDue(x)) < 0 ? 'r' : daysLeft(dsrDue(x)) <= 7 ? 'a' : 'g'}">${dG(dsrDue(x))} · ${relDay(dsrDue(x))}</span>`}</td><td>${x.verified ? '<span class="tag t-g">تم</span>' : '<span class="tag t-a">مطلوب</span>'}</td><td>${esc(x.status)}</td><td class="row">${!x.verified ? `<button type="button" class="sm" data-dsr="ver" data-id="${x.id}">تأكيد الهوية</button>` : ''}${x.status !== 'مغلق' && x.verified ? `<button type="button" class="sm" data-dsr="close" data-id="${x.id}">إغلاق بقرار</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="mut" style="font-size:13.5px;margin-top:10px">المرجع: نظام حماية البيانات الشخصية ولائحته التنفيذية — <a href="https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2" rel="noopener">بوابة سدايا</a>. يُراجع المرجع الرسمي قبل الاعتماد؛ النموذج لا يرسل بيانات ولا ينفذ الحق آليًا.</p>`;
+  if (f === 'kb') body = `<div class="row" style="margin-bottom:10px"><button type="button" class="y" data-act="newKb">إضافة مرجع</button><span class="mut">لكل مرجع مالك ومصدر معتمد وتاريخ مراجعة.</span></div><div class="card scroll"><table class="stack"><thead><tr><th>المرجع</th><th>المالك</th><th>المصدر</th><th>المراجعة القادمة</th><th></th></tr></thead><tbody>${S.kb.map(k => `<tr><td>${esc(k.title)}</td><td>${esc(k.owner)}</td><td>${esc(k.source)}</td><td><span class="tag t-${daysLeft(k.review) < 0 ? 'r' : 'g'}">${dG(k.review)}</span></td><td><button type="button" class="sm" data-kbr="${k.id}">تمت المراجعة</button></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="hd"><div><h1>الحوكمة وحماية البيانات</h1><p class="mut">صلاحيات حسب الدور، وسجل تدقيق لكل إجراء، وسجل طلبات أصحاب البيانات بمهلها، ومعرفة مؤسسية بمالك ومراجعة دورية — تطبيقًا لتوجه الشركة في أمن المعلومات وضمان الجودة.</p></div></div>${tabs}${body}`;
+}
+after.gov = () => { const q = $('#aq'); if (q) q.oninput = () => { sub.gov.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { render(); const n = $('#aq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); }; };
+function dsrAct(k, id) {
+  if (!guard('dsr', 'معالجة طلب صاحب بيانات')) return;
+  const x = S.dsr.find(y => y.id === id); if (!x) return;
+  if (k === 'ver') { snap(); x.verified = true; x.status = 'قيد المعالجة'; log('تأكيد هوية صاحب الطلب', id); return commit('تأكدت الهوية — بدأت المعالجة'); }
+  askReason('قرار إغلاق ' + id + ' (ما الذي نُفّذ أو سبب الرفض النظامي)', r => { snap(); x.status = 'مغلق'; x.decision = r; log('إغلاق طلب صاحب بيانات', id, true, r); commit('أُغلق ' + id); });
+}
+function newDsr() {
+  if (!guard('dsr', 'تسجيل طلب صاحب بيانات')) return;
+  dlg(dlgHead('طلب صاحب بيانات') + `<form id="fDs" class="fm"><label>نوع الحق<select name="type">${opt(['حق العلم', 'حق الوصول', 'حق الحصول على نسخة', 'حق التصحيح', 'حق الإتلاف'])}</select></label><label>صاحب الطلب (وصف دون بيانات زائدة)<input name="subject" required placeholder="مثال: عميل سابق"></label><label>تاريخ الاستلام<input name="received" type="date" value="${today()}"></label><div class="row full"><button class="p">تسجيل وحساب المهلة</button></div></form>`, d => d.querySelector('#fDs').onsubmit = e => { e.preventDefault(); const v = formData(e.target); snap(); S.seq.dsr++; const x = { id: 'DSR-' + String(S.seq.dsr).padStart(3, '0'), ...v, verified: false, status: 'بانتظار التحقق' }; S.dsr.unshift(x); log('تسجيل طلب صاحب بيانات', x.id); closeDlg(); commit(`سُجّل ${x.id} — يستحق ${dG(dsrDue(x))}`); });
+}
+function newKb() {
+  if (!guard('create', 'إضافة مرجع معرفة')) return;
+  dlg(dlgHead('مرجع معرفة') + `<form id="fK" class="fm"><label class="full">العنوان<input name="title" required></label><label>المالك<select name="owner">${opt(PEOPLE)}</select></label><label>المصدر المعتمد<input name="source" required></label><label>دورة المراجعة<select name="cyc">${opt([['90', 'كل 3 أشهر'], ['180', 'كل 6 أشهر'], ['365', 'سنويًا']])}</select></label><div class="row full"><button class="p">إضافة</button></div></form>`, d => d.querySelector('#fK').onsubmit = e => { e.preventDefault(); const v = formData(e.target); snap(); S.kb.unshift({ id: uid('k'), title: v.title, owner: v.owner, source: v.source, review: addDays(today(), +v.cyc) }); log('إضافة مرجع معرفة', v.title); closeDlg(); commit('أُضيف المرجع'); });
+}
+
+/* ========== 10) الفعاليات والمحتوى ========== */
+const EV_CHECK = [['hall', 'حجز القاعة أو المنصة'], ['invite', 'إرسال الدعوات والتسجيل'], ['speakers', 'تأكيد المتحدثين'], ['live', 'ترتيب البث المباشر'], ['material', 'المواد والعرض التقديمي'], ['follow', 'المتابعة بعد الفعالية']];
+const CT_STAGES = ['فكرة', 'مسودة', 'مراجعة الشريك', 'تدقيق لغوي', 'منشور'];
+function vEvents() {
+  return `<div class="hd"><div><h1>الفعاليات والمحتوى المعرفي</h1><p class="mut">إدارة اللقاءات المفتوحة وورش العمل والمقالات والنشرات الدورية التي تبني حضور الشركة المعرفي، بقائمة تجهيز ومراحل نشر تمر باعتماد الشريك.</p></div>
+  <div class="row"><button type="button" class="y" data-act="newEv">فعالية جديدة</button><button type="button" data-act="newCt">محتوى جديد</button></div></div>
+  <div class="grid g2">${S.events.sort((a, b) => a.date.localeCompare(b.date)).map(e => { const done = EV_CHECK.filter(([k]) => e.checks[k]).length; return `<div class="card"><h3><span>${esc(e.title)}</span><span class="tag t-${daysLeft(e.date) <= 7 && done < 6 ? 'r' : 'b'}">${relDay(e.date)}</span></h3><p class="mut" style="font-size:14px">${esc(e.kind)} · ${dG(e.date)} · ${dH(e.date)} · ${esc(e.place)} · ${trk(e.track).s}</p>
+  <div class="prog" style="margin:8px 0"><i style="width:${100 * done / 6}%"></i></div><small class="mut">${done} من 6 مكتملة</small>
+  <div style="margin-top:6px">${EV_CHECK.map(([k, n]) => `<label class="chk"><input type="checkbox" data-evc="${e.id}|${k}" ${e.checks[k] ? 'checked' : ''}>${n}</label>`).join('')}</div></div>`; }).join('')}</div>
+  <h2 style="margin:24px 0 10px">خط إنتاج المحتوى</h2><div class="card scroll"><table class="stack"><thead><tr><th>العنوان</th><th>المسار</th><th>المالك</th><th>المرحلة</th><th>الموعد</th><th></th></tr></thead><tbody>
+  ${S.content.map(c => `<tr><td>${esc(c.title)}</td><td>${trk(c.track).s}</td><td>${esc(c.owner)}</td><td><div class="stp" style="margin:0">${CT_STAGES.map((s, k) => `<span class="${k < c.stage ? 'done' : k === c.stage ? 'cur' : ''}">${s}</span>`).join('')}</div></td><td>${dG(c.date)}</td><td>${c.stage < 4 ? `<button type="button" class="sm" data-ct="${c.id}">${c.stage === 2 ? 'اعتماد الشريك' : 'المرحلة التالية'}</button>` : '<span class="tag t-g">منشور</span>'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function ctNext(id) {
+  const c = S.content.find(x => x.id === id); if (!c) return;
+  if (c.stage === 2 && !can('approve') && !can('approveAny')) return deny('اعتماد محتوى للنشر (مقصور على الشركاء)');
+  snap(); c.stage++; log('تقدم المحتوى إلى: ' + CT_STAGES[c.stage], c.title); commit('انتقل إلى: ' + CT_STAGES[c.stage]);
+}
+function newEv() {
+  if (!guard('create', 'إضافة فعالية')) return;
+  dlg(dlgHead('فعالية جديدة') + `<form id="fE" class="fm"><label class="full">العنوان<input name="title" required></label><label>النوع<select name="kind">${opt(['لقاء مفتوح', 'ورشة عمل', 'محاضرة', 'ندوة عن بعد'])}</select></label><label>التاريخ<input name="date" type="date" value="${addDays(today(), 21)}"></label><label>المكان<input name="place" value="الرياض"></label><label>المسار<select name="track">${trackOpts()}</select></label><div class="row full"><button class="p">إضافة</button></div></form>`, d => d.querySelector('#fE').onsubmit = e => { e.preventDefault(); const v = formData(e.target); snap(); S.events.push({ id: uid('e'), ...v, checks: {} }); log('إضافة فعالية', v.title); closeDlg(); commit('أُضيفت الفعالية'); });
+}
+function newCt() {
+  if (!guard('create', 'إضافة محتوى')) return;
+  dlg(dlgHead('محتوى جديد') + `<form id="fC" class="fm"><label class="full">العنوان<input name="title" required></label><label>المسار<select name="track">${trackOpts()}</select></label><label>المالك<select name="owner">${opt(PEOPLE)}</select></label><label>موعد النشر<input name="date" type="date" value="${addDays(today(), 14)}"></label><div class="row full"><button class="p">إضافة</button></div></form>`, d => d.querySelector('#fC').onsubmit = e => { e.preventDefault(); const v = formData(e.target); snap(); S.content.push({ id: uid('a'), ...v, stage: 0 }); log('إضافة محتوى', v.title); closeDlg(); commit('أُضيف المحتوى'); });
+}
+
+/* ========== 11) التقارير ========== */
+function weeklyReport() {
+  const open = S.matters.filter(m => m.status === 'مفتوحة');
+  const dls = allDeadlines().filter(d => daysLeft(d.date) <= 7).sort((a, b) => a.date.localeCompare(b.date));
+  const ap = S.approvals.filter(a => a.status === 'معلق');
+  const lateT = overdueTasks();
+  const L = [`التقرير التنفيذي الأسبوعي — ${dG(today())} (${dH(today())})`, '', 'الخلاصة'];
+  L.push(`• ${open.length} مسألة مفتوحة بقيمة تقديرية ${sar(open.reduce((s, m) => s + m.value, 0))}.`);
+  L.push(`• ${dls.length} موعدًا خلال 7 أيام، منها ${dls.filter(d => daysLeft(d.date) < 0).length} متأخر.`);
+  L.push(`• ${ap.length} موافقة معلقة بإجمالي ${sar(ap.reduce((s, a) => s + a.amount, 0))}.`);
+  L.push(`• ${S.intake.filter(i => i.stage < 5).length} طلب خدمة قيد المعالجة، منها ${S.intake.filter(i => i.stage < 5 && intakeLate(i)).length} تجاوز مهلة الرد.`);
+  L.push(`• ${lateT.length} مهمة متأخرة من ${S.tasks.filter(t => t.col !== 3).length} مفتوحة.`);
+  L.push('', 'المسائل حسب المسار'); TRACKS.forEach(t => { const n = open.filter(m => m.track === t.id).length; if (n) L.push(`• ${t.n}: ${n}`); });
+  L.push('', 'أعلى المسائل مخاطرة'); [...open].sort((a, b) => risk(b) - risk(a)).slice(0, 5).forEach(m => L.push(`• ${m.id} ${m.title} — ${risk(m)} — ${m.owner}`));
+  L.push('', 'مواعيد الأسبوع'); dls.forEach(d => L.push(`• ${dG(d.date)}: ${d.t} — ${d.m.id} — ${dlLabel(d.date)}`));
+  L.push('', 'حماية البيانات'); S.dsr.filter(x => x.status !== 'مغلق').forEach(x => L.push(`• ${x.id} ${x.type}: يستحق ${dG(dsrDue(x))}`));
+  L.push('', 'سجل التدقيق: ' + S.audit.length + ' قيد، منها ' + S.audit.filter(a => !a.ok).length + ' محاولة مرفوضة.');
+  L.push('', 'المصدر: سجلات المنصة لحظة الإنشاء. البيانات افتراضية.');
+  return L.join('\n');
+}
+function vReports() {
+  const open = S.matters.filter(m => m.status === 'مفتوحة');
+  const byOwner = PEOPLE.map(p => [p, open.filter(m => m.owner === p).length]).filter(x => x[1]); const mx = Math.max(1, ...byOwner.map(x => x[1]));
+  const val = TRACKS.map(t => [t.s, open.filter(m => m.track === t.id).reduce((s, m) => s + m.value, 0)]); const mv = Math.max(1, ...val.map(x => x[1]));
+  return `<div class="hd"><div><h1>التقارير</h1><p class="mut">تقارير تُحسب مباشرة من السجلات لحظة طلبها، لا من جداول تُجمع يدويًا.</p></div>
+  <div class="row"><button type="button" class="y" data-act="copyReport">نسخ التقرير الأسبوعي</button><button type="button" data-act="printReport">طباعة</button></div></div>
+  <div class="grid g2"><div class="card"><h3>القيمة التقديرية حسب المسار</h3><div class="bars">${val.map(([n, v]) => `<div class="bar"><span>${n}</span><span class="tr"><i style="width:${100 * v / mv}%"></i></span><b class="num" style="font-size:12px">${v >= 1e6 ? (v / 1e6).toFixed(1) + 'م' : Math.round(v / 1e3) + 'ألف'}</b></div>`).join('')}</div></div>
+  <div class="card"><h3>المسائل حسب المسؤول</h3><div class="bars">${byOwner.map(([p, n]) => `<div class="bar"><span>${p}</span><span class="tr"><i class="y" style="width:${100 * n / mx}%"></i></span><b class="num">${n}</b></div>`).join('')}</div></div></div>
+  <div class="card" style="margin-top:16px"><h3>التقرير التنفيذي الأسبوعي</h3><div class="doc" id="rep"></div></div>`;
+}
+after.reports = () => { $('#rep').textContent = weeklyReport(); };
+
+/* ========== 12) القيمة وخطة 90 يومًا ========== */
+function vPlan() {
+  const map = [
+    ['الرد على طلبات الخدمة خلال يوم عمل', 'استقبال بمهلة محسوبة بأيام العمل وتصعيد تلقائي (R4) ومؤشر التزام', 'intake'],
+    ['فحص تعارض المصالح و«اعرف عميلك» قبل القبول', 'فحص آلي مقابل السجل، وتصفية بقرار مسبّب للامتثال فقط، وقائمة تحقق', 'intake'],
+    ['عرض الأتعاب قبل بدء العمل', 'عرض يُوجَّه آليًا للمعتمِد حسب المصفوفة، ثم خطاب تكليف ثنائي اللغة', 'approvals'],
+    ['ثمانية مسارات قانونية في مكتبين', 'سجل موحد ومواعيد بالهجري والميلادي ولوحة لكل مسار ومكتب', 'matters'],
+    ['إدارة المشاريع القانونية المعقدة', 'مراحل ومواعيد ومهام وعبء عمل لكل مسؤول', 'tasks'],
+    ['التمكين التقني ومنصة داخلية للمتابعة', 'إحاطة يومية وتقرير أسبوعي يُحسبان من السجلات، ومحرك أتمتة بعشر قواعد', 'auto'],
+    ['أمن المعلومات وضمان الجودة', 'أدوار وصلاحيات، وسجل تدقيق، ورفض مسبّب، وطلبات أصحاب البيانات بمهلها', 'gov'],
+    ['أطر الحوكمة ومصفوفات الصلاحيات', 'مصفوفة تفويض قابلة للضبط والتدقيق — من جنس ما تقدمه الشركة لعملائها', 'approvals'],
+    ['الحضور المعرفي: فعاليات ومقالات ونشرات', 'قوائم تجهيز الفعاليات وخط إنتاج محتوى باعتماد الشريك', 'events'],
+    ['دعم الإدارة العليا مباشرة', 'جدول اجتماعات بكشف التعارض، ومحاضر تُستخرج منها المهام، وصادر ووارد مرقم', 'agenda']
+  ];
+  return `<div class="hd"><div><h1>كيف يخدم هذا العمل مسارات قانونية</h1><p class="mut">كل وحدة هنا مبنية على ما تعلنه الشركة عن نفسها: ثمانية مسارات، ومكتبا الرياض والظهران، والرد خلال يوم عمل، وفحص التعارض، والتمكين التقني، وأمن المعلومات. الهدف: أن يعمل المكتب التنفيذي بإيقاع ثابت، وأن ترى القيادة المخاطر قبل وقوعها.</p></div></div>
+  <section class="hero"><div class="big"><div class="n num">12</div><h2>وحدة تعمل الآن وتتكامل عبر سجل واحد</h2><p>كل إجراء في أي وحدة ينعكس على الإحاطة والتقارير وسجل التدقيق فورًا. لا يُرسل شيء خارج المتصفح.</p></div>
+  <div class="brief"><h3>دوري المقترح: سكرتير تنفيذي وإداري</h3><div class="list">${[['ضبط إيقاع الإدارة', 'الإحاطة اليومية، والاجتماعات، والمحاضر، ومتابعة القرارات حتى الإغلاق'], ['حارس المهل', 'لا موعد ولا طلب خدمة ولا وارد يفوت دون تصعيد موثق'], ['بوابة المراسلات', 'صادر مرقم ومعتمد، ووارد بمهلة رد'], ['شريك في التحول الرقمي', 'أتمتة ما يتكرر بعد قياس خط الأساس، وبحوكمة واضحة']].map(([h, p]) => `<div class="li"><span class="dot b"></span><div class="grow"><b>${h}</b><br><small>${p}</small></div></div>`).join('')}</div></div></section>
+  <div class="card"><h3>من توجه الشركة إلى وحدة تعمل</h3>${map.map(([a, b, v]) => `<div class="map"><b>${a}</b><span class="mut">${b}</span><a href="#${v}">افتح الوحدة</a></div>`).join('')}</div>
+  <h2 style="margin:24px 0 10px">أول 90 يومًا</h2><div class="grid g3">${[['الأيام 1–30', 'اكتشاف وخط أساس', 'رسم مسار المكتب التنفيذي الفعلي: الطلبات، المهل، الموافقات، المراسلات. قياس زمن الرد ونسبة المهل الفائتة قبل أي تغيير.'], ['الأيام 31–60', 'تشغيل محدود', 'تطبيق الإحاطة اليومية وسجل المهل والصادر والوارد على مكتب واحد، داخل منصة الشركة المعتمدة وبصلاحياتها.'], ['الأيام 61–90', 'قرار بالأدلة', 'مقارنة النتائج بخط الأساس، ثم قرار التوسع إلى المكتب الثاني أو التعديل أو الإيقاف.']].map(([h, s, p]) => `<div class="card"><h3>${h}</h3><p><b>${s}</b></p><p class="mut">${p}</p></div>`).join('')}</div>
+  <h2 style="margin:24px 0 10px">جولة عرض في خمس دقائق</h2><div class="card"><div class="list">${[['intake', 'استقبال الطلبات', 'افتح الطلب IN-0041: سيظهر تعارض محتمل لأن مقدم الطلب طرف مقابل في مسألة قائمة. بدّل الدور إلى «مسؤول الامتثال» لتصفيته بقرار مسبّب.'], ['approvals', 'الموافقات', 'بدور «شريك» حاول اعتماد خطاب التكليف بقيمة 480 ألف: سيُرفض ويُسجل لأنه من صلاحية الرئيس التنفيذي.'], ['agenda', 'المحاضر', 'افتح اجتماع الشركاء، اقترح جدول الأعمال من البيانات، ثم اكتب «إجراء: ... @محامٍ أول غدًا» واحفظ: تُنشأ المهمة تلقائيًا.'], ['auto', 'الأتمتة', 'شغّل المحرك مرتين: المرة الثانية لا تكرر أي إجراء.'], ['gov', 'سجل التدقيق', 'كل ما سبق، بما فيه المحاولات المرفوضة، موثق بالوقت والدور.']].map(([v, h, p], k) => `<div class="li"><span class="tag t-y num">${k + 1}</span><div class="grow"><a href="#${v}"><b>${h}</b></a><br><small>${p}</small></div></div>`).join('')}</div></div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><h3>الحدود المعلنة</h3><ul class="mut" style="margin:0;padding-inline-start:18px"><li>نموذج يعمل محليًا في المتصفح ببيانات افتراضية؛ لا يتصل بأنظمة الشركة ولا يرسل رسائل.</li><li>لا يقدم رأيًا قانونيًا، ولا يتضمن نسب توفير مفترضة؛ القيمة تُقاس في التجربة.</li><li>المهل النظامية الفعلية تُعتمد من المرجع الرسمي ومن المحامي المسؤول.</li><li>بُرمج بمساعدة أداة ذكاء اصطناعي تحت توجيهي، وتوليت تحديد المتطلبات والضوابط واختبار السيناريوهات.</li></ul></div>
+  <div class="card"><h3>إدارة بيانات النموذج</h3><p class="mut">البيانات محفوظة في هذا المتصفح. يمكن نسخها احتياطيًا أو استعادتها أو إعادة البيانات الافتراضية.</p><div class="row"><button type="button" data-act="backup">نسخ احتياطي</button><button type="button" data-act="restore">استعادة</button><button type="button" class="d" data-act="reset">إعادة البيانات الافتراضية</button></div></div></div>`;
+}
+
+/* ========== البحث والأوامر السريعة ========== */
+let palIdx = 0, palItems = [];
+function palSearch(q) {
+  const n = norm(q); const items = [];
+  if (/^(مهمة|إجراء)\s*:/.test(q.trim())) {
+    const t = parseActions('إجراء: ' + q.replace(/^(مهمة|إجراء)\s*:\s*/, ''), 'أمر سريع')[0];
+    if (t) items.push({ t: `إنشاء مهمة: «${t.title}»`, s: `${t.owner} · ${dG(t.due)}`, f: () => { if (!guard('create', 'إنشاء مهمة')) return; snap(); t.src = 'أمر سريع'; S.tasks.unshift(t); log('إنشاء مهمة بأمر سريع', t.title); commit('أُنشئت المهمة'); go('tasks'); } });
+  }
+  [['طلب خدمة جديد', newIntake], ['مسألة جديدة', newMatter], ['اجتماع جديد', newMeeting], ['مهمة جديدة', () => newTask()], ['تسجيل وارد', newIn], ['طلب موافقة', newAp], ['تشغيل محرك الأتمتة', () => runRules(true)], ['نسخ التقرير الأسبوعي', () => copyText(weeklyReport())], ['تراجع عن آخر إجراء', undo]].forEach(([t, f]) => { if (!n || norm(t).includes(n)) items.push({ t, s: 'أمر', f }); });
+  VIEWS.forEach(([id, t]) => { if (!n || norm(t).includes(n)) items.push({ t: 'اذهب إلى: ' + t, s: 'صفحة', f: () => go(id) }); });
+  if (n) {
+    S.matters.forEach(m => { if (norm(m.title + m.id + m.client).includes(n)) items.push({ t: m.title, s: 'مسألة · ' + m.id, f: () => go('matters', null, () => openMatter(m.id)) }); });
+    S.tasks.forEach(t => { if (norm(t.title).includes(n)) items.push({ t: t.title, s: 'مهمة · ' + t.owner, f: () => go('tasks') }); });
+    S.corr.forEach(c => { if (norm(c.subject + c.ref + c.party).includes(n)) items.push({ t: c.subject, s: c.ref, f: () => go('corr') }); });
+    S.meetings.forEach(m => { if (norm(m.title).includes(n)) items.push({ t: m.title, s: 'اجتماع · ' + dG(m.date), f: () => go('agenda', null, () => openMeeting(m.id)) }); });
+    S.intake.forEach(i => { if (norm(i.client + i.id + i.subject).includes(n)) items.push({ t: i.client + ' — ' + i.subject, s: 'طلب · ' + i.id, f: () => go('intake') }); });
+  }
+  palItems = items.slice(0, 30); palIdx = 0; drawPal();
+}
+function drawPal() { $('#palRes').innerHTML = palItems.map((x, k) => `<button type="button" class="${k === palIdx ? 'on' : ''}" data-pi="${k}"><span>${esc(x.t)}</span><small>${esc(x.s)}</small></button>`).join('') || '<div class="empty">لا نتائج</div>'; }
+function openPal() { $('#palOv').classList.add('on'); const i = $('#palIn'); i.value = ''; palSearch(''); i.focus(); }
+function closePal() { $('#palOv').classList.remove('on'); }
+function quickAdd() {
+  dlg(dlgHead('إضافة سريعة') + `<p class="mut">اكتب بلغة طبيعية: «مهمة: مراجعة مسودة العقد @مستشار قانوني بعد 3 أيام»</p><form id="fQ" class="row"><input name="q" style="flex:1" placeholder="مهمة: ..." required><button class="p">إضافة</button></form>
+  <div class="grid g3" style="margin-top:14px">${[['طلب خدمة', newIntake], ['مسألة', newMatter], ['اجتماع', newMeeting], ['وارد', newIn], ['طلب موافقة', newAp], ['مهمة بنموذج', () => newTask()]].map(([n], k) => `<button type="button" data-qa="${k}">${n}</button>`).join('')}</div>`, d => {
+    const fns = [newIntake, newMatter, newMeeting, newIn, newAp, () => newTask()];
+    d.querySelectorAll('[data-qa]').forEach(b => b.onclick = () => fns[+b.dataset.qa]());
+    d.querySelector('#fQ').onsubmit = e => { e.preventDefault(); if (!guard('create', 'إنشاء مهمة')) return; const q = formData(e.target).q; const t = parseActions('إجراء: ' + q.replace(/^(مهمة|إجراء)\s*:\s*/, ''), 'إضافة سريعة')[0]; if (!t) return toast('اكتب وصفًا أوضح'); snap(); S.tasks.unshift(t); log('إنشاء مهمة بإضافة سريعة', t.title); closeDlg(); commit(`أُنشئت المهمة لـ ${t.owner} — ${dG(t.due)}`); };
+  });
+}
+/* ========== الربط والتشغيل ========== */
+const ACTS = {
+  quick: quickAdd, copyBrief: () => copyText(briefText()), runRules: () => runRules(true), newIntake, newMatter, csvMatters, newMeeting, newIn, tpls: tplPicker, newAp, newTask: () => newTask(),
+  readAll: () => { S.notifs.forEach(n => n.read = true); commit(); }, csvAudit: () => copyText([['الوقت', 'الدور', 'الإجراء', 'المرجع', 'النتيجة', 'ملاحظة'], ...S.audit.map(a => [a.at, a.who, a.action, a.ref, a.ok ? 'نجح' : 'مرفوض', a.note])].map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n')),
+  newDsr, newKb, newEv, newCt, copyReport: () => copyText(weeklyReport()), printReport: () => { try { window.print(); } catch (e) { toast('الطباعة غير متاحة هنا — استخدم «نسخ التقرير»'); } },
+  backup: () => copyText(JSON.stringify(S, (k, v) => k === 'undo' ? null : v === Infinity ? null : v)),
+  restore: () => dlg(dlgHead('استعادة نسخة احتياطية') + `<form id="fRs" class="fm"><label class="full">الصق نص النسخة الاحتياطية<textarea name="j" style="min-height:200px" required></textarea></label><label class="full">أو اختر ملفًا<input type="file" id="rsFile" accept=".json,.txt"></label><div class="row full"><button class="p">استعادة</button></div></form>`, d => {
+    d.querySelector('#rsFile').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => d.querySelector('textarea').value = t); };
+    d.querySelector('#fRs').onsubmit = e => { e.preventDefault(); try { const o = JSON.parse(formData(e.target).j); if (o.v !== 1 || !Array.isArray(o.matters)) throw 0; o.doa.forEach(x => { if (x.max === null) x.max = Infinity; }); snap(); const u = S.undo; S = o; S.undo = u; log('استعادة نسخة احتياطية', '—'); closeDlg(); commit('تمت الاستعادة'); } catch (er) { toast('النص غير صالح كنسخة احتياطية'); } };
+  }),
+  reset: () => dlg(dlgHead('إعادة البيانات الافتراضية') + '<p>ستُستبدل كل البيانات الحالية في هذا المتصفح بالبيانات الافتراضية. يمكن التراجع مباشرة بعد ذلك.</p><div class="row"><button type="button" class="d" id="doReset">تأكيد الإعادة</button></div>', d => d.querySelector('#doReset').onclick = () => { snap(); const u = S.undo; S = seed(); S.undo = u; log('إعادة البيانات الافتراضية', '—'); runRules(false); closeDlg(); commit('أُعيدت البيانات الافتراضية'); })
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a,tr,[data-matter]'); if (!t) return;
+  if (t.closest('#ov') && t.matches('[data-close]')) return closeDlg();
+  const d = t.dataset;
+  if (d.act && ACTS[d.act]) { e.preventDefault(); return ACTS[d.act](); }
+  if (d.go) { e.preventDefault(); return go(d.go, d.sub ? { mode: d.sub } : null); }
+  if (d.sub && d.k) { sub[d.sub] = Object.assign(sub[d.sub] || {}, { [d.k]: d.v }); return render(); }
+  if (d.track) { e.preventDefault(); sub.matters = Object.assign(sub.matters || {}, { track: d.track, mode: 'list' }); return go('matters'); }
+  if (d.matter) { e.preventDefault(); closeDlg(); return openMatter(d.matter); }
+  if (d.meet) { e.preventDefault(); return openMeeting(d.meet); }
+  if (d.in) return intakeAct(d.in, d.id);
+  if (d.cr) return corrAct(d.cr, d.id);
+  if (d.ap) return apAct(d.ap, d.id);
+  if (d.doa) return editDoa(+d.doa);
+  if (d.mv) return moveTask(d.mv, +d.d);
+  if (d.del) { if (!guard('edit', 'حذف مهمة')) return; snap(); const x = S.tasks.find(y => y.id === d.del); S.tasks = S.tasks.filter(y => y.id !== d.del); log('حذف مهمة', x ? x.title : ''); return commit('حُذفت المهمة'); }
+  if (d.rule) { if (!guard('config', 'تفعيل أو إيقاف قاعدة أتمتة')) return; snap(); S.rules[d.rule] = S.rules[d.rule] === false; log((S.rules[d.rule] ? 'تفعيل' : 'إيقاف') + ' قاعدة', d.rule); return commit(); }
+  if (d.read) { const n = S.notifs.find(x => x.id === d.read); if (n) n.read = true; return commit(); }
+  if (d.dsr) return dsrAct(d.dsr, d.id);
+  if (d.kbr) { const k = S.kb.find(x => x.id === d.kbr); snap(); k.review = addDays(today(), 180); log('مراجعة مرجع معرفة', k.title); return commit('سُجلت المراجعة — القادمة ' + dG(k.review)); }
+  if (d.ct) return ctNext(d.ct);
+  if (d.pi) { const it = palItems[+d.pi]; closePal(); return it && it.f(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.kyc) { const i = S.intake.find(x => x.id === t.dataset.id); snap(); i.kyc[t.dataset.kyc] = t.checked; log('تحديث قائمة اعرف عميلك', i.id, true, t.dataset.kyc); return commit(); }
+  if (t.dataset.dldone) { const [mid, did] = t.dataset.dldone.split('|'); const m = findMatter(mid); const x = m.deadlines.find(y => y.id === did); snap(); x.done = true; log('إنجاز موعد', mid, true, x.t); return commit('أُنجز: ' + x.t); }
+  if (t.dataset.evc) { const [eid, k] = t.dataset.evc.split('|'); const ev = S.events.find(x => x.id === eid); snap(); ev.checks[k] = t.checked; log('تحديث تجهيز فعالية', ev.title, true, k); return commit(); }
+});
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') closeDlg(); });
+$('#palOv').addEventListener('click', e => { if (e.target.id === 'palOv') closePal(); });
+$('#openPal').onclick = openPal;
+$('#palIn').oninput = e => palSearch(e.target.value);
+$('#palIn').onkeydown = e => {
+  if (e.key === 'ArrowDown') { palIdx = Math.min(palItems.length - 1, palIdx + 1); drawPal(); e.preventDefault(); }
+  if (e.key === 'ArrowUp') { palIdx = Math.max(0, palIdx - 1); drawPal(); e.preventDefault(); }
+  if (e.key === 'Enter') { const it = palItems[palIdx]; closePal(); it && it.f(); }
+};
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPal(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); }
+  if (e.key === 'Escape') { closeDlg(); closePal(); }
+});
+$('#role').innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}">${r.n}</option>`).join('');
+$('#role').onchange = e => { S.role = e.target.value; log('تبديل الدور', ROLES[S.role].n); commit('الدور الحالي: ' + ROLES[S.role].n); };
+function route() { const h = location.hash.slice(1); cur = VIEWS.some(v => v[0] === h) ? h : 'dash'; closeDlg(); render(); window.scrollTo(0, 0); runPend(); }
+window.addEventListener('hashchange', route);
+function tickToday() { $('#today').textContent = dG(today()) + ' · ' + dH(today()); }
+
+S = load();
+runRules(false);
+tickToday();
+route();
+let lastDay = today();
+const ticker = setInterval(() => { const n = runRules(false); if (today() !== lastDay) { lastDay = today(); tickToday(); } if (n && !$('#ov').classList.contains('on')) render(); }, 60000);
+})();
+</script>
+</body>
+</html>
