@@ -26,7 +26,7 @@ function openMeeting(id) {
     d.querySelector('#autoAg').onclick = () => {
       snap(); const add = [];
       const crit = allDeadlines().filter(x => daysLeft(x.date) <= 7).slice(0, 3).map(x => 'موعد: ' + x.t + ' — ' + x.m.title);
-      const ap = S.approvals.filter(a => a.status === 'معلق').slice(0, 2).map(a => 'اعتماد: ' + a.subject);
+      const ap = AP().filter(a => a.status === 'معلق').slice(0, 2).map(a => 'اعتماد: ' + a.subject);
       const inn = S.intake.filter(i => i.stage < 5).length; if (inn) add.push(`طلبات الخدمة الجديدة (${inn})`);
       [...crit, ...ap, ...add].forEach(x => { if (!m.agenda.includes(x)) m.agenda.push(x); });
       log('اقتراح جدول أعمال من البيانات', m.title); save(); render(); openMeeting(id);
@@ -130,7 +130,7 @@ function tplPicker() {
 /* ========== 6) الموافقات ومصفوفة الصلاحيات ========== */
 function vApprovals() {
   const f = sub.approvals?.f || 'معلق';
-  const list = S.approvals.filter(a => f === 'all' || a.status === f);
+  const list = AP().filter(a => f === 'all' || a.status === f);
   return `<div class="hd"><div><h1>الموافقات ومصفوفة الصلاحيات</h1><p class="mut">كل طلب يُوجَّه تلقائيًا إلى المعتمِد المختص بحسب المبلغ، والرفض يتطلب سببًا مكتوبًا، وكل محاولة ناجحة أو مرفوضة تُسجل في سجل التدقيق. جرّب تغيير «الدور الحالي» أعلى الصفحة.</p></div>
   <button type="button" class="y" data-act="newAp">طلب موافقة</button></div>
   <div class="grid g2" style="margin-bottom:16px"><div class="card"><h3>مصفوفة تفويض الصلاحيات المالية</h3>
@@ -152,9 +152,9 @@ function apAct(k, id) {
 function newAp() {
   if (!guard('create', 'إنشاء طلب موافقة')) return;
   dlg(dlgHead('طلب موافقة') + `<form id="fAp" class="fm"><label>النوع<select name="type">${opt(['مصروف', 'عرض أتعاب', 'خطاب تكليف', 'نشر محتوى', 'تعاقد مع مورد', 'إجازة'])}</select></label><label>المبلغ (ر.س)<input name="amount" type="number" min="0" value="0"></label>
-  <label class="full">الوصف<input name="subject" required></label><p class="full mut" id="apWho"></p><div class="row full"><button class="p">رفع</button></div></form>`, d => {
+  <label class="full">الوصف<input name="subject" required></label><label class="full">المسألة المرتبطة<select name="matter">${matterOpts()}</select></label><p class="full mut" id="apWho"></p><div class="row full"><button class="p">رفع</button></div></form>`, d => {
     const f = d.querySelector('#fAp'); const w = () => d.querySelector('#apWho').textContent = 'المعتمِد المختص: ' + approver({ amount: +formData(f).amount || 0 }).who; f.oninput = w; w();
-    f.onsubmit = e => { e.preventDefault(); const v = formData(f); snap(); S.seq.ap++; const a = { id: 'AP-' + String(S.seq.ap).padStart(3, '0'), type: v.type, subject: v.subject, amount: +v.amount, req: ROLES[S.role].n, date: today(), status: 'معلق', reason: '' }; S.approvals.unshift(a); notify(`طلب ${a.id} بانتظار ${approver(a).who}`, 'a', approver(a).who, a.id); log('رفع طلب موافقة', a.id); closeDlg(); commit('رُفع ' + a.id + ' إلى ' + approver(a).who); };
+    f.onsubmit = e => { e.preventDefault(); const v = formData(f); snap(); S.seq.ap++; const a = { id: 'AP-' + String(S.seq.ap).padStart(3, '0'), type: v.type, subject: v.subject, amount: +v.amount, req: ROLES[S.role].n, date: today(), status: 'معلق', reason: '', matter: v.matter || '' }; S.approvals.unshift(a); notify(`طلب ${a.id} بانتظار ${approver(a).who}`, 'a', approver(a).who, a.id); log('رفع طلب موافقة', a.id); closeDlg(); commit('رُفع ' + a.id + ' إلى ' + approver(a).who); };
   });
 }
 function editDoa(k) {

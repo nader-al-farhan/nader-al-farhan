@@ -56,7 +56,7 @@ function vDash() {
   const late = dls.filter(d => daysLeft(d.date) < 0);
   const open = M().filter(m => m.status === 'مفتوحة');
   const tMeet = S.meetings.filter(m => m.date === today()).sort((a, b) => a.time.localeCompare(b.time));
-  const pendAp = S.approvals.filter(a => a.status === 'معلق');
+  const pendAp = AP().filter(a => a.status === 'معلق');
   const lateIn = S.intake.filter(i => i.stage < 5 && intakeLate(i));
   const slaBase = S.intake.filter(i => i.replied || intakeLate(i));
   const sla = slaBase.length ? Math.round(100 * S.intake.filter(i => i.replied).length / slaBase.length) : 100;
@@ -75,12 +75,13 @@ function vDash() {
   <section class="hero">
     <div class="big"><div class="n num">${crit.length}</div><h2>مواعيد حرجة خلال 48 ساعة أو متأخرة</h2>
       <p>${late.length} متأخر، و${week.length} موعدًا خلال سبعة أيام عبر ${new Set(week.map(d => d.m.track)).size} مسارات. يتولى محرك الأتمتة التصعيد للشريك المسؤول دون تكرار.</p>
-      <div class="row" style="margin-top:14px"><button type="button" class="p" data-go="matters" data-sub="dl">فتح لوحة المواعيد</button><button type="button" data-act="runRules">تشغيل المحرك الآن</button></div></div>
+      <div class="row" style="margin-top:14px"><button type="button" class="p" data-go="matters" data-sub="dl">فتح لوحة المواعيد</button><button type="button" data-act="autoplan">خطة اليوم الذاتية</button><button type="button" data-act="runRules">تشغيل المحرك الآن</button></div></div>
     <div class="brief"><h3 style="margin-bottom:6px">جدول اليوم وأولوياته</h3><div class="list">
       ${brief.length ? brief.map(([c, t, s, v]) => `<div class="li"><span class="dot ${c}"></span><div class="grow"><a href="#${v}">${esc(t)}</a><br><small>${esc(s)}</small></div></div>`).join('') : '<div class="empty">لا أولويات عاجلة اليوم</div>'}
     </div></div>
   </section>
   ${strip14()}
+  <div class="grid g2" style="margin-bottom:16px">${earlyCard()}${healthCard()}</div>
   <div class="grid g4" style="margin-bottom:16px">
     <button type="button" class="k" data-go="matters"><b class="num">${open.length}</b><span>مسألة مفتوحة في ${new Set(open.map(m => m.track)).size} مسارات</span></button>
     <button type="button" class="k ${lateIn.length ? 'r' : 'g'}" data-go="intake"><b class="num">${sla}%</b><span>الالتزام بالرد خلال يوم عمل</span></button>
@@ -110,7 +111,7 @@ function briefText() {
   const L = [`إحاطة المكتب التنفيذي — ${dG(today())} (${dH(today())})`, ''];
   L.push('اجتماعات اليوم:'); S.meetings.filter(m => m.date === today()).forEach(m => L.push(`• ${m.time} ${m.title} — ${m.place}`));
   L.push('', 'المواعيد خلال 7 أيام:'); dls.forEach(d => L.push(`• ${dG(d.date)} | ${d.t} | ${d.m.title} | ${d.m.owner} | ${dlLabel(d.date)}`));
-  L.push('', 'موافقات معلقة:'); S.approvals.filter(a => a.status === 'معلق').forEach(a => L.push(`• ${a.subject} — ${a.amount ? sar(a.amount) : 'بدون مبلغ'} — المعتمد: ${approver(a).who}`));
+  L.push('', 'موافقات معلقة:'); AP().filter(a => a.status === 'معلق').forEach(a => L.push(`• ${a.subject} — ${a.amount ? sar(a.amount) : 'بدون مبلغ'} — المعتمد: ${approver(a).who}`));
   L.push('', 'طلبات خدمة جديدة:'); S.intake.filter(i => i.stage < 5).forEach(i => L.push(`• ${i.id} ${i.client} — ${trk(i.track).s} — ${i.replied ? 'تم الرد' : 'الرد مستحق ' + dG(intakeDue(i))}`));
   return L.join('\n');
 }

@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
   cat src/head.html
   echo '<script>'
   echo '(() => {'
-  cat src/core.js src/views1.js src/views2.js src/views3.js src/views4.js src/ai.js src/boot.js
+  cat src/core.js src/views1.js src/views2.js src/views3.js src/views4.js src/ai.js src/intel.js src/boot.js
   echo '})();'
   echo '</script>'
   echo '</body>'

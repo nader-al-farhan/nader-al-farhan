@@ -169,7 +169,7 @@ const intakeDue = i => addBD(i.received, 1);
 const intakeLate = i => !i.replied && daysLeft(intakeDue(i)) < 0;
 const dsrDue = d => addDays(d.received, 30);
 const approver = a => { const tier = S.doa.find(x => a.amount <= x.max) || S.doa[S.doa.length - 1]; return tier; };
-const myApprovals = () => S.approvals.filter(a => a.status === 'معلق' && canApprove(a, true));
+const myApprovals = () => AP().filter(a => a.status === 'معلق' && canApprove(a, true));
 function canApprove(a, silent) {
   if (can('approveAny')) return true;
   if (!can('approve')) return false;

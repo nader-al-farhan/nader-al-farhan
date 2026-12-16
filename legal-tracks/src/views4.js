@@ -10,6 +10,7 @@ function upgrade() {
   });
   if (S.v4) return;
   const w = S.matters.find(m => m.id === 'M-2026-112'); if (w && !w.wall) w.wall = { on: true, roles: ['ceo', 'partner'], reason: 'تعارض محتمل: الفريق سبق أن مثّل طرفًا مرتبطًا بالشركة المستهدفة', by: 'الرئيس التنفيذي', at: nowStamp() };
+  S.approvals.forEach(a => { if (a.matter === undefined) a.matter = { 'AP-023': 'M-2026-112', 'AP-022': 'M-2026-107' }[a.id] || ''; });
   S.aiOfficer = S.aiOfficer || ''; S.pins = S.pins || {}; S.push = !!S.push;
   S.v4 = 1;
 }
@@ -17,6 +18,7 @@ const visM = m => !!m && (!m.wall || !m.wall.on || m.wall.roles.includes(S.role)
 function M() { return S.matters.filter(visM); }
 const visT = t => !t.matter || visM(findMatter(t.matter) || { wall: null });
 const visN = n => !n.ref || !/^M-\d{4}-\d{3}$/.test(n.ref) || visM(findMatter(n.ref) || { wall: null });
+const AP = () => S.approvals.filter(visT);
 const hiddenCount = () => S.matters.length - M().length;
 
 /* ---------- الجدار الأخلاقي ---------- */
@@ -47,7 +49,7 @@ function bindDocs(d, m) {
 }
 function matterRel(m) {
   const ts = S.tasks.filter(t => t.matter === m.id), cs = S.corr.filter(c => c.matter === m.id);
-  return `<h3 style="margin:14px 0 6px">المهام والمراسلات</h3><div class="list">${ts.map(t => `<div class="li"><span class="dot ${t.col === 3 ? 'g' : t.due && daysLeft(t.due) < 0 ? 'r' : 'a'}"></span><div class="grow">${esc(t.title)}<br><small>${esc(t.owner)} · ${COLS[t.col]}${t.due ? ' · ' + dG(t.due) : ''}</small></div></div>`).join('')}${cs.map(c => `<div class="li"><span class="dot b"></span><div class="grow">${c.dir === 'in' ? 'وارد' : 'صادر'} ${esc(c.ref)}: ${esc(c.subject)}<br><small>${esc(c.party)} · ${esc(c.status)}</small></div></div>`).join('') || (ts.length ? '' : '<div class="empty">لا مهام أو مراسلات مرتبطة</div>')}</div>`;
+  return ewLine(m) + `<h3 style="margin:14px 0 6px">المهام والمراسلات</h3><div class="list">${ts.map(t => `<div class="li"><span class="dot ${t.col === 3 ? 'g' : t.due && daysLeft(t.due) < 0 ? 'r' : 'a'}"></span><div class="grow">${esc(t.title)}<br><small>${esc(t.owner)} · ${COLS[t.col]}${t.due ? ' · ' + dG(t.due) : ''}</small></div></div>`).join('')}${cs.map(c => `<div class="li"><span class="dot b"></span><div class="grow">${c.dir === 'in' ? 'وارد' : 'صادر'} ${esc(c.ref)}: ${esc(c.subject)}<br><small>${esc(c.party)} · ${esc(c.status)}</small></div></div>`).join('') || (ts.length ? '' : '<div class="empty">لا مهام أو مراسلات مرتبطة</div>')}</div>`;
 }
 
 /* ---------- لوحة المراحل ---------- */
@@ -85,7 +87,7 @@ function health() {
   const dls = allDeadlines(), late = dls.filter(d => daysLeft(d.date) < 0).length;
   const slaB = S.intake.filter(i => i.replied || intakeLate(i)), sla = slaB.length ? slaB.filter(i => !intakeLate(i)).length / slaB.length : 1;
   const ot = S.tasks.filter(t => t.col !== 3 && visT(t)), od = ot.filter(t => t.due && daysLeft(t.due) < 0).length;
-  const pa = S.approvals.filter(a => a.status === 'معلق'), stale = pa.filter(a => diffDays(a.date, today()) > 3).length;
+  const pa = AP().filter(a => a.status === 'معلق'), stale = pa.filter(a => diffDays(a.date, today()) > 3).length;
   const ds = S.dsr.filter(x => x.status !== 'مغلق'), dsl = ds.filter(x => daysLeft(dsrDue(x)) < 0).length;
   const kbl = S.kb.filter(k => daysLeft(k.review) < 0).length;
   const ai = S.ai.log, aip = ai.filter(x => x.status === 'بانتظار المراجعة').length;
@@ -306,14 +308,14 @@ function slides() {
   const dls = allDeadlines(), crit = dls.filter(d => daysLeft(d.date) <= 2).length, n14 = dls.filter(d => daysLeft(d.date) >= 0 && daysLeft(d.date) < 14).length;
   const open = M().filter(m => m.status === 'مفتوحة'), h = health(), st = aiStats();
   const slaB = S.intake.filter(i => i.replied || intakeLate(i)), sla = slaB.length ? Math.round(100 * slaB.filter(i => !intakeLate(i)).length / slaB.length) : 100;
-  const pend = S.approvals.filter(a => a.status === 'معلق');
+  const pend = AP().filter(a => a.status === 'معلق');
   const K = (v, l) => `<div class="pk"><b class="num">${v}</b><span>${l}</span></div>`;
   return [
     `<small class="eyebrow">مقترح تشغيلي · ${dG(today())}</small><h1 class="pt">محور — المكتب التنفيذي الذكي</h1><p class="ps">منصة تشغيل واحدة للمكتب التنفيذي في مسارات قانونية: من استقبال الطلب حتى التقرير، بذكاء اصطناعي محكوم وحوكمة قابلة للتدقيق.</p><p class="pa">إعداد نادر آل فرحان — للنقاش حول دور السكرتير التنفيذي والإداري، الظهران</p>`,
     `<h2 class="ph">ما يتعامل معه المكتب التنفيذي يوميًا</h2><div class="pg">${K(8, 'مسارات خدمة')}${K(2, 'مكتبان: الرياض والظهران')}${K(open.length, 'مسألة مفتوحة الآن')}${K(n14, 'موعدًا خلال 14 يومًا')}</div><ul class="pl"><li>التزامات معلنة: الرد خلال يوم عمل، فحص التعارض واعرف عميلك، عرض الأتعاب قبل العمل.</li><li>مهل نظامية بأيام العمل السعودية، بالهجري والميلادي.</li><li>قرارات وموافقات تمر بمصفوفة صلاحيات واضحة.</li></ul>`,
     `<h2 class="ph">اليوم في دقيقة — أرقام حية</h2><div class="pg">${K(crit, 'مواعيد حرجة أو متأخرة')}${K(sla + '%', 'الرد خلال يوم عمل')}${K(pend.length, 'موافقات معلقة')}${K(h.score, 'مؤشر الصحة التشغيلية')}</div><p class="ps">الأرقام محسوبة من سجلات المنصة لحظة العرض، لا شرائح ثابتة.</p>`,
     `<h2 class="ph">من الطلب إلى التكليف — دون تسرب</h2><div class="flow pfl">${['استقبال وفرز ذكي', 'فحص تعارض مطبَّع', 'اعرف عميلك', 'عرض أتعاب', 'اعتماد حسب الصلاحية', 'خطاب تكليف', 'فتح المسألة'].map(s => `<span>${s}</span>`).join('')}</div><ul class="pl"><li>مهلة يوم العمل تُحسب وتُصعَّد آليًا.</li><li>جدران أخلاقية تحجب المسألة عن غير المصرح لهم في كل الشاشات.</li><li>بوابة عميل معزولة تعرض لكل عميل مسائله فقط.</li></ul>`,
-    `<h2 class="ph">ذكاء اصطناعي محكوم</h2><div class="pg">${K(Object.keys(AI_TOOLS).length, 'أدوات تعمل على بيانات المنصة')}${K(st.n, 'استدعاء مسجل')}${K(st.red, 'عنصر شخصي حُجب قبل الإرسال')}${K(st.rev, 'مخرج راجعه إنسان')}</div><ul class="pl"><li>كل نتيجة مقرونة بنصها الحرفي ومتحقق منها.</li><li>«سري للغاية» لا يُرسل إلا بقرار الرئيس التنفيذي.</li><li>مواءمة مع مبادئ سدايا السبعة ونظام حماية البيانات الشخصية.</li></ul>`,
+    `<h2 class="ph">ذكاء اصطناعي محكوم</h2><div class="pg">${K(Object.keys(AI_TOOLS).length, 'أدوات تعمل على بيانات المنصة')}${K(st.n, 'استدعاء مسجل')}${K(st.red, 'عنصر شخصي حُجب قبل الإرسال')}${K(st.rev, 'مخرج راجعه إنسان')}</div><ul class="pl"><li>مشغّل ذكي يحوّل الأمر إلى إجراءات محققة الصلاحيات، لا تُنفذ إلا بموافقتك.</li><li>إنذار مبكر تفسيري، وتقييم مستمر لجودة الذكاء بمجموعات ذهبية.</li><li>«سري للغاية» لا يُرسل إلا بقرار الرئيس التنفيذي.</li><li>مواءمة مع مبادئ سدايا السبعة ونظام حماية البيانات الشخصية.</li></ul>`,
     `<h2 class="ph">حوكمة قابلة للتدقيق</h2><div class="pg">${K(S.audit.length, 'قيد في سجل التدقيق')}${K(S.matters.filter(m => m.wall && m.wall.on).length, 'جدار أخلاقي فعّال')}${K(Object.keys(ROLES).length, 'أدوار بصلاحيات محددة')}${K(S.dsr.filter(x => x.status !== 'مغلق').length, 'طلب صاحب بيانات مفتوح')}</div><ul class="pl"><li>نسخ احتياطي مشفر AES-256-GCM، وتصدير تقويم قياسي.</li><li>كل رفض صلاحية يُسجَّل؛ وكل إجراء قابل للتراجع.</li></ul>`,
     `<h2 class="ph">أول 90 يومًا</h2><div class="pg3"><div><b>1–30</b><span>رسم مسار المكتب الفعلي، وخط أساس للمؤشرات، وتشغيل السجل الموحد.</span></div><div><b>31–60</b><span>الأتمتة والتقارير الدورية، وتدريب الفريق، وربط التقويم والبريد.</span></div><div><b>61–90</b><span>قياس الأثر أمام الإدارة، وتوسيع الذكاء الاصطناعي المحكوم بعد الاعتماد.</span></div></div><p class="ps" style="margin-top:28px">المنصة جاهزة للتجربة الآن، والقرار في اعتمادها وموضع تشغيلها لمسارات قانونية.</p>`
   ];
