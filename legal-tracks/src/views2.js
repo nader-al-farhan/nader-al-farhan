@@ -21,7 +21,7 @@ function openMeeting(id) {
   <form id="fAg" class="row"><input name="a" placeholder="بند جديد" style="flex:1"><button>إضافة بند</button><button type="button" id="autoAg">اقتراح من البيانات</button></form>
   <h3 style="margin:14px 0 6px">المحضر</h3><p class="mut" style="font-size:14px">اكتب كل قرار بسطر يبدأ بـ «قرار:» وكل إجراء بسطر يبدأ بـ «إجراء:» مع @المسؤول و«بتاريخ YYYY-MM-DD» أو «غدًا» أو «بعد N أيام».</p>
   <textarea id="mins" style="min-height:150px">${esc(m.minutes)}</textarea>
-  <div class="row" style="margin-top:8px"><button type="button" id="tplMin">قالب محضر</button><button type="button" class="p" id="saveMin">حفظ واستخراج الإجراءات</button><button type="button" id="copyMin">نسخ المحضر</button><button type="button" class="d" id="delMt">حذف الاجتماع</button></div>`, d => {
+  <div class="row" style="margin-top:8px"><button type="button" id="tplMin">قالب محضر</button><button type="button" class="p" id="saveMin">حفظ واستخراج الإجراءات</button><button type="button" id="copyMin">نسخ المحضر</button><button type="button" id="aiMin">المحضر الذكي</button><button type="button" class="d" id="delMt">حذف الاجتماع</button></div>`, d => {
     d.querySelector('#fAg').onsubmit = e => { e.preventDefault(); const a = formData(e.target).a.trim(); if (!a) return; snap(); m.agenda.push(a); log('إضافة بند جدول أعمال', m.title); save(); render(); openMeeting(id); };
     d.querySelector('#autoAg').onclick = () => {
       snap(); const add = [];
@@ -38,6 +38,7 @@ function openMeeting(id) {
       const dec = txt.split('\n').filter(l => l.trim().startsWith('قرار:') && l.trim().length > 6).length;
       log('حفظ محضر اجتماع', m.title, true, `${dec} قرار، ${acts.length} إجراء`); closeDlg(); commit(`حُفظ المحضر: ${dec} قرار، و${acts.length} مهمة أُنشئت`);
     };
+    d.querySelector('#aiMin').onclick = () => { sub.ai = Object.assign(sub.ai || {}, { t: 'minutes', mt: id }); go('ai'); };
     d.querySelector('#copyMin').onclick = () => copyText(d.querySelector('#mins').value);
     d.querySelector('#delMt').onclick = () => { snap(); S.meetings = S.meetings.filter(x => x.id !== id); log('حذف اجتماع', m.title); closeDlg(); commit('حُذف الاجتماع'); };
   });
@@ -99,11 +100,12 @@ function vCorr() {
   <div class="card scroll"><table class="stack"><thead><tr><th>الرقم</th><th>التاريخ</th><th>الجهة</th><th>الموضوع</th><th>المسألة</th><th>الحالة</th><th></th></tr></thead><tbody>
   ${list.map(c => `<tr><td class="num">${esc(c.ref)}</td><td>${dG(c.date)}</td><td>${esc(c.party)}</td><td>${esc(c.subject)}</td><td>${c.matter ? `<a href="#matters" data-matter="${esc(c.matter)}">${esc(c.matter)}</a>` : '—'}</td>
   <td>${c.dir === 'in' ? (c.replied ? '<span class="tag t-g">تم الرد</span>' : `<span class="tag t-${daysLeft(c.due) < 0 ? 'r' : 'a'}">الرد ${relDay(c.due)}</span>`) : `<span class="tag ${c.status === 'مُرسل' ? 't-g' : c.status === 'معتمد' ? 't-b' : c.status === 'مرفوض' ? 't-r' : 't-a'}">${esc(c.status)}</span>`}</td>
-  <td class="row">${c.dir === 'in' && !c.replied ? `<button type="button" class="sm" data-cr="reply" data-id="${c.id}">تسجيل الرد</button>` : ''}${c.dir === 'out' && c.status === 'بانتظار الاعتماد' ? `<button type="button" class="sm" data-cr="ok" data-id="${c.id}">اعتماد</button><button type="button" class="sm d" data-cr="no" data-id="${c.id}">رفض</button>` : ''}${c.dir === 'out' && c.status === 'معتمد' ? `<button type="button" class="sm" data-cr="sent" data-id="${c.id}">تأكيد الإرسال</button>` : ''}${c.body ? `<button type="button" class="sm" data-cr="view" data-id="${c.id}">عرض</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7"><div class="empty">لا مراسلات</div></td></tr>'}
+  <td class="row">${c.dir === 'in' && !c.replied ? `<button type="button" class="sm" data-cr="reply" data-id="${c.id}">تسجيل الرد</button><button type="button" class="sm" data-cr="ai" data-id="${c.id}">رد ذكي</button>` : ''}${c.dir === 'out' && c.status === 'بانتظار الاعتماد' ? `<button type="button" class="sm" data-cr="ok" data-id="${c.id}">اعتماد</button><button type="button" class="sm d" data-cr="no" data-id="${c.id}">رفض</button>` : ''}${c.dir === 'out' && c.status === 'معتمد' ? `<button type="button" class="sm" data-cr="sent" data-id="${c.id}">تأكيد الإرسال</button>` : ''}${c.body ? `<button type="button" class="sm" data-cr="view" data-id="${c.id}">عرض</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7"><div class="empty">لا مراسلات</div></td></tr>'}
   </tbody></table></div>`;
 }
 function corrAct(k, id) {
   const c = S.corr.find(x => x.id === id); if (!c) return;
+  if (k === 'ai') { sub.ai = Object.assign(sub.ai || {}, { t: 'draft', dr: { type: 'reply', matter: c.matter, ins: `رد على الوارد ${c.ref} من ${c.party} بشأن: ${c.subject}` } }); return go('ai'); }
   if (k === 'reply') { snap(); c.replied = true; log('تسجيل رد على وارد', c.ref); return commit('سُجّل الرد على ' + c.ref); }
   if (k === 'ok') { if (!guard('send', 'اعتماد إرسال صادر')) return; snap(); c.status = 'معتمد'; c.by = ROLES[S.role].n; log('اعتماد صادر', c.ref); return commit('اعتُمد ' + c.ref + ' — جاهز للإرسال'); }
   if (k === 'no') { if (!guard('send', 'رفض صادر')) return; return askReason('سبب رفض الصادر ' + c.ref, r => { snap(); c.status = 'مرفوض'; c.reason = r; log('رفض صادر', c.ref, true, r); commit('رُفض الصادر'); }); }

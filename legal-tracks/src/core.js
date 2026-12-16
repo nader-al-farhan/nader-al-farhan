@@ -132,11 +132,11 @@ function seed() {
       { id: uid('k'), title: 'قالب خطاب التكليف الثنائي اللغة', owner: 'شريك أسواق المال', source: 'مكتبة القوالب', review: D(-5) },
       { id: uid('k'), title: 'حساب المهل النظامية وأيام العمل', owner: 'السكرتير التنفيذي', source: 'الأنظمة المنشورة رسميًا', review: D(70) }
     ],
-    rules: {}, fired: {}, notifs: [], audit: [], undo: null
+    rules: {}, fired: {}, notifs: [], audit: [], undo: null, ai: { log: [], proposals: [] }
   };
 }
 function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && o.v === 1) { o.doa.forEach(x => { if (x.max === null) x.max = Infinity; }); return o; } } } catch (e) { }
+  try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && o.v === 1) { o.doa.forEach(x => { if (x.max === null) x.max = Infinity; }); if (!o.ai) o.ai = { log: [], proposals: [] }; return o; } } } catch (e) { }
   return seed();
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S, (k, v) => v === Infinity ? null : v)); } catch (e) { } }

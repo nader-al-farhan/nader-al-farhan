@@ -1,5 +1,7 @@
 /* ========== الربط والتشغيل ========== */
 const ACTS = {
+  copilot, csvAi: () => copyText([['الوقت', 'الأداة', 'المحرك', 'المستخدم', 'محجوب', 'المراجعة'], ...S.ai.log.map(x => [x.at, AI_TOOLS[x.tool]?.n || x.tool, x.engine, x.who, x.red, x.status])].map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n')),
+  saveReport: () => saveFile('التقرير-الأسبوعي-' + today() + '.txt', weeklyReport()), saveBackup: () => saveFile('محور-نسخة-' + today() + '.json', JSON.stringify(S, (k, v) => k === 'undo' ? null : v === Infinity ? null : v)),
   quick: quickAdd, copyBrief: () => copyText(briefText()), runRules: () => runRules(true), newIntake, newMatter, csvMatters, newMeeting, newIn, tpls: tplPicker, newAp, newTask: () => newTask(),
   readAll: () => { S.notifs.forEach(n => n.read = true); commit(); }, csvAudit: () => copyText([['الوقت', 'الدور', 'الإجراء', 'المرجع', 'النتيجة', 'ملاحظة'], ...S.audit.map(a => [a.at, a.who, a.action, a.ref, a.ok ? 'نجح' : 'مرفوض', a.note])].map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n')),
   newDsr, newKb, newEv, newCt, copyReport: () => copyText(weeklyReport()), printReport: () => { try { window.print(); } catch (e) { toast('الطباعة غير متاحة هنا — استخدم «نسخ التقرير»'); } },
@@ -15,7 +17,9 @@ document.addEventListener('click', e => {
   if (t.closest('#ov') && t.matches('[data-close]')) return closeDlg();
   const d = t.dataset;
   if (d.act && ACTS[d.act]) { e.preventDefault(); return ACTS[d.act](); }
-  if (d.go) { e.preventDefault(); return go(d.go, d.sub ? { mode: d.sub } : null); }
+  if (d.go) { e.preventDefault(); return go(d.go, d.sub ? (d.go === 'ai' ? { t: d.sub } : { mode: d.sub }) : null); }
+  if (d.mic) return mic(d.mic, t);
+  if (d.rv) { const bar = t.closest('[data-rev]'); return review(bar.dataset.rev, d.rv, (bar.querySelector('[data-rvm]') || {}).value); }
   if (d.sub && d.k) { sub[d.sub] = Object.assign(sub[d.sub] || {}, { [d.k]: d.v }); return render(); }
   if (d.track) { e.preventDefault(); sub.matters = Object.assign(sub.matters || {}, { track: d.track, mode: 'list' }); return go('matters'); }
   if (d.matter) { e.preventDefault(); closeDlg(); return openMatter(d.matter); }
@@ -54,7 +58,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeDlg(); closePal(); }
 });
 $('#role').innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}">${r.n}</option>`).join('');
-$('#role').onchange = e => { S.role = e.target.value; log('تبديل الدور', ROLES[S.role].n); commit('الدور الحالي: ' + ROLES[S.role].n); };
+$('#role').onchange = e => { if (!S.ai) S.ai = { log: [], proposals: [] }; S.role = e.target.value; log('تبديل الدور', ROLES[S.role].n); commit('الدور الحالي: ' + ROLES[S.role].n); };
 function route() { const h = location.hash.slice(1); cur = VIEWS.some(v => v[0] === h) ? h : 'dash'; closeDlg(); render(); window.scrollTo(0, 0); runPend(); }
 window.addEventListener('hashchange', route);
 function tickToday() { $('#today').textContent = dG(today()) + ' · ' + dH(today()); }

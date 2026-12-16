@@ -1,6 +1,6 @@
 /* ========== الهيكل: التنقل والحوارات والتنبيهات ========== */
 const VIEWS = [
-  ['dash', 'الإحاطة التنفيذية'], ['intake', 'استقبال الطلبات'], ['matters', 'المسائل والمواعيد'], ['agenda', 'الاجتماعات والمحاضر'],
+  ['dash', 'الإحاطة التنفيذية'], ['ai', 'مختبر الذكاء الاصطناعي'], ['intake', 'استقبال الطلبات'], ['matters', 'المسائل والمواعيد'], ['agenda', 'الاجتماعات والمحاضر'],
   ['corr', 'الصادر والوارد'], ['approvals', 'الموافقات والصلاحيات'], ['tasks', 'المهام والمتابعة'], ['auto', 'محرك الأتمتة'],
   ['gov', 'الحوكمة وحماية البيانات'], ['events', 'الفعاليات والمحتوى'], ['reports', 'التقارير'], ['plan', 'القيمة وخطة 90 يومًا']
 ];
@@ -10,19 +10,20 @@ function badge(v) {
   if (v === 'matters') return allDeadlines().filter(d => daysLeft(d.date) <= 2).length;
   if (v === 'approvals') return myApprovals().length;
   if (v === 'tasks') return overdueTasks().length;
+  if (v === 'ai') return S.ai.log.filter(x => x.status === 'بانتظار المراجعة').length;
   if (v === 'auto') return S.notifs.filter(n => !n.read).length;
   if (v === 'corr') return S.corr.filter(c => c.dir === 'in' && !c.replied && daysLeft(c.due) < 0).length + S.corr.filter(c => c.status === 'بانتظار الاعتماد').length;
   return 0;
 }
 function renderNav() {
-  const h = VIEWS.map(([id, n]) => { const b = badge(id); return `<a href="#${id}" class="${id === cur ? 'on' : ''}">${n}${b ? `<em>${b}</em>` : ''}</a>`; }).join('');
+  const h = VIEWS.map(([id, n]) => { const b = badge(id); return `<a href="#${id}" class="${id === cur ? 'on' : ''}${id === 'ai' ? ' ai' : ''}">${n}${b ? `<em>${b}</em>` : ''}</a>`; }).join('');
   $('#nav').innerHTML = h; $('#mnav').innerHTML = h;
   const a = $('#mnav a.on'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function render() {
   renderNav();
   $('#role').value = S.role;
-  const fn = { dash: vDash, intake: vIntake, matters: vMatters, agenda: vAgenda, corr: vCorr, approvals: vApprovals, tasks: vTasks, auto: vAuto, gov: vGov, events: vEvents, reports: vReports, plan: vPlan }[cur] || vDash;
+  const fn = { ai: vAI, dash: vDash, intake: vIntake, matters: vMatters, agenda: vAgenda, corr: vCorr, approvals: vApprovals, tasks: vTasks, auto: vAuto, gov: vGov, events: vEvents, reports: vReports, plan: vPlan }[cur] || vDash;
   $('#view').innerHTML = fn() + `<p class="disc">نموذج تشغيلي مستقل من إعداد نادر آل فرحان، موجّه للنقاش مع مسارات قانونية، وليس منتجًا رسميًا للشركة. جميع الأسماء والمسائل والمبالغ افتراضية، والبيانات تبقى في هذا المتصفح فقط.</p>`;
   after[cur] && after[cur]();
 }
@@ -35,7 +36,7 @@ function toast(msg, withUndo) {
   const d = document.createElement('div'); d.className = 'tst';
   d.innerHTML = `<span>${esc(msg)}</span>${withUndo && S.undo ? '<button type="button">تراجع</button>' : ''}`;
   const b = d.querySelector('button'); if (b) b.onclick = () => { d.remove(); undo(); };
-  $('#toast').appendChild(d); setTimeout(() => d.remove(), 4800);
+  const tb = $('#toast'); tb.appendChild(d); while (tb.children.length > 3) tb.firstChild.remove(); setTimeout(() => d.remove(), 4800);
 }
 function dlg(html, onBind) { $('#dlg').innerHTML = html; $('#ov').classList.add('on'); onBind && onBind($('#dlg')); const f = $('#dlg input,#dlg select,#dlg textarea'); f && f.focus(); }
 function closeDlg() { $('#ov').classList.remove('on'); }
@@ -96,6 +97,7 @@ function vDash() {
     <div class="card"><h3>آخر تنبيهات المحرك <a href="#auto" style="font-size:14px">صندوق التنبيهات</a></h3><div class="list">
       ${unread.length ? unread.map(n => `<div class="li"><span class="dot ${n.lvl}"></span><div class="grow">${esc(n.text)}<br><small>${esc(n.to)} · ${n.at}</small></div></div>`).join('') : '<div class="empty">لا تنبيهات غير مقروءة</div>'}
     </div></div>
+    <div class="card"><h3>الذكاء الاصطناعي اليوم <a href="#ai" style="font-size:14px">المختبر</a></h3>${(() => { const st = aiStats(); return `<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b class="num" style="font-size:26px">${st.n}</b><br><small class="mut">استدعاء</small></div><div><b class="num" style="font-size:26px">${st.pend}</b><br><small class="mut">بانتظار مراجعة</small></div><div><b class="num" style="font-size:26px">${st.mins}</b><br><small class="mut">دقيقة موفّرة</small></div></div><div class="row" style="margin-top:12px"><button type="button" class="p" data-go="ai" data-sub="brief">إحاطة ذكية</button><button type="button" data-act="copilot">اسأل محور</button><button type="button" data-go="ai" data-sub="triage">فرز رسالة</button></div>`; })()}</div>
     <div class="card"><h3>المكتبان</h3><div class="grid" style="grid-template-columns:1fr 1fr">
       ${OFFICES.map(o => { const ms = open.filter(m => m.office === o); const dd = dls.filter(d => d.m.office === o && daysLeft(d.date) <= 7).length; return `<div><h3>${o}</h3><p><b class="num" style="font-size:28px">${ms.length}</b> مسألة</p><p class="mut">${dd} موعد خلال أسبوع<br>${S.meetings.filter(m => m.date >= today() && m.place.includes(o)).length} اجتماع قادم</p></div>`; }).join('')}
     </div></div>
@@ -127,7 +129,7 @@ function vIntake() {
   const f = sub.intake?.f || 'open';
   const list = S.intake.filter(i => f === 'all' ? true : f === 'done' ? i.stage >= 5 : i.stage < 5);
   return `<div class="hd"><div><h1>استقبال طلبات الخدمة</h1><p class="mut">مسار موحد من الطلب إلى المسألة: رد خلال يوم عمل كما تلتزم الشركة، ثم فحص تعارض المصالح، فـ«اعرف عميلك»، فعرض الأتعاب قبل بدء العمل، فخطاب التكليف.</p></div>
-  <button type="button" class="y" data-act="newIntake">طلب خدمة جديد</button></div>
+  <div class="row"><button type="button" class="y" data-act="newIntake">طلب خدمة جديد</button><button type="button" data-go="ai" data-sub="triage">فرز ذكي من رسالة</button></div></div>
   <div class="tabs">${[['open', 'قيد المعالجة'], ['done', 'محوّلة'], ['all', 'الكل']].map(([k, n]) => `<button type="button" class="${f === k ? 'on' : ''}" data-sub="intake" data-k="f" data-v="${k}">${n}</button>`).join('')}</div>
   <div class="grid g2">${list.length ? list.map(i => intakeCard(i)).join('') : '<div class="empty">لا طلبات في هذا التصنيف</div>'}</div>`;
 }
@@ -236,7 +238,7 @@ function openMatter(id) {
   <h3 style="margin:14px 0 6px">ملاحظات المتابعة</h3><div class="list">${m.notes.map(n => `<div class="li"><div class="grow">${esc(n.t)}<br><small>${esc(n.by)} · ${n.at}</small></div></div>`).join('') || '<small class="mut">لا ملاحظات</small>'}</div>
   <form id="fNote" class="row" style="margin-top:6px"><input name="t" placeholder="أضف ملاحظة" style="flex:1"><button>حفظ</button></form>
   <p class="mut" style="font-size:14px;margin-top:12px">مرتبط: ${rel.t.length} مهمة · ${rel.c.length} مراسلة</p>
-  <div class="row" style="margin-top:12px"><button type="button" data-mx="task">مهمة مرتبطة</button><button type="button" data-mx="letter">خطاب إشعار موعد</button><button type="button" class="d" data-mx="close">${m.status === 'مفتوحة' ? 'إغلاق المسألة' : 'إعادة فتح'}</button></div>`, d => {
+  <div class="row" style="margin-top:12px"><button type="button" data-mx="task">مهمة مرتبطة</button><button type="button" data-mx="letter">خطاب إشعار موعد</button><button type="button" data-mx="ai">ملخص تنفيذي بالذكاء</button><button type="button" data-mx="aic">تحديث للعميل بالذكاء</button><button type="button" class="d" data-mx="close">${m.status === 'مفتوحة' ? 'إغلاق المسألة' : 'إعادة فتح'}</button></div>`, d => {
     d.querySelector('#mStage').onchange = e => { snap(); m.stage = e.target.value; log('تحديث مرحلة', id, true, m.stage); save(); render(); };
     d.querySelector('#mOwner').onchange = e => { if (!guard('edit', 'تغيير المسؤول')) return; snap(); m.owner = e.target.value; log('إسناد المسألة', id, true, m.owner); notify(`أُسندت إليك المسألة ${id}`, 'b', m.owner, id); save(); render(); };
     d.querySelectorAll('[data-mdl]').forEach(c => c.onchange = () => { const x = m.deadlines.find(y => y.id === c.dataset.mdl); snap(); x.done = c.checked; log(c.checked ? 'إنجاز موعد' : 'إلغاء إنجاز موعد', id, true, x.t); save(); render(); openMatter(id); });
@@ -244,6 +246,8 @@ function openMatter(id) {
     d.querySelector('#fNote').onsubmit = e => { e.preventDefault(); const t = formData(e.target).t.trim(); if (!t) return; snap(); m.notes.unshift({ t, by: ROLES[S.role].n, at: nowStamp() }); log('ملاحظة متابعة', id); save(); openMatter(id); };
     d.querySelector('[data-mx=task]').onclick = () => { closeDlg(); newTask({ matter: id, owner: m.owner }); };
     d.querySelector('[data-mx=letter]').onclick = () => { const nx = dl.find(x => !x.done); showTemplate('hearing', { client: m.client, matter: m.title, date: nx ? dG(nx.date) + ' (' + dH(nx.date) + ')' : '', event: nx ? nx.t : '' }, id); };
+    d.querySelector('[data-mx=ai]').onclick = () => { sub.ai = Object.assign(sub.ai || {}, { t: 'draft', dr: { type: 'exec', matter: id, ins: 'ملخص تنفيذي للإدارة: الوضع، المواعيد القادمة، المخاطر، القرار المطلوب' } }); go('ai'); };
+    d.querySelector('[data-mx=aic]').onclick = () => { sub.ai = Object.assign(sub.ai || {}, { t: 'draft', dr: { type: 'update', matter: id, ins: 'تحديث دوري للعميل بالمستجدات والخطوات القادمة والمستندات المطلوبة' } }); go('ai'); };
     d.querySelector('[data-mx=close]').onclick = () => {
       if (!guard('close', 'إغلاق أو فتح مسألة')) return;
       if (m.status === 'مفتوحة' && m.deadlines.some(x => !x.done)) return toast('لا تُغلق المسألة وفيها مواعيد غير منجزة');
