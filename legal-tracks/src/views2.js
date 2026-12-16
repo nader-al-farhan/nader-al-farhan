@@ -93,7 +93,7 @@ function showTemplate(key, vars = {}, matter = '') {
 }
 function vCorr() {
   const f = sub.corr?.f || 'all';
-  const list = S.corr.filter(c => f === 'all' || c.dir === f || (f === 'pend' && c.status === 'بانتظار الاعتماد'));
+  const list = S.corr.filter(c => visT(c) && (f === 'all' || c.dir === f || (f === 'pend' && c.status === 'بانتظار الاعتماد')));
   return `<div class="hd"><div><h1>الصادر والوارد</h1><p class="mut">سجل مراسلات مرقم ومرتبط بالمسائل. لكل وارد مهلة رد ثلاثة أيام عمل، ولكل صادر اعتماد قبل الإرسال. القوالب ثنائية اللغة.</p></div>
   <div class="row"><button type="button" class="y" data-act="newIn">تسجيل وارد</button><button type="button" data-act="tpls">القوالب</button></div></div>
   <div class="tabs">${[['all', 'الكل'], ['in', 'الوارد'], ['out', 'الصادر'], ['pend', 'بانتظار الاعتماد']].map(([k, n]) => `<button type="button" class="${f === k ? 'on' : ''}" data-sub="corr" data-k="f" data-v="${k}">${n}</button>`).join('')}</div>
@@ -171,7 +171,7 @@ function editDoa(k) {
 const COLS = ['جديدة', 'قيد التنفيذ', 'بانتظار طرف آخر', 'منجزة'];
 function vTasks() {
   const who = sub.tasks?.who || '';
-  const ts = S.tasks.filter(t => !who || t.owner === who);
+  const ts = S.tasks.filter(t => visT(t) && (!who || t.owner === who));
   const load = PEOPLE.map(p => [p, S.tasks.filter(t => t.owner === p && t.col !== 3).length, S.tasks.filter(t => t.owner === p && t.col !== 3 && t.due && daysLeft(t.due) < 0).length]).filter(x => x[1]);
   const mx = Math.max(1, ...load.map(x => x[1]));
   return `<div class="hd"><div><h1>المهام والمتابعة</h1><p class="mut">لوحة واحدة لما يصدر من الاجتماعات والاستقبال والأتمتة والطلبات اليدوية. اسحب البطاقة بين الأعمدة، أو استخدم الأزرار على الجوال.</p></div>

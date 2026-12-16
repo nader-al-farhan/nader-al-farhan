@@ -40,6 +40,7 @@ const AI_TOOLS = {
   draft: { n: 'الصائغ القانوني', d: 'صياغة مراسلات ومذكرات وملخصات تنفيذية بالعربية والإنجليزية من سياق المسألة، تُسجل صادرًا ولا تُرسل قبل الاعتماد.' },
   minutes: { n: 'المحضر الذكي', d: 'من ملاحظات أو إملاء صوتي إلى محضر منظم بقرارات وإجراءات تتحول إلى مهام بمسؤوليها ومواعيدها.' },
   research: { n: 'الباحث النظامي', d: 'إجابة بمصادرها الرسمية عبر البحث في الويب، مع إلزام التحقق من النص الرسمي قبل الاعتماد.' },
+  grid: { n: 'المراجعة الجدولية للعقود', d: 'مراجعة عدة عقود دفعة واحدة في جدول: بند لكل عمود وعقد لكل صف، وكل خلية بدليلها النصي.' },
   translate: { n: 'المترجم القانوني', d: 'ترجمة عربية–إنجليزية تلتزم بمسرد المصطلحات المعتمد في الشركة.' },
   brief: { n: 'الإحاطة التنفيذية الذكية', d: 'قراءة تحليلية لحالة الشركة اليوم مع أولويات وقرارات مقترحة، تُقرأ أو تُسمع.' },
   copilot: { n: 'مساعد محور', d: 'محادثة تستعلم بيانات المنصة مباشرة عبر أدوات، وتقترح مهامًا تنتظر تأكيدك.' }
@@ -149,13 +150,13 @@ const SAMPLE_NOTES = `اجتماع الشركاء — مراجعة الأسبو�
 خطر: تأخر ملاحظات العميل على اتفاقية التوريد قد يؤخر جولة التفاوض.`;
 
 /* ========== واجهة مختبر الذكاء الاصطناعي ========== */
-const AI_TABS = [['hub', 'المركز'], ['contract', 'محلل العقود'], ['triage', 'فرز الطلبات'], ['draft', 'الصائغ'], ['minutes', 'المحضر الذكي'], ['research', 'الباحث النظامي'], ['translate', 'المترجم'], ['brief', 'الإحاطة الذكية'], ['gov', 'حوكمة الذكاء'], ['map', 'خريطة الأتمتة']];
+const AI_TABS = [['hub', 'المركز'], ['contract', 'محلل العقود'], ['grid', 'المراجعة الجدولية'], ['triage', 'فرز الطلبات'], ['draft', 'الصائغ'], ['minutes', 'المحضر الذكي'], ['research', 'الباحث النظامي'], ['translate', 'المترجم'], ['brief', 'الإحاطة الذكية'], ['gov', 'حوكمة الذكاء'], ['map', 'خريطة الأتمتة']];
 function vAI() {
   const t = sub.ai?.t || 'hub'; const st = aiStats();
   const head = `<div class="hd"><div><h1>مختبر الذكاء الاصطناعي المحكوم</h1><p class="mut">ذكاء اصطناعي يعمل داخل سير العمل لا بجواره: كل مخرج مقرون بدليله، ويمر بمراجعة بشرية، ويُسجل. البيانات الشخصية تُحجب قبل الإرسال، و«السري للغاية» لا يُرسل إلا بقرار الرئيس التنفيذي.</p></div>
   <div class="row"><span id="aiChip" class="aichip ${AI.s ? 'on' : ''}">${AI.s ? 'الذكاء الاصطناعي متصل' : AI.ready ? 'المحرك المحلي' : 'جارٍ الاتصال…'}</span><button type="button" class="y" data-act="copilot">اسأل محور</button></div></div>
   <div class="tabs scroll" style="flex-wrap:nowrap">${AI_TABS.map(([k, n]) => `<button type="button" style="flex:none" class="${t === k ? 'on' : ''}" data-sub="ai" data-k="t" data-v="${k}">${n}</button>`).join('')}</div>`;
-  const fn = { hub: aiHub, contract: aiContractV, triage: aiTriageV, draft: aiDraftV, minutes: aiMinutesV, research: aiResearchV, translate: aiTransV, brief: aiBriefV, gov: aiGovV, map: aiMapV }[t] || aiHub;
+  const fn = { hub: aiHub, grid: aiGridV, contract: aiContractV, triage: aiTriageV, draft: aiDraftV, minutes: aiMinutesV, research: aiResearchV, translate: aiTransV, brief: aiBriefV, gov: aiGovV, map: aiMapV }[t] || aiHub;
   return head + fn(st);
 }
 function aiHub(st) {
@@ -232,6 +233,8 @@ after.ai = () => {
       } catch (er) { } finally { busy(b, false); }
     };
   }
+  if (t === 'grid') bindGrid();
+  if (t === 'gov' && $('#aiOff')) $('#aiOff').onchange = e => { if (!guard('config', 'تعيين مسؤول الذكاء الاصطناعي')) return; snap(); S.aiOfficer = e.target.value.trim(); log('تعيين مسؤول الذكاء الاصطناعي', S.aiOfficer || '—'); commit('حُفظ مسؤول الذكاء الاصطناعي'); };
   if (t === 'draft') bindDraft();
   if (t === 'minutes') bindMinutes();
   if (t === 'research') bindResearch();
@@ -355,7 +358,7 @@ function bindTrans() {
 
 /* الإحاطة الذكية */
 function stateDigest() {
-  const open = S.matters.filter(m => m.status === 'مفتوحة');
+  const open = M().filter(m => m.status === 'مفتوحة');
   return { اليوم: today() + ' / ' + dH(today()), المسائل_المفتوحة: open.length, حسب_المسار: Object.fromEntries(TRACKS.map(t => [t.s, open.filter(m => m.track === t.id).length])), أعلى_المخاطر: [...open].sort((a, b) => risk(b) - risk(a)).slice(0, 5).map(m => ({ id: m.id, title: m.title, risk: risk(m), owner: m.owner, office: m.office })), مواعيد_7_أيام: allDeadlines().filter(d => daysLeft(d.date) <= 7).map(d => ({ t: d.t, m: d.m.id, date: d.date, حالة: dlLabel(d.date) })), اجتماعات_اليوم: S.meetings.filter(m => m.date === today()).map(m => m.time + ' ' + m.title), موافقات_معلقة: S.approvals.filter(a => a.status === 'معلق').map(a => ({ id: a.id, s: a.subject, amount: a.amount, المعتمد: approver(a).who, العمر: -daysLeft(a.date) })), طلبات_خدمة: S.intake.filter(i => i.stage < 5).map(i => ({ id: i.id, client: i.client, متأخر: intakeLate(i), مرحلة: IN_STAGES[i.stage] })), مهام_متأخرة: overdueTasks().map(t => t.title + ' — ' + t.owner), طلبات_بيانات: S.dsr.filter(x => x.status !== 'مغلق').map(x => ({ id: x.id, due: dsrDue(x) })) };
 }
 function aiBriefV() {
@@ -381,10 +384,81 @@ const AI_PRINCIPLES = [['النزاهة والإنصاف', 'لا تمييز في
 const AI_USES = [['تحليل العقود', 'سري', 'إلزامية', 'متوسط', 'شريك المسار'], ['فرز طلبات الخدمة', 'داخلي', 'إلزامية', 'منخفض', 'السكرتير التنفيذي'], ['صياغة المراسلات', 'سري', 'إلزامية + اعتماد الإرسال', 'متوسط', 'الشريك المسؤول'], ['المحاضر والمهام', 'داخلي', 'إلزامية', 'منخفض', 'السكرتير التنفيذي'], ['البحث النظامي', 'عام', 'مطابقة النص الرسمي', 'مرتفع', 'المحامي المسؤول'], ['الترجمة القانونية', 'سري', 'إلزامية + فحص المسرد', 'متوسط', 'المستشار القانوني'], ['الإحاطة التنفيذية', 'داخلي (مجمّع)', 'إلزامية', 'منخفض', 'السكرتير التنفيذي'], ['مساعد محور', 'داخلي (قراءة فقط)', 'تأكيد كل إجراء', 'منخفض', 'المستخدم']];
 function aiGovV(st) {
   return `<div class="grid g2"><div class="card"><h3>المبادئ الحاكمة</h3><p class="mut" style="font-size:14px">مواءمة مع مبادئ أخلاقيات الذكاء الاصطناعي الصادرة عن سدايا، ونظام حماية البيانات الشخصية، وبإطار إدارة مستلهم من ISO/IEC 42001 وإرشادات ISO/IEC 27090 لأمن أنظمة الذكاء الاصطناعي.</p>
-  ${AI_PRINCIPLES.map(([h, p]) => `<div class="li"><span class="dot g"></span><div class="grow"><b>${h}</b><br><small>${p}</small></div></div>`).join('')}</div>
+  ${AI_PRINCIPLES.map(([h, p], k) => `<div class="li"><span class="dot g"></span><div class="grow"><b>${h}</b><br><small>${p}</small><br><small class="ev">الدليل التشغيلي: ${esc(principleEvidence(k, st))}</small></div></div>`).join('')}
+  <div class="fm" style="margin-top:12px"><label class="full">مسؤول الذكاء الاصطناعي المعتمد (يُحفظ ويظهر في السجل)<input id="aiOff" value="${esc(S.aiOfficer || '')}" placeholder="مثال: مسؤول الامتثال" ${can('config') ? '' : 'disabled'}></label></div>${can('config') ? '' : '<small class="mut">التعيين للرئيس التنفيذي أو مسؤول الامتثال.</small>'}</div>
   <div class="card"><h3>الضوابط المطبقة فعليًا في المنصة</h3>${[['حجب البيانات الشخصية', 'الهوية والجوال والبريد والآيبان والسجل التجاري تُستبدل برموز قبل الإرسال وتُعاد محليًا', st.red + ' عنصر'], ['بوابة التصنيف', '«سري للغاية» محجوب عن الذكاء الاصطناعي إلا بدور الرئيس التنفيذي', st.blocked + ' محاولة محجوبة'], ['المراجعة البشرية', 'لا يتحول مخرج إلى إجراء دون قرار مسجل', st.pend + ' بانتظار'], ['التحقق من الدليل', 'كل اقتباس يُطابق مع المصدر حرفيًا', 'تلقائي'], ['الاستمرارية', 'محرك محلي حتمي عند غياب الاتصال', aiEngine()], ['القياس', 'الوقت الموفّر يسجله المراجع، لا يُفترض', st.mins + ' دقيقة']].map(([h, p, v]) => `<div class="map"><b>${h}</b><span class="mut">${p}</span><span class="tag">${v}</span></div>`).join('')}</div></div>
   <div class="card" style="margin-top:16px"><h3>سجل حالات الاستخدام</h3><div class="scroll"><table class="stack"><thead><tr><th>الحالة</th><th>أعلى تصنيف مسموح</th><th>المراجعة البشرية</th><th>المخاطر</th><th>المالك</th></tr></thead><tbody>${AI_USES.map(r => `<tr>${r.map((c, k) => `<td>${k === 3 ? `<span class="tag t-${c === 'مرتفع' ? 'r' : c === 'متوسط' ? 'a' : 'g'}">${c}</span>` : c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
   <div class="card" style="margin-top:16px"><h3>سجل الاستدعاءات <button type="button" class="sm" data-act="csvAi">نسخ CSV</button></h3><div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>الأداة</th><th>المحرك</th><th>المستخدم</th><th>محجوب</th><th>المراجعة</th></tr></thead><tbody>${S.ai.log.slice(0, 80).map(x => `<tr><td class="num">${x.at}</td><td>${AI_TOOLS[x.tool]?.n || x.tool}</td><td>${x.engine}</td><td>${esc(x.who)}</td><td>${x.red}</td><td><span class="tag ${x.status === 'رُفض' || x.status === 'فشل' ? 't-r' : x.status === 'بانتظار المراجعة' ? 't-a' : 't-g'}">${x.status}</span>${x.why ? '<br><small>' + esc(x.why) + '</small>' : ''}</td></tr>`).join('') || '<tr><td colspan="6"><div class="empty">لا استدعاءات بعد — جرّب أي أداة</div></td></tr>'}</tbody></table></div></div>`;
+}
+
+function principleEvidence(k, st) {
+  const L = S.ai.log, tri = L.filter(x => x.tool === 'triage');
+  return [
+    `${tri.length} عملية فرز، منها ${tri.filter(x => ['اعتُمد', 'عُدّل', 'رُفض'].includes(x.status)).length} راجعها إنسان؛ معايير المسارات معلنة`,
+    `${st.red} عنصر شخصي حُجب قبل الإرسال · ${st.blocked} محاولة محجوبة بالتصنيف · ${S.matters.filter(m => m.wall && m.wall.on).length} جدار أخلاقي`,
+    `${st.rev} مخرج قرره إنسان من ${st.n}؛ لا ينفذ الذكاء أي إجراء خارجي بنفسه`,
+    `${st.mins} دقيقة موفّرة بتقدير المراجعين تُوجَّه لخدمة العملاء`,
+    `${L.filter(x => x.engine === 'المحرك المحلي').length} استدعاء خدمه المحرك المحلي الاحتياطي · ${L.filter(x => x.status === 'فشل').length} فشل مسجل`,
+    `${st.n} استدعاء مسجل بمحركه ووقته ومستخدمه، وكل نتيجة تُظهر دليلها`,
+    `المسؤول المعتمد: ${S.aiOfficer || 'لم يُعيَّن بعد'} · ${S.audit.filter(a => a.action.includes('ذكاء')).length} قيد تدقيق`
+  ][k] || '';
+}
+
+/* المراجعة الجدولية لعدة عقود */
+const GRID_COLS = [['النظام الواجب التطبيق', /النظام الواجب التطبيق|يخضع هذا العقد|الأنظمة المعمول بها|governing law/i], ['تسوية النزاعات', /تسوية النزاع|التحكيم|المحكمة المختصة|المحاكم|arbitration/i], ['الإنهاء', /إنهاء|فسخ|termination/i], ['حدود المسؤولية', /حدود المسؤولية|سقف المسؤولية|لا تتجاوز مسؤولية|liability/i], ['السرية', /السرية|سرية|confidential/i], ['حماية البيانات الشخصية', /البيانات الشخصية|حماية البيانات|data protection/i], ['القوة القاهرة', /القوة القاهرة|force majeure/i], ['الشرط الجزائي', /غرامة|جزاء|penalt/i], ['التجديد', /يتجدد|تجديد|renew/i]];
+const GRID_RISK = { 'الإنهاء': /منفردة|دون إبداء|بدون سبب/, 'الشرط الجزائي': /دون حد|بلا سقف|غير محدود/, 'التجديد': /تلقائي/, 'حدود المسؤولية': /غير محدودة|دون حد/ };
+const SAMPLE_GRID = `اتفاقية خدمات تقنية — شركة سحابة الخليج
+يخضع هذا العقد للأنظمة المعمول بها في المملكة العربية السعودية.
+تختص المحاكم التجارية في الرياض بنظر أي نزاع.
+يحق للطرف الأول إنهاء العقد بإرادته المنفردة دون إبداء أسباب.
+يلتزم الطرفان بسرية المعلومات طوال مدة العقد.
+يتجدد العقد تلقائيًا لمدة مماثلة ما لم يُخطر أحد الطرفين.
+---
+عقد توريد معدات — مصنع الخليج للبلاستيك
+يخضع هذا العقد لنظام المعاملات المدنية السعودي.
+تُحال النزاعات إلى التحكيم وفق قواعد المركز السعودي للتحكيم التجاري.
+لا تتجاوز مسؤولية المورد قيمة العقد الإجمالية.
+تُفرض غرامة تأخير بنسبة 1% أسبوعيًا بحد أقصى 10% من قيمة العقد.
+يعالج الطرفان البيانات الشخصية وفق نظام حماية البيانات الشخصية.
+لا يُسأل أي طرف عن التأخير الناتج عن القوة القاهرة.
+يجوز إنهاء العقد عند الإخلال الجوهري بعد إشعار مدته 30 يومًا.
+---
+مذكرة تفاهم — تحالف مقاولات الشرقية
+يتعاون الطرفان في دراسة فرص مشاريع البنية التحتية.
+تُفرض غرامة على الطرف المخل دون حد أقصى.
+تحافظ الأطراف على سرية المعلومات المتبادلة.`;
+function localGrid(text) {
+  const docs = text.split(/^\s*-{3,}\s*$/m).map(x => x.trim()).filter(Boolean).slice(0, 10);
+  return { contracts: docs.map(d => {
+    const lines = d.split(/\n+/).map(x => x.trim()).filter(Boolean); const cells = {}; let score = 0;
+    GRID_COLS.forEach(([c, re]) => { const l = lines.find(x => re.test(x)); const bad = l && GRID_RISK[c] && GRID_RISK[c].test(l); const st = !l ? 'غائب' : bad ? 'خطر' : 'موجود'; score += st === 'خطر' ? 18 : st === 'غائب' && !['الشرط الجزائي', 'التجديد'].includes(c) ? 9 : 0; cells[c] = { status: st, note: !l ? 'لم يُرصد نص صريح' : bad ? 'صياغة غير متوازنة تحتاج تعديلًا' : 'نص صريح', quote: l || '' }; });
+    return { title: lines[0].slice(0, 70), cells, score: Math.min(100, score), src: d };
+  }) };
+}
+function aiGridV() {
+  return `<div class="card"><h3>العقود — افصل بين كل عقد وآخر بسطر فيه ---</h3><textarea id="gdText" style="min-height:240px">${esc(sub.ai?.gd ?? SAMPLE_GRID)}</textarea>
+  <div class="row" style="margin-top:10px"><button type="button" class="p" id="gdGo">مراجعة جدولية</button><select id="gdC" style="width:auto">${opt(['سري', 'سري للغاية', 'داخلي'])}</select><span class="mut" style="font-size:13px">حتى 10 عقود. الأعمدة: ${GRID_COLS.map(c => c[0]).join('، ')}.</span></div></div>
+  <div id="gdOut" style="margin-top:16px">${aiOut('gdBox', '<div class="empty">الجدول يظهر هنا، وكل خلية بدليلها الحرفي</div>')}</div>`;
+}
+function bindGrid() {
+  $('#gdText').oninput = e => { sub.ai.gd = e.target.value; };
+  $('#gdGo').onclick = async e => {
+    const b = e.currentTarget, src = $('#gdText').value; const n = src.split(/^\s*-{3,}\s*$/m).filter(x => x.trim()).length; if (!n || src.trim().length < 40) return toast('أدخل نص العقود');
+    busy(b, true, 'جارٍ مراجعة ' + n + ' عقد…');
+    try {
+      const r = await aiCall('grid', { json: true, tier: 'complex', dataClass: $('#gdC').value, prompt: `أنت محامٍ سعودي أول. أمامك ${n} عقود مفصولة بسطر ---. لكل عقد، وبالترتيب، أعد JSON فقط:
+{"contracts":[{"title":"أول سطر أو اسم العقد","score":0,"cells":{${GRID_COLS.map(c => `"${c[0]}":{"status":"موجود|غائب|خطر","note":"","quote":""}`).join(',')}}}]}
+قواعد: quote نص حرفي من العقد نفسه أو فارغ إن كان البند غائبًا. «خطر» للصياغة غير المتوازنة (إنهاء منفرد، غرامة بلا سقف، مسؤولية غير محدودة، تجديد تلقائي دون إشعار). score من 0 إلى 100 للمخاطر.
+العقود:
+"""${src}"""`, fallback: () => localGrid(src) });
+      const cs = (r.out && Array.isArray(r.out.contracts) ? r.out.contracts : []);
+      const docs = src.split(/^\s*-{3,}\s*$/m).map(x => x.trim()).filter(Boolean);
+      const cls = s => s === 'موجود' ? 'ok' : s === 'خطر' ? 'bad' : 'no';
+      $('#gdBox').innerHTML = `<h3>نتيجة المراجعة الجدولية ${engTag(r)}</h3><div class="scroll"><table class="gridx"><thead><tr><th>العقد</th><th>المخاطر</th>${GRID_COLS.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${cs.map((c, k) => `<tr><td><b>${esc(c.title)}</b></td><td>${riskTag(Math.min(100, +c.score || 0))}</td>${GRID_COLS.map(([col]) => { const x = (c.cells || {})[col] || { status: 'غائب' }; return `<td class="${cls(x.status)}" title="${esc(x.note || '')}"><b>${esc(x.status)}</b>${x.quote ? `<br><small>«${esc(String(x.quote).slice(0, 90))}»</small><br>${evid(docs[k] || src, x.quote)}` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="row" style="margin-top:10px"><span class="tag t-g">موجود</span><span class="tag t-a">غائب</span><span class="tag t-r">خطر</span><button type="button" id="gdCsv">نسخ CSV</button></div>${reviewBar(r.id)}`;
+      $('#gdCsv').onclick = () => copyText([['العقد', 'المخاطر', ...GRID_COLS.map(c => c[0])], ...cs.map(c => [c.title, c.score, ...GRID_COLS.map(([col]) => ((c.cells || {})[col] || {}).status || 'غائب')])].map(r => r.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(',')).join('\n'));
+    } catch (er) { } finally { busy(b, false); }
+  };
 }
 
 /* خريطة الأتمتة */
@@ -401,7 +475,9 @@ const AUTO_MAP = [
   ['الترجمة القانونية', 'ai', 'ذكاء + مسرد', 'التزام بالمسرد وفحص آلي للمصطلحات', 'مطبّق'],
   ['حماية البيانات وطلبات أصحابها', 'gov', 'قواعد', 'مهلة 30 يومًا، تحقق هوية، تنبيه R7', 'مطبّق'],
   ['الفعاليات والمحتوى المعرفي', 'events', 'قواعد + ذكاء', 'قوائم تجهيز، ومسودات مقالات بالصائغ', 'جزئي'],
-  ['الربط مع ناجز والبريد والتقويم', 'plan', 'تكامل', 'عبر واجهات رسمية ومنصة الشركة المعتمدة بعد الموافقة', 'مقترح'],
+  ['التقويم والبريد', 'integr', 'تكامل مفتوح', 'تصدير واستيراد iCalendar، وتحويل البريد إلى مهمة ووارد', 'مطبّق'],
+  ['المراجعة الجدولية لعدة عقود', 'ai', 'ذكاء + دليل', 'جدول بنود × عقود، كل خلية بنصها', 'مطبّق'],
+  ['الربط مع ناجز ونظام المستندات', 'integr', 'تكامل', 'عبر واجهات رسمية ومنصة الشركة المعتمدة بعد الموافقة', 'مقترح'],
   ['الفوترة وساعات العمل', 'plan', 'قواعد + ذكاء', 'تسجيل الوقت من المهام والمحاضر، ومسودات فواتير', 'مقترح']
 ];
 function aiMapV() {
@@ -415,9 +491,9 @@ function aiMapV() {
 let chat = [];
 const COP_TOOLS = () => [
   { name: 'get_overview', description: 'ملخص رقمي لحالة الشركة اليوم: المسائل والمواعيد والموافقات والطلبات والمهام', inputSchema: { type: 'object', properties: {} }, execute: () => stateDigest() },
-  { name: 'search_matters', description: 'بحث في المسائل بالنص أو المسار أو المكتب', inputSchema: { type: 'object', properties: { q: { type: 'string' }, track: { type: 'string', enum: TRACKS.map(t => t.id) }, office: { type: 'string', enum: OFFICES } } }, execute: ({ q = '', track, office } = {}) => S.matters.filter(m => (!q || norm(m.title + m.client + m.id).includes(norm(q))) && (!track || m.track === track) && (!office || m.office === office)).slice(0, 12).map(m => ({ id: m.id, title: m.title, track: trk(m.track).s, office: m.office, owner: m.owner, stage: m.stage, risk: risk(m), status: m.status, next: m.deadlines.filter(d => !d.done).map(d => d.t + ' ' + d.date) })) },
+  { name: 'search_matters', description: 'بحث في المسائل بالنص أو المسار أو المكتب', inputSchema: { type: 'object', properties: { q: { type: 'string' }, track: { type: 'string', enum: TRACKS.map(t => t.id) }, office: { type: 'string', enum: OFFICES } } }, execute: ({ q = '', track, office } = {}) => M().filter(m => (!q || norm(m.title + m.client + m.id).includes(norm(q))) && (!track || m.track === track) && (!office || m.office === office)).slice(0, 12).map(m => ({ id: m.id, title: m.title, track: trk(m.track).s, office: m.office, owner: m.owner, stage: m.stage, risk: risk(m), status: m.status, next: m.deadlines.filter(d => !d.done).map(d => d.t + ' ' + d.date) })) },
   { name: 'list_deadlines', description: 'المواعيد غير المنجزة خلال عدد أيام', inputSchema: { type: 'object', properties: { days: { type: 'number' } } }, execute: ({ days = 7 } = {}) => allDeadlines().filter(d => daysLeft(d.date) <= days).sort((a, b) => a.date.localeCompare(b.date)).map(d => ({ t: d.t, matter: d.m.id, title: d.m.title, owner: d.m.owner, date: d.date, hijri: dH(d.date), status: dlLabel(d.date) })) },
-  { name: 'workload', description: 'عبء العمل والمهام المتأخرة لكل مسؤول', inputSchema: { type: 'object', properties: {} }, execute: () => PEOPLE.map(p => ({ p, open: S.tasks.filter(t => t.owner === p && t.col !== 3).length, late: S.tasks.filter(t => t.owner === p && t.col !== 3 && t.due && daysLeft(t.due) < 0).length, matters: S.matters.filter(m => m.owner === p && m.status === 'مفتوحة').length })) },
+  { name: 'workload', description: 'عبء العمل والمهام المتأخرة لكل مسؤول', inputSchema: { type: 'object', properties: {} }, execute: () => PEOPLE.map(p => ({ p, open: S.tasks.filter(t => t.owner === p && t.col !== 3).length, late: S.tasks.filter(t => t.owner === p && t.col !== 3 && t.due && daysLeft(t.due) < 0).length, matters: M().filter(m => m.owner === p && m.status === 'مفتوحة').length })) },
   { name: 'propose_task', description: 'اقتراح مهمة جديدة؛ لا تُنشأ إلا بعد تأكيد المستخدم', inputSchema: { type: 'object', properties: { title: { type: 'string' }, owner: { type: 'string', enum: PEOPLE }, due: { type: 'string', description: 'YYYY-MM-DD' } }, required: ['title', 'owner'] }, execute: ({ title, owner, due }) => { S.ai.proposals.push({ id: uid('p'), title, owner: PEOPLE.includes(owner) ? owner : 'السكرتير التنفيذي', due: /^\d{4}-\d{2}-\d{2}$/.test(due || '') ? due : addBD(today(), 2) }); save(); drawChat(); return 'اقتُرحت المهمة وتنتظر تأكيد المستخدم'; } }
 ];
 function localCopilot(q) {
@@ -477,7 +553,7 @@ function speak(text) {
   const t = AI.tts; if (!t) return toast('الاستماع متاح عند فتح المنصة داخل Claude');
   t.speak(String(text).slice(0, 1990), { language: 'ar' }).catch(e => { if (e && e.code !== 'viewer_stopped') toast('تعذر التشغيل الصوتي'); });
 }
-async function saveFile(filename, data) {
+async function saveFile(filename, data, mime) {
   if (AI.dl) { try { await AI.dl.save({ filename, data }); toast('حُفظ الملف'); return; } catch (e) { if (e && e.code === 'declined') return; } }
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + data], { type: 'text/plain;charset=utf-8' })); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); toast('بدأ التنزيل'); } catch (e) { copyText(data); }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([mime ? data : '﻿' + data], { type: mime || 'text/plain;charset=utf-8' })); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); toast('بدأ التنزيل'); } catch (e) { copyText(data); }
 }

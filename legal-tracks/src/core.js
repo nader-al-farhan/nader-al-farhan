@@ -147,12 +147,13 @@ function undo() {
   S = o; log('تراجع عن آخر إجراء', '—'); save(); render(); toast('تم التراجع');
 }
 function log(action, ref, ok = true, note = '') { S.audit.unshift({ at: nowStamp(), who: ROLES[S.role].n, action, ref, ok, note }); if (S.audit.length > 400) S.audit.length = 400; }
-function notify(text, lvl = 'a', to = '', ref = '') { S.notifs.unshift({ id: uid('n'), at: nowStamp(), text, lvl, to, ref, read: false }); if (S.notifs.length > 200) S.notifs.length = 200; }
+function notify(text, lvl = 'a', to = '', ref = '') { S.notifs.unshift({ id: uid('n'), at: nowStamp(), text, lvl, to, ref, read: false }); if (S.notifs.length > 200) S.notifs.length = 200; pushOut(text, lvl); }
 function deny(what) { log(what, '—', false, 'رفض بسبب الصلاحية'); save(); toast('غير مسموح لدور «' + ROLES[S.role].n + '»: ' + what); return false; }
 function guard(p, what) { return can(p) ? true : deny(what); }
 
 /* ========== حسابات مشتركة ========== */
-const allDeadlines = () => S.matters.filter(m => m.status === 'مفتوحة').flatMap(m => m.deadlines.filter(d => !d.done).map(d => ({ ...d, m })));
+const sysDeadlines = () => S.matters.filter(m => m.status === 'مفتوحة').flatMap(m => m.deadlines.filter(d => !d.done).map(d => ({ ...d, m })));
+const allDeadlines = () => M().filter(m => m.status === 'مفتوحة').flatMap(m => m.deadlines.filter(d => !d.done).map(d => ({ ...d, m })));
 const dlClass = s => { const n = daysLeft(s); return n < 0 ? 'r' : n <= 2 ? 'r' : n <= 7 ? 'a' : 'g'; };
 const dlLabel = s => { const n = daysLeft(s); return n < 0 ? 'متأخر' : n <= 2 ? 'خلال 48 ساعة' : n <= 7 ? 'خلال 7 أيام' : 'لاحق'; };
 function risk(m) {

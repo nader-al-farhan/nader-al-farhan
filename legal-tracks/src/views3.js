@@ -1,8 +1,8 @@
 /* ========== 8) محرك الأتمتة: حدث ← شرط ← إجراء، دون تكرار ========== */
 const RULES = [
-  { id: 'R1', n: 'تصعيد المواعيد المستحقة خلال 48 ساعة إلى الشريك المسؤول', when: 'فحص المواعيد', run: fire => allDeadlines().filter(d => daysLeft(d.date) >= 0 && daysLeft(d.date) <= 2).forEach(d => fire(d.id, () => { const p = PARTNER_OF[d.m.track]; notify(`تصعيد: «${d.t}» في ${d.m.id} ${relDay(d.date)}`, 'r', p, d.m.id); })) },
-  { id: 'R2', n: 'تذكير المسؤول بالمواعيد خلال 7 أيام', when: 'فحص المواعيد', run: fire => allDeadlines().filter(d => daysLeft(d.date) > 2 && daysLeft(d.date) <= 7).forEach(d => fire(d.id, () => notify(`تذكير: «${d.t}» — ${d.m.title} ${relDay(d.date)}`, 'a', d.m.owner, d.m.id))) },
-  { id: 'R3', n: 'فتح مهمة معالجة للمواعيد المتأخرة', when: 'فحص المواعيد', run: fire => allDeadlines().filter(d => daysLeft(d.date) < 0).forEach(d => fire(d.id, () => { S.tasks.unshift({ id: uid('t'), title: `معالجة موعد متأخر: ${d.t}`, owner: d.m.owner, due: today(), col: 0, matter: d.m.id, src: 'أتمتة R3' }); notify(`موعد متأخر في ${d.m.id}: فُتحت مهمة معالجة`, 'r', d.m.owner, d.m.id); }, true)) },
+  { id: 'R1', n: 'تصعيد المواعيد المستحقة خلال 48 ساعة إلى الشريك المسؤول', when: 'فحص المواعيد', run: fire => sysDeadlines().filter(d => daysLeft(d.date) >= 0 && daysLeft(d.date) <= 2).forEach(d => fire(d.id, () => { const p = PARTNER_OF[d.m.track]; notify(`تصعيد: «${d.t}» في ${d.m.id} ${relDay(d.date)}`, 'r', p, d.m.id); })) },
+  { id: 'R2', n: 'تذكير المسؤول بالمواعيد خلال 7 أيام', when: 'فحص المواعيد', run: fire => sysDeadlines().filter(d => daysLeft(d.date) > 2 && daysLeft(d.date) <= 7).forEach(d => fire(d.id, () => notify(`تذكير: «${d.t}» — ${d.m.title} ${relDay(d.date)}`, 'a', d.m.owner, d.m.id))) },
+  { id: 'R3', n: 'فتح مهمة معالجة للمواعيد المتأخرة', when: 'فحص المواعيد', run: fire => sysDeadlines().filter(d => daysLeft(d.date) < 0).forEach(d => fire(d.id, () => { S.tasks.unshift({ id: uid('t'), title: `معالجة موعد متأخر: ${d.t}`, owner: d.m.owner, due: today(), col: 0, matter: d.m.id, src: 'أتمتة R3' }); notify(`موعد متأخر في ${d.m.id}: فُتحت مهمة معالجة`, 'r', d.m.owner, d.m.id); }, true)) },
   { id: 'R4', n: 'تصعيد طلب خدمة تجاوز مهلة الرد (يوم عمل)', when: 'فحص الاستقبال', run: fire => S.intake.filter(i => i.stage < 5 && intakeLate(i)).forEach(i => fire(i.id, () => notify(`طلب ${i.id} (${i.client}) تجاوز مهلة الرد`, 'r', 'الرئيس التنفيذي', i.id))) },
   { id: 'R5', n: 'تذكير المعتمِد بالموافقات المعلقة 3 أيام فأكثر', when: 'فحص الموافقات', run: fire => S.approvals.filter(a => a.status === 'معلق' && -daysLeft(a.date) >= 3).forEach(a => fire(a.id, () => notify(`الموافقة ${a.id} معلقة منذ ${-daysLeft(a.date)} أيام`, 'a', approver(a).who, a.id))) },
   { id: 'R6', n: 'تنبيه وارد تجاوز مهلة الرد (3 أيام عمل)', when: 'فحص المراسلات', run: fire => S.corr.filter(c => c.dir === 'in' && !c.replied && daysLeft(c.due) < 0).forEach(c => fire(c.id, () => notify(`الوارد ${c.ref} من ${c.party} بلا رد`, 'r', 'السكرتير التنفيذي', c.ref))) },
@@ -32,7 +32,7 @@ function runRules(manual) {
 }
 function vAuto() {
   const f = sub.auto?.f || 'unread';
-  const ns = S.notifs.filter(n => f === 'all' || !n.read);
+  const ns = S.notifs.filter(n => visN(n) && (f === 'all' || !n.read));
   return `<div class="hd"><div><h1>محرك الأتمتة</h1><p class="mut">عشر قواعد تشغيلية على صيغة حدث ← شرط ← إجراء. يعمل المحرك عند الفتح وكل دقيقة، ولا يكرر الإجراء نفسه لنفس السجل في اليوم نفسه. كل تشغيل يُسجل في سجل التدقيق.</p></div>
   <div class="row"><button type="button" class="y" data-act="runRules">تشغيل المحرك الآن</button><button type="button" data-act="readAll">تعليم الكل كمقروء</button></div></div>
   ${lastRun ? `<p class="note">آخر تشغيل ${lastRun.at}: ${lastRun.n} إجراء جديد، و${lastRun.skip} تُجوهل لمنع التكرار.</p>` : ''}
@@ -102,7 +102,7 @@ function newCt() {
 
 /* ========== 11) التقارير ========== */
 function weeklyReport() {
-  const open = S.matters.filter(m => m.status === 'مفتوحة');
+  const open = M().filter(m => m.status === 'مفتوحة');
   const dls = allDeadlines().filter(d => daysLeft(d.date) <= 7).sort((a, b) => a.date.localeCompare(b.date));
   const ap = S.approvals.filter(a => a.status === 'معلق');
   const lateT = overdueTasks();
@@ -121,7 +121,7 @@ function weeklyReport() {
   return L.join('\n');
 }
 function vReports() {
-  const open = S.matters.filter(m => m.status === 'مفتوحة');
+  const open = M().filter(m => m.status === 'مفتوحة');
   const byOwner = PEOPLE.map(p => [p, open.filter(m => m.owner === p).length]).filter(x => x[1]); const mx = Math.max(1, ...byOwner.map(x => x[1]));
   const val = TRACKS.map(t => [t.s, open.filter(m => m.track === t.id).reduce((s, m) => s + m.value, 0)]); const mv = Math.max(1, ...val.map(x => x[1]));
   return `<div class="hd"><div><h1>التقارير</h1><p class="mut">تقارير تُحسب مباشرة من السجلات لحظة طلبها، لا من جداول تُجمع يدويًا.</p></div>
@@ -140,16 +140,19 @@ function vPlan() {
     ['عرض الأتعاب قبل بدء العمل', 'عرض يُوجَّه آليًا للمعتمِد حسب المصفوفة، ثم خطاب تكليف ثنائي اللغة', 'approvals'],
     ['ثمانية مسارات قانونية في مكتبين', 'سجل موحد ومواعيد بالهجري والميلادي ولوحة لكل مسار ومكتب', 'matters'],
     ['إدارة المشاريع القانونية المعقدة', 'مراحل ومواعيد ومهام وعبء عمل لكل مسؤول', 'tasks'],
-    ['الاستفادة القصوى من الذكاء الاصطناعي في الأعمال', 'ثماني أدوات تعمل فعليًا: تحليل العقود بالدليل، فرز الطلبات، الصياغة، المحضر، البحث النظامي، الترجمة، الإحاطة، والمساعد', 'ai'],
+    ['الاستفادة القصوى من الذكاء الاصطناعي في الأعمال', 'تسع أدوات تعمل فعليًا: تحليل العقود بالدليل، والمراجعة الجدولية لعدة عقود، فرز الطلبات، الصياغة، المحضر، البحث النظامي، الترجمة، الإحاطة، والمساعد', 'ai'],
     ['حوكمة الذكاء الاصطناعي وأمنه (ISO/IEC 27090، حماية البيانات)', 'حجب البيانات الشخصية، بوابة التصنيف، مراجعة بشرية إلزامية، سجل استخدام ومبادئ سدايا', 'ai'],
     ['التمكين التقني ومنصة داخلية للمتابعة', 'إحاطة يومية وتقرير أسبوعي يُحسبان من السجلات، ومحرك أتمتة بعشر قواعد', 'auto'],
+    ['السرية وتعارض المصالح', 'جدران أخلاقية تحجب المسألة عن غير المصرح لهم في كل الشاشات، وتسجيل كل محاولة فتح', 'matters'],
+    ['خدمة العملاء والشفافية معهم', 'بوابة عميل معزولة بمراحل المسألة ومواعيدها ومستنداتها المشاركة، وتقرير حالة جاهز', 'portal'],
+    ['التكامل مع البريد والتقويم وحماية النسخ', 'تقويم iCalendar، وتحويل البريد إلى مهمة، ونسخ احتياطي مشفر، وقفل الأدوار برمز', 'integr'],
     ['أمن المعلومات وضمان الجودة', 'أدوار وصلاحيات، وسجل تدقيق، ورفض مسبّب، وطلبات أصحاب البيانات بمهلها', 'gov'],
     ['أطر الحوكمة ومصفوفات الصلاحيات', 'مصفوفة تفويض قابلة للضبط والتدقيق — من جنس ما تقدمه الشركة لعملائها', 'approvals'],
     ['الحضور المعرفي: فعاليات ومقالات ونشرات', 'قوائم تجهيز الفعاليات وخط إنتاج محتوى باعتماد الشريك', 'events'],
     ['دعم الإدارة العليا مباشرة', 'جدول اجتماعات بكشف التعارض، ومحاضر تُستخرج منها المهام، وصادر ووارد مرقم', 'agenda']
   ];
   return `<div class="hd"><div><h1>كيف يخدم هذا العمل مسارات قانونية</h1><p class="mut">كل وحدة هنا مبنية على ما تعلنه الشركة عن نفسها: ثمانية مسارات، ومكتبا الرياض والظهران، والرد خلال يوم عمل، وفحص التعارض، والتمكين التقني، وأمن المعلومات، واهتمامها المعلن بحوكمة الذكاء الاصطناعي وأمنه وحماية البيانات. الهدف: أن يعمل المكتب التنفيذي بإيقاع ثابت، وأن ترى القيادة المخاطر قبل وقوعها.</p></div></div>
-  <section class="hero"><div class="big"><div class="n num">13</div><h2>وحدة تعمل الآن، وفي قلبها ذكاء اصطناعي محكوم</h2><p>كل إجراء في أي وحدة ينعكس على الإحاطة والتقارير وسجل التدقيق فورًا. الذكاء الاصطناعي يساند ولا يقرر، والبيانات الشخصية تُحجب قبل أي إرسال.</p></div>
+  <section class="hero"><div class="big"><div class="n num">${VIEWS.length}</div><h2>وحدة تعمل الآن، وفي قلبها ذكاء اصطناعي محكوم</h2><p>كل إجراء في أي وحدة ينعكس على الإحاطة والتقارير وسجل التدقيق فورًا. الذكاء الاصطناعي يساند ولا يقرر، والبيانات الشخصية تُحجب قبل أي إرسال.</p></div>
   <div class="brief"><h3>دوري المقترح: سكرتير تنفيذي وإداري</h3><div class="list">${[['ضبط إيقاع الإدارة', 'الإحاطة اليومية، والاجتماعات، والمحاضر، ومتابعة القرارات حتى الإغلاق'], ['حارس المهل', 'لا موعد ولا طلب خدمة ولا وارد يفوت دون تصعيد موثق'], ['بوابة المراسلات', 'صادر مرقم ومعتمد، ووارد بمهلة رد'], ['قائد تشغيل الذكاء الاصطناعي', 'تشغيل أدوات الذكاء يوميًا في المكتب التنفيذي، وقياس أثرها، وضبط حوكمتها مع الامتثال'], ['شريك في التحول الرقمي', 'أتمتة ما يتكرر بعد قياس خط الأساس، وبحوكمة واضحة']].map(([h, p]) => `<div class="li"><span class="dot b"></span><div class="grow"><b>${h}</b><br><small>${p}</small></div></div>`).join('')}</div></div></section>
   <div class="card"><h3>من توجه الشركة إلى وحدة تعمل</h3>${map.map(([a, b, v]) => `<div class="map"><b>${a}</b><span class="mut">${b}</span><a href="#${v}">افتح الوحدة</a></div>`).join('')}</div>
   <h2 style="margin:24px 0 10px">الاتساق مع رؤية المملكة 2030 والمنظومة الوطنية</h2>
@@ -168,10 +171,10 @@ function palSearch(q) {
     const t = parseActions('إجراء: ' + q.replace(/^(مهمة|إجراء)\s*:\s*/, ''), 'أمر سريع')[0];
     if (t) items.push({ t: `إنشاء مهمة: «${t.title}»`, s: `${t.owner} · ${dG(t.due)}`, f: () => { if (!guard('create', 'إنشاء مهمة')) return; snap(); t.src = 'أمر سريع'; S.tasks.unshift(t); log('إنشاء مهمة بأمر سريع', t.title); commit('أُنشئت المهمة'); go('tasks'); } });
   }
-  [['طلب خدمة جديد', newIntake], ['مسألة جديدة', newMatter], ['اجتماع جديد', newMeeting], ['مهمة جديدة', () => newTask()], ['تسجيل وارد', newIn], ['طلب موافقة', newAp], ['تشغيل محرك الأتمتة', () => runRules(true)], ['نسخ التقرير الأسبوعي', () => copyText(weeklyReport())], ['تراجع عن آخر إجراء', undo]].forEach(([t, f]) => { if (!n || norm(t).includes(n)) items.push({ t, s: 'أمر', f }); });
+  [['طلب خدمة جديد', newIntake], ['مسألة جديدة', newMatter], ['اجتماع جديد', newMeeting], ['مهمة جديدة', () => newTask()], ['تسجيل وارد', newIn], ['طلب موافقة', newAp], ['تشغيل محرك الأتمتة', () => runRules(true)], ['نسخ التقرير الأسبوعي', () => copyText(weeklyReport())], ['تراجع عن آخر إجراء', undo], ['العرض التنفيذي', openPres], ['قفل المنصة', lockNow], ['تبديل السمة', cycleTheme], ['تصدير التقويم ICS', () => go('integr')]].forEach(([t, f]) => { if (!n || norm(t).includes(n)) items.push({ t, s: 'أمر', f }); });
   VIEWS.forEach(([id, t]) => { if (!n || norm(t).includes(n)) items.push({ t: 'اذهب إلى: ' + t, s: 'صفحة', f: () => go(id) }); });
   if (n) {
-    S.matters.forEach(m => { if (norm(m.title + m.id + m.client).includes(n)) items.push({ t: m.title, s: 'مسألة · ' + m.id, f: () => go('matters', null, () => openMatter(m.id)) }); });
+    M().forEach(m => { if (norm(m.title + m.id + m.client).includes(n)) items.push({ t: m.title, s: 'مسألة · ' + m.id, f: () => go('matters', null, () => openMatter(m.id)) }); });
     S.tasks.forEach(t => { if (norm(t.title).includes(n)) items.push({ t: t.title, s: 'مهمة · ' + t.owner, f: () => go('tasks') }); });
     S.corr.forEach(c => { if (norm(c.subject + c.ref + c.party).includes(n)) items.push({ t: c.subject, s: c.ref, f: () => go('corr') }); });
     S.meetings.forEach(m => { if (norm(m.title).includes(n)) items.push({ t: m.title, s: 'اجتماع · ' + dG(m.date), f: () => go('agenda', null, () => openMeeting(m.id)) }); });

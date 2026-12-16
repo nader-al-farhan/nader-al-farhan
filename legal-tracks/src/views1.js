@@ -1,8 +1,8 @@
 /* ========== الهيكل: التنقل والحوارات والتنبيهات ========== */
 const VIEWS = [
-  ['dash', 'الإحاطة التنفيذية'], ['ai', 'مختبر الذكاء الاصطناعي'], ['intake', 'استقبال الطلبات'], ['matters', 'المسائل والمواعيد'], ['agenda', 'الاجتماعات والمحاضر'],
+  ['dash', 'الإحاطة التنفيذية'], ['ai', 'مختبر الذكاء الاصطناعي'], ['intake', 'استقبال الطلبات'], ['insights', 'مركز التحليلات'], ['matters', 'المسائل والمواعيد'], ['portal', 'بوابة العملاء'], ['agenda', 'الاجتماعات والمحاضر'],
   ['corr', 'الصادر والوارد'], ['approvals', 'الموافقات والصلاحيات'], ['tasks', 'المهام والمتابعة'], ['auto', 'محرك الأتمتة'],
-  ['gov', 'الحوكمة وحماية البيانات'], ['events', 'الفعاليات والمحتوى'], ['reports', 'التقارير'], ['plan', 'القيمة وخطة 90 يومًا']
+  ['gov', 'الحوكمة وحماية البيانات'], ['integr', 'التكامل والأمان'], ['events', 'الفعاليات والمحتوى'], ['reports', 'التقارير'], ['plan', 'القيمة وخطة 90 يومًا']
 ];
 let cur = 'dash', sub = {};
 function badge(v) {
@@ -11,7 +11,7 @@ function badge(v) {
   if (v === 'approvals') return myApprovals().length;
   if (v === 'tasks') return overdueTasks().length;
   if (v === 'ai') return S.ai.log.filter(x => x.status === 'بانتظار المراجعة').length;
-  if (v === 'auto') return S.notifs.filter(n => !n.read).length;
+  if (v === 'auto') return S.notifs.filter(n => !n.read && visN(n)).length;
   if (v === 'corr') return S.corr.filter(c => c.dir === 'in' && !c.replied && daysLeft(c.due) < 0).length + S.corr.filter(c => c.status === 'بانتظار الاعتماد').length;
   return 0;
 }
@@ -21,9 +21,10 @@ function renderNav() {
   const a = $('#mnav a.on'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function render() {
+  upgrade();
   renderNav();
   $('#role').value = S.role;
-  const fn = { ai: vAI, dash: vDash, intake: vIntake, matters: vMatters, agenda: vAgenda, corr: vCorr, approvals: vApprovals, tasks: vTasks, auto: vAuto, gov: vGov, events: vEvents, reports: vReports, plan: vPlan }[cur] || vDash;
+  const fn = { ai: vAI, dash: vDash, intake: vIntake, matters: vMatters, agenda: vAgenda, corr: vCorr, approvals: vApprovals, tasks: vTasks, auto: vAuto, gov: vGov, events: vEvents, reports: vReports, plan: vPlan, insights: vInsights, portal: vPortal, integr: vIntegr }[cur] || vDash;
   $('#view').innerHTML = fn() + `<p class="disc">نموذج تشغيلي مستقل من إعداد نادر آل فرحان، موجّه للنقاش مع مسارات قانونية، وليس منتجًا رسميًا للشركة. جميع الأسماء والمسائل والمبالغ افتراضية، والبيانات تبقى في هذا المتصفح فقط.</p>`;
   after[cur] && after[cur]();
 }
@@ -38,13 +39,13 @@ function toast(msg, withUndo) {
   const b = d.querySelector('button'); if (b) b.onclick = () => { d.remove(); undo(); };
   const tb = $('#toast'); tb.appendChild(d); while (tb.children.length > 3) tb.firstChild.remove(); setTimeout(() => d.remove(), 4800);
 }
-function dlg(html, onBind) { $('#dlg').innerHTML = html; $('#ov').classList.add('on'); onBind && onBind($('#dlg')); const f = $('#dlg input,#dlg select,#dlg textarea'); f && f.focus(); }
+function dlg(html, onBind) { $('#dlg').className = 'dlg'; $('#dlg').innerHTML = html; $('#ov').classList.add('on'); onBind && onBind($('#dlg')); const f = $('#dlg input,#dlg select,#dlg textarea'); f && f.focus(); }
 function closeDlg() { $('#ov').classList.remove('on'); }
 const dlgHead = t => `<div class="hd"><h2>${t}</h2><button type="button" class="sm" data-close>إغلاق</button></div>`;
 async function copyText(t) { try { await navigator.clipboard.writeText(t); toast('تم النسخ'); } catch (e) { dlg(dlgHead('انسخ النص') + `<textarea style="min-height:300px">${esc(t)}</textarea>`); } }
 const opt = (arr, sel) => arr.map(x => { const [v, n] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(n)}</option>`; }).join('');
 const trackOpts = sel => opt(TRACKS.map(t => [t.id, t.n]), sel);
-const matterOpts = sel => '<option value="">— بدون —</option>' + opt(S.matters.filter(m => m.status === 'مفتوحة').map(m => [m.id, m.id + ' · ' + m.title]), sel);
+const matterOpts = sel => '<option value="">— بدون —</option>' + opt(M().filter(m => m.status === 'مفتوحة').map(m => [m.id, m.id + ' · ' + m.title]), sel);
 const formData = f => Object.fromEntries(new FormData(f).entries());
 
 /* ========== 1) الإحاطة التنفيذية ========== */
@@ -53,7 +54,7 @@ function vDash() {
   const crit = dls.filter(d => daysLeft(d.date) <= 2);
   const week = dls.filter(d => daysLeft(d.date) >= 0 && daysLeft(d.date) <= 7);
   const late = dls.filter(d => daysLeft(d.date) < 0);
-  const open = S.matters.filter(m => m.status === 'مفتوحة');
+  const open = M().filter(m => m.status === 'مفتوحة');
   const tMeet = S.meetings.filter(m => m.date === today()).sort((a, b) => a.time.localeCompare(b.time));
   const pendAp = S.approvals.filter(a => a.status === 'معلق');
   const lateIn = S.intake.filter(i => i.stage < 5 && intakeLate(i));
@@ -67,10 +68,10 @@ function vDash() {
     ...lateIn.map(i => ['r', `طلب خدمة تجاوز مهلة يوم العمل: ${i.client}`, i.id, 'intake']),
     ...myApprovals().map(a => ['a', `بانتظار اعتمادك: ${a.subject}`, a.amount ? sar(a.amount) : '', 'approvals'])
   ].slice(0, 6);
-  const unread = S.notifs.filter(n => !n.read).slice(0, 5);
+  const unread = S.notifs.filter(n => !n.read && visN(n)).slice(0, 5);
   return `
   <div class="hd"><div><h1>صباح الخير، هذه إحاطة اليوم</h1><p class="mut">${dG(today())} · ${dH(today())} · الدور: ${ROLES[S.role].n}</p></div>
-  <div class="row noprint"><button type="button" class="y" data-act="quick">إضافة سريعة</button><button type="button" data-act="copyBrief">نسخ الإحاطة</button></div></div>
+  <div class="row noprint"><button type="button" class="y" data-act="quick">إضافة سريعة</button><button type="button" data-act="copyBrief">نسخ الإحاطة</button><button type="button" class="p" data-act="pres">العرض التنفيذي</button></div></div>
   <section class="hero">
     <div class="big"><div class="n num">${crit.length}</div><h2>مواعيد حرجة خلال 48 ساعة أو متأخرة</h2>
       <p>${late.length} متأخر، و${week.length} موعدًا خلال سبعة أيام عبر ${new Set(week.map(d => d.m.track)).size} مسارات. يتولى محرك الأتمتة التصعيد للشريك المسؤول دون تكرار.</p>
@@ -79,6 +80,7 @@ function vDash() {
       ${brief.length ? brief.map(([c, t, s, v]) => `<div class="li"><span class="dot ${c}"></span><div class="grow"><a href="#${v}">${esc(t)}</a><br><small>${esc(s)}</small></div></div>`).join('') : '<div class="empty">لا أولويات عاجلة اليوم</div>'}
     </div></div>
   </section>
+  ${strip14()}
   <div class="grid g4" style="margin-bottom:16px">
     <button type="button" class="k" data-go="matters"><b class="num">${open.length}</b><span>مسألة مفتوحة في ${new Set(open.map(m => m.track)).size} مسارات</span></button>
     <button type="button" class="k ${lateIn.length ? 'r' : 'g'}" data-go="intake"><b class="num">${sla}%</b><span>الالتزام بالرد خلال يوم عمل</span></button>
@@ -198,14 +200,15 @@ function newIntake() {
 /* ========== 3) المسائل والمواعيد ========== */
 function vMatters() {
   const st = sub.matters || {}; const mode = st.mode || 'list', tr = st.track || '', of = st.office || '', q = norm(st.q || '');
-  let ms = S.matters.filter(m => (st.closed ? true : m.status === 'مفتوحة') && (!tr || m.track === tr) && (!of || m.office === of) && (!q || norm(m.title + m.client + m.id + m.owner).includes(q)));
+  let ms = M().filter(m => (st.closed ? true : m.status === 'مفتوحة') && (!tr || m.track === tr) && (!of || m.office === of) && (!q || norm(m.title + m.client + m.id + m.owner).includes(q)));
   ms.sort((a, b) => risk(b) - risk(a));
   const head = `<div class="hd"><div><h1>المسائل والمواعيد</h1><p class="mut">سجل واحد لكل مسائل المسارات الثمانية في المكتبين. المهل تُحسب بأيام العمل (الأحد–الخميس) وتظهر بالهجري والميلادي.</p></div>
   <div class="row"><button type="button" class="y" data-act="newMatter">مسألة جديدة</button><button type="button" data-act="csvMatters">نسخ CSV</button></div></div>
-  <div class="tabs">${[['list', 'سجل المسائل'], ['dl', 'لوحة المواعيد'], ['track', 'حسب المسار']].map(([k, n]) => `<button type="button" class="${mode === k ? 'on' : ''}" data-sub="matters" data-k="mode" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="tabs">${[['list', 'سجل المسائل'], ['board', 'لوحة المراحل'], ['dl', 'لوحة المواعيد'], ['track', 'حسب المسار']].map(([k, n]) => `<button type="button" class="${mode === k ? 'on' : ''}" data-sub="matters" data-k="mode" data-v="${k}">${n}</button>`).join('')}</div>
   <div class="fm noprint" style="margin-bottom:14px"><label>بحث<input id="mq" value="${esc(st.q || '')}" placeholder="اسم مسألة أو عميل أو رقم"></label>
   <label>المسار<select id="mtr"><option value="">كل المسارات</option>${trackOpts(tr)}</select></label><label>المكتب<select id="mof"><option value="">المكتبان</option>${opt(OFFICES, of)}</select></label>
-  <label class="chk" style="align-self:end"><input type="checkbox" id="mcl" ${st.closed ? 'checked' : ''}>إظهار المغلقة</label></div>`;
+  <label class="chk" style="align-self:end"><input type="checkbox" id="mcl" ${st.closed ? 'checked' : ''}>إظهار المغلقة</label></div>${hiddenCount() ? `<p class="note noprint" style="margin-bottom:12px">${hiddenCount()} مسألة محجوبة عن دورك بجدار أخلاقي، ولا تظهر في أي شاشة أو بحث أو تقرير.</p>` : ''}`;
+  if (mode === 'board') return head + phaseBoard(ms);
   if (mode === 'dl') {
     const ids = new Set(ms.map(m => m.id));
     const dls = allDeadlines().filter(d => ids.has(d.m.id)).sort((a, b) => a.date.localeCompare(b.date));
@@ -216,7 +219,7 @@ function vMatters() {
     return head + `<div class="grid g3">${TRACKS.filter(t => !tr || t.id === tr).map(t => { const x = ms.filter(m => m.track === t.id); return `<div class="card"><h3>${t.n}</h3><p class="mut" style="font-size:14px">${x.length} مسألة · ${sar(x.reduce((s, m) => s + m.value, 0))}</p><div class="list">${x.map(m => `<div class="li"><span class="dot ${risk(m) >= 50 ? 'r' : risk(m) >= 25 ? 'a' : 'g'}"></span><div class="grow"><a href="#matters" data-matter="${m.id}">${esc(m.title)}</a><br><small>${m.stage} · ${m.office}</small></div></div>`).join('') || '<div class="empty">لا مسائل</div>'}</div></div>`; }).join('')}</div>`;
   }
   return head + `<div class="card scroll"><table class="stack"><thead><tr><th>المسألة</th><th>المسار</th><th>المكتب</th><th>المسؤول</th><th>المرحلة</th><th>الموعد القادم</th><th>المخاطر</th></tr></thead><tbody>
-  ${ms.map(m => { const nx = m.deadlines.filter(d => !d.done).sort((a, b) => a.date.localeCompare(b.date))[0]; return `<tr class="click" data-matter="${m.id}"><td><b>${esc(m.title)}</b><br><small>${m.id} · ${esc(m.client)}</small></td><td>${trk(m.track).s}</td><td>${m.office}</td><td>${esc(m.owner)}</td><td>${m.status === 'مفتوحة' ? esc(m.stage) : '<span class="tag">مغلقة</span>'}</td><td>${nx ? `<span class="tag t-${dlClass(nx.date)}">${dG(nx.date)}</span><br><small>${esc(nx.t)}</small>` : '—'}</td><td>${riskTag(risk(m))}</td></tr>`; }).join('') || '<tr><td colspan="7"><div class="empty">لا نتائج مطابقة</div></td></tr>'}
+  ${ms.map(m => { const nx = m.deadlines.filter(d => !d.done).sort((a, b) => a.date.localeCompare(b.date))[0]; return `<tr class="click" data-matter="${m.id}"><td><b>${esc(m.title)}</b>${m.wall && m.wall.on ? ' <span class="tag t-b">جدار أخلاقي</span>' : ''}<br><small>${m.id} · ${esc(m.client)}</small></td><td>${trk(m.track).s}</td><td>${m.office}</td><td>${esc(m.owner)}</td><td>${m.status === 'مفتوحة' ? esc(m.stage) : '<span class="tag">مغلقة</span>'}</td><td>${nx ? `<span class="tag t-${dlClass(nx.date)}">${dG(nx.date)}</span><br><small>${esc(nx.t)}</small>` : '—'}</td><td>${riskTag(risk(m))}</td></tr>`; }).join('') || '<tr><td colspan="7"><div class="empty">لا نتائج مطابقة</div></td></tr>'}
   </tbody></table></div>`;
 }
 after.matters = () => {
@@ -225,9 +228,11 @@ after.matters = () => {
   $('#mtr') && ($('#mtr').onchange = e => upd('track', e.target.value));
   $('#mof') && ($('#mof').onchange = e => upd('office', e.target.value));
   $('#mcl') && ($('#mcl').onchange = e => upd('closed', e.target.checked));
+  if ($('#phk')) bindPhase();
 };
 function openMatter(id) {
   const m = findMatter(id); if (!m) return;
+  if (!visM(m)) { log('محاولة فتح مسألة خلف جدار أخلاقي', id, false, 'حجب الجدار'); save(); return toast('هذه المسألة محجوبة عن دورك بجدار أخلاقي'); }
   const dl = [...m.deadlines].sort((a, b) => a.date.localeCompare(b.date));
   const rel = { t: S.tasks.filter(t => t.matter === id), c: S.corr.filter(c => c.matter === id) };
   dlg(dlgHead(esc(m.title)) + `<p class="mut">${m.id} · ${trk(m.track).n} · ${m.office} · العميل: ${esc(m.client)}${m.opp ? ' · الطرف المقابل: ' + esc(m.opp) : ''} · ${esc(m.conf)}</p>
@@ -237,8 +242,12 @@ function openMatter(id) {
   <form id="fDl" class="fm" style="margin-top:8px"><label>موعد جديد<input name="t" required placeholder="مثال: جلسة، تقديم مذكرة"></label><label>بعد (أيام عمل)<input name="bd" type="number" min="0" value="5"></label><label>أو بتاريخ<input name="date" type="date"></label><div class="row" style="align-self:end"><button class="p">إضافة</button></div></form>
   <h3 style="margin:14px 0 6px">ملاحظات المتابعة</h3><div class="list">${m.notes.map(n => `<div class="li"><div class="grow">${esc(n.t)}<br><small>${esc(n.by)} · ${n.at}</small></div></div>`).join('') || '<small class="mut">لا ملاحظات</small>'}</div>
   <form id="fNote" class="row" style="margin-top:6px"><input name="t" placeholder="أضف ملاحظة" style="flex:1"><button>حفظ</button></form>
-  <p class="mut" style="font-size:14px;margin-top:12px">مرتبط: ${rel.t.length} مهمة · ${rel.c.length} مراسلة</p>
-  <div class="row" style="margin-top:12px"><button type="button" data-mx="task">مهمة مرتبطة</button><button type="button" data-mx="letter">خطاب إشعار موعد</button><button type="button" data-mx="ai">ملخص تنفيذي بالذكاء</button><button type="button" data-mx="aic">تحديث للعميل بالذكاء</button><button type="button" class="d" data-mx="close">${m.status === 'مفتوحة' ? 'إغلاق المسألة' : 'إعادة فتح'}</button></div>`, d => {
+  ${m.wall && m.wall.on ? `<p class="note">جدار أخلاقي فعّال — مسموح: ${m.wall.roles.map(r => ROLES[r].n).join('، ')} · السبب: ${esc(m.wall.reason)}</p>` : ''}
+  ${docsHtml(m)}
+  ${matterRel(m)}
+  <div class="row" style="margin-top:12px"><button type="button" data-mx="task">مهمة مرتبطة</button><button type="button" data-mx="letter">خطاب إشعار موعد</button><button type="button" data-mx="ai">ملخص تنفيذي بالذكاء</button><button type="button" data-mx="aic">تحديث للعميل بالذكاء</button><button type="button" data-mx="wall">${m.wall && m.wall.on ? 'إدارة الجدار الأخلاقي' : 'جدار أخلاقي'}</button><button type="button" class="d" data-mx="close">${m.status === 'مفتوحة' ? 'إغلاق المسألة' : 'إعادة فتح'}</button></div>`, d => {
+    d.classList.add('side'); bindDocs(d, m);
+    d.querySelector('[data-mx=wall]').onclick = () => wallDlg(id);
     d.querySelector('#mStage').onchange = e => { snap(); m.stage = e.target.value; log('تحديث مرحلة', id, true, m.stage); save(); render(); };
     d.querySelector('#mOwner').onchange = e => { if (!guard('edit', 'تغيير المسؤول')) return; snap(); m.owner = e.target.value; log('إسناد المسألة', id, true, m.owner); notify(`أُسندت إليك المسألة ${id}`, 'b', m.owner, id); save(); render(); };
     d.querySelectorAll('[data-mdl]').forEach(c => c.onchange = () => { const x = m.deadlines.find(y => y.id === c.dataset.mdl); snap(); x.done = c.checked; log(c.checked ? 'إنجاز موعد' : 'إلغاء إنجاز موعد', id, true, x.t); save(); render(); openMatter(id); });
@@ -273,6 +282,6 @@ function newMatter() {
 }
 function csvMatters() {
   const rows = [['الرقم', 'العنوان', 'المسار', 'المكتب', 'العميل', 'المسؤول', 'المرحلة', 'القيمة', 'المخاطر', 'الموعد القادم']];
-  S.matters.forEach(m => { const nx = m.deadlines.filter(d => !d.done).sort((a, b) => a.date.localeCompare(b.date))[0]; rows.push([m.id, m.title, trk(m.track).s, m.office, m.client, m.owner, m.status === 'مفتوحة' ? m.stage : 'مغلقة', m.value, risk(m), nx ? nx.date + ' ' + nx.t : '']); });
+  M().forEach(m => { const nx = m.deadlines.filter(d => !d.done).sort((a, b) => a.date.localeCompare(b.date))[0]; rows.push([m.id, m.title, trk(m.track).s, m.office, m.client, m.owner, m.status === 'مفتوحة' ? m.stage : 'مغلقة', m.value, risk(m), nx ? nx.date + ' ' + nx.t : '']); });
   copyText(rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n'));
 }

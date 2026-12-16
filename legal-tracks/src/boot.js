@@ -1,7 +1,7 @@
 /* ========== الربط والتشغيل ========== */
 const ACTS = {
-  copilot, csvAi: () => copyText([['الوقت', 'الأداة', 'المحرك', 'المستخدم', 'محجوب', 'المراجعة'], ...S.ai.log.map(x => [x.at, AI_TOOLS[x.tool]?.n || x.tool, x.engine, x.who, x.red, x.status])].map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n')),
-  saveReport: () => saveFile('التقرير-الأسبوعي-' + today() + '.txt', weeklyReport()), saveBackup: () => saveFile('محور-نسخة-' + today() + '.json', JSON.stringify(S, (k, v) => k === 'undo' ? null : v === Infinity ? null : v)),
+  pres: openPres, lock: lockNow, theme: cycleTheme, copilot, csvAi: () => copyText([['الوقت', 'الأداة', 'المحرك', 'المستخدم', 'محجوب', 'المراجعة'], ...S.ai.log.map(x => [x.at, AI_TOOLS[x.tool]?.n || x.tool, x.engine, x.who, x.red, x.status])].map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n')),
+  saveReport: () => saveFile('التقرير-الأسبوعي-' + today() + '.txt', weeklyReport()), saveBackup: () => saveFile('محور-نسخة-' + today() + '.json', JSON.stringify(S, (k, v) => k === 'undo' ? null : v === Infinity ? null : v), 'application/json'),
   quick: quickAdd, copyBrief: () => copyText(briefText()), runRules: () => runRules(true), newIntake, newMatter, csvMatters, newMeeting, newIn, tpls: tplPicker, newAp, newTask: () => newTask(),
   readAll: () => { S.notifs.forEach(n => n.read = true); commit(); }, csvAudit: () => copyText([['الوقت', 'الدور', 'الإجراء', 'المرجع', 'النتيجة', 'ملاحظة'], ...S.audit.map(a => [a.at, a.who, a.action, a.ref, a.ok ? 'نجح' : 'مرفوض', a.note])].map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n')),
   newDsr, newKb, newEv, newCt, copyReport: () => copyText(weeklyReport()), printReport: () => { try { window.print(); } catch (e) { toast('الطباعة غير متاحة هنا — استخدم «نسخ التقرير»'); } },
@@ -18,6 +18,9 @@ document.addEventListener('click', e => {
   const d = t.dataset;
   if (d.act && ACTS[d.act]) { e.preventDefault(); return ACTS[d.act](); }
   if (d.go) { e.preventDefault(); return go(d.go, d.sub ? (d.go === 'ai' ? { t: d.sub } : { mode: d.sub }) : null); }
+  if (d.pp) { if (d.pp === 'x') return closePres(); pIdx += +d.pp; return drawPres(); }
+  if (d.day) return dayDlg(d.day);
+  if (d.phm) { const [pid, dd] = d.phm.split('|'); const pm = findMatter(pid); return setPhase(pid, pm.phase + +dd); }
   if (d.mic) return mic(d.mic, t);
   if (d.rv) { const bar = t.closest('[data-rev]'); return review(bar.dataset.rev, d.rv, (bar.querySelector('[data-rvm]') || {}).value); }
   if (d.sub && d.k) { sub[d.sub] = Object.assign(sub[d.sub] || {}, { [d.k]: d.v }); return render(); }
@@ -53,19 +56,24 @@ $('#palIn').onkeydown = e => {
   if (e.key === 'Enter') { const it = palItems[palIdx]; closePal(); it && it.f(); }
 };
 document.addEventListener('keydown', e => {
+  if ($('#lockOv').classList.contains('on')) return;
+  if (presOn()) { if (['ArrowLeft', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); pIdx++; drawPres(); } else if (['ArrowRight', 'PageUp'].includes(e.key)) { e.preventDefault(); pIdx--; drawPres(); } else if (e.key === 'Escape') closePres(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPal(); }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); }
   if (e.key === 'Escape') { closeDlg(); closePal(); }
 });
 $('#role').innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}">${r.n}</option>`).join('');
-$('#role').onchange = e => { if (!S.ai) S.ai = { log: [], proposals: [] }; S.role = e.target.value; log('تبديل الدور', ROLES[S.role].n); commit('الدور الحالي: ' + ROLES[S.role].n); };
+$('#role').onchange = e => switchRole(e.target.value);
 function route() { const h = location.hash.slice(1); cur = VIEWS.some(v => v[0] === h) ? h : 'dash'; closeDlg(); render(); window.scrollTo(0, 0); runPend(); }
 window.addEventListener('hashchange', route);
 function tickToday() { $('#today').textContent = dG(today()) + ' · ' + dH(today()); }
 
 S = load();
+upgrade();
+try { applyTheme(localStorage.getItem('mihwar-theme') || 'auto'); } catch (e) { applyTheme('auto'); }
 runRules(false);
 tickToday();
 route();
+if (Object.keys(S.pins || {}).length) lockNow();
 let lastDay = today();
 const ticker = setInterval(() => { const n = runRules(false); if (today() !== lastDay) { lastDay = today(); tickToday(); } if (n && !$('#ov').classList.contains('on')) render(); }, 60000);
