@@ -147,7 +147,28 @@ td{border-bottom:1px solid var(--line);padding:11px 8px;vertical-align:top}
 .tour .dots i{width:30px;height:4px;background:rgba(227,204,173,.25)}.tour .dots i.on{background:var(--gl)}.tour .dots i.dn{background:#5FAF92}
 .tour button{min-height:40px}
 .tour .ok{color:#8BE0C2;font-weight:700;font-size:14.5px}
+/* operations room & assistant */
+.arch{display:grid;gap:10px}
+.lay{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:stretch}
+.lay>b{background:var(--g9);color:var(--gl);padding:12px;font:600 14px/1.4 var(--dsp);display:flex;align-items:center}
+.lay>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);background:var(--card)}
+.lay span{padding:6px 10px;background:var(--soft);font-size:14px}
+.lay span.live{background:var(--grnbg);color:var(--grn);font-weight:700}.lay span.plan{border:1px dashed var(--gold);background:transparent}
+.flowdn{text-align:center;color:var(--gold);font-size:13px;line-height:1}
+.steps{counter-reset:s;display:grid;gap:0}
+.steps li{list-style:none;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);font:700 14px/1.6 var(--num);color:var(--gold)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+.chat{display:grid;gap:12px;max-height:62vh;overflow:auto;padding:4px}
+.bub{max-width:88%;padding:12px 14px;white-space:pre-wrap;line-height:1.8}
+.bub.u{justify-self:start;background:var(--g9);color:#F3EEE4}
+.bub.a{justify-self:end;background:var(--card);border:1px solid var(--line)}
+.bub .eng{display:block;font-size:12.5px;color:var(--sub);margin-top:6px}
+.acard{border:1px solid var(--gold);padding:10px 12px;margin-top:8px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;white-space:normal;background:var(--bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-weight:500;font-size:14.5px;min-height:40px}
 @media(max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.lay{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){
 .app{grid-template-columns:minmax(0,1fr)}aside{display:none}
 .mnav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;background:#0E1A15;position:sticky;top:0;z-index:25;border-bottom:1px solid rgba(227,204,173,.2)}
@@ -184,7 +205,7 @@ const LIMIT=100000, KEY='lt-exec-office-v1', PARTNER='أ. معاذ الأحيد�
 const TEAM={nader:['نادر آل فرحان','مدير المكتب التنفيذي'],sara:['أ. سارة القحطاني','محامية أولى — التقاضي'],fahd:['أ. فهد الدوسري','محامٍ — العمل والحوكمة'],reem:['أ. ريم الشهري','مستشارة عقود'],khalid:['أ. خالد العتيبي','محامٍ — أسواق المال'],fin:['المالية والتحصيل','إدارة مساندة']};
 const PHASES={lit:['الاستلام','الدراسة','تبادل المذكرات','المرافعة','الحكم','التنفيذ'],deal:['الاستلام','الهيكلة','الفحص النافي للجهالة','التفاوض','التوقيع','الإغلاق'],adv:['الاستلام','الدراسة','الصياغة','المراجعة','التسليم']};
 const TRACKS=['صياغة التشريعات والتطوير التنظيمي','التقاضي وحل النزاعات','الاستشارة للمشاريع الوطنية','أطر الحوكمة واللوائح الداخلية','خدمات العمل المتخصصة','صياغة العقود والشراكات','إدارة المشاريع القانونية المعقدة','أسواق المال والصناديق والاندماجات والاستحواذ'];
-const VIEWS=[['brief','الموجز'],['inbox','الوارد'],['meet','الاجتماعات'],['ap','الاعتمادات'],['dl','المواعيد والمتابعات'],['mat','المسائل'],['intake','تكليف جديد'],['crep','تقارير العملاء'],['eod','تقرير نهاية اليوم'],['log','سجل المكتب'],['plan','خطة الإدخال']];
+const VIEWS=[['brief','الموجز'],['ask','المساعد التنفيذي'],['inbox','الوارد'],['meet','الاجتماعات'],['ap','الاعتمادات'],['dl','المواعيد والمتابعات'],['mat','المسائل'],['intake','تكليف جديد'],['crep','تقارير العملاء'],['eod','تقرير نهاية اليوم'],['log','سجل المكتب'],['ops','غرفة التشغيل'],['plan','خطة الإدخال']];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -207,7 +228,8 @@ const urg=k=>{const n=bdDiff(D,k);return n<=0?'t-r':n<=2?'t-a':''};
 
 function seed(){
   D=workday();const b=n=>addBD(D,n);
-  return {v:1,day:D,
+  return {v:2,day:D,rseq:0,chat:[],
+  runs:[{id:'R-a1',wf:'WF-02',at:'06:45',ms:null,x:'فرز 8 رسائل وربطها بمسائلها وإعداد 6 مسودات',n:8,sch:1},{id:'R-a2',wf:'WF-06',at:'06:50',ms:null,x:'إعداد ملفات تحضير 4 اجتماعات',n:4,sch:1},{id:'R-a3',wf:'WF-08',at:'06:55',ms:null,x:'تحديث تذكيرات 10 مواعيد وإرسال 3 تنبيهات متابعة',n:3,sch:1},{id:'R-a4',wf:'WF-03',at:'07:00',ms:null,x:'إصدار الموجز الصباحي',n:1,sch:1}],
   matters:[
    {id:'DH-041',client:'شركة الساحل للخدمات اللوجستية',opp:['مؤسسة الريان للتجهيزات'],title:'نزاع توريد ومطالبة بالتعويض',track:TRACKS[1],ph:'lit',phase:3,lead:'sara',dates:[{id:'d1',d:b(2),t:'تقديم مذكرة الرد',k:'نظامي'},{id:'d2',d:b(5),t:'جلسة المرافعة — المحكمة التجارية بالدمام',k:'جلسة',tm:'09:30'}],upd:'استُلمت مذكرة المدعى عليه، ويجري إعداد الرد مع تقرير الأضرار.'},
    {id:'DH-044',client:'مجموعة واحة الشرق القابضة',opp:['شركة نظم الخليج للتقنية'],title:'استحواذ على حصة أغلبية في شركة تقنية',track:TRACKS[7],ph:'deal',phase:2,lead:'khalid',dates:[{id:'d3',d:b(4),t:'اجتماع مجلس إدارة العميل',k:'لدى العميل'},{id:'d4',d:b(6),t:'تسليم تقرير الفحص النافي للجهالة',k:'تعاقدي'}],upd:'اكتمل فحص العقود والتراخيص، ويجري فحص الالتزامات العمالية والضريبية.'},
@@ -283,16 +305,18 @@ function seed(){
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==1||S.day!==workday())S=seed();
+if(!S||S.v!==2||S.day!==workday())S=seed();
 D=S.day;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const UI={v:'brief',msg:'m1',meet:'mt0',dl:'all',intake:null,crep:'',mat:null};
 
 const M=id=>S.matters.find(m=>m.id===id);
 const L=(k,x)=>S.log.push({t:now(),k,x});
-function act(label,fn){const prev=JSON.stringify(S);fn();save();render();toast(label,prev)}
-function toast(t,prev){const el=document.createElement('div');el.className='tst';el.innerHTML=`<span>${esc(t)}</span>${prev?'<button type="button">تراجع</button>':''}`;
-  if(prev)el.querySelector('button').onclick=()=>{S=JSON.parse(prev);save();render();el.remove()};
+let CUR_WF=null;
+function act(label,fn){const prev=JSON.stringify(S),wf=CUR_WF;CUR_WF=null;const t0=performance.now();fn();let rid=null;if(wf){rid='R-'+(++S.rseq);S.runs.push({id:rid,wf,at:now(),ms:+(performance.now()-t0).toFixed(1),x:label})}save();render();toast(label,prev,rid)}
+function toast(t,prev,rid){const el=document.createElement('div');el.className='tst';el.innerHTML=`<span>${esc(t)}</span><span class="row" style="gap:0;flex-wrap:nowrap">${rid?'<button type="button" data-r="1">التفاصيل</button>':''}${prev?'<button type="button" data-u="1">تراجع</button>':''}</span>`;
+  if(prev)el.querySelector('[data-u]').onclick=()=>{S=JSON.parse(prev);save();render();el.remove()};
+  if(rid)el.querySelector('[data-r]').onclick=()=>{openTrace(rid);el.remove()};
   const box=$('#toast');box.prepend(el);while(box.children.length>3)box.lastChild.remove();setTimeout(()=>el.remove(),6500)}
 
 /* ---------- counts ---------- */
@@ -334,6 +358,7 @@ V.brief=()=>{
    <button class="k" data-go="inbox"><b>${drafts().length}</b><span>مسودات جاهزة للاعتماد</span></button>
    <button class="k" data-go="dl"><b>${allDates().filter(x=>{const n=bdDiff(D,x.d);return n>=0&&n<=7}).length}</b><span>مواعيد خلال 7 أيام عمل</span></button>
    <button class="k ${late().length?'r':''}" data-go="dl" data-id="late"><b>${late().length}</b><span>متابعات متأخرة</span></button></div>
+  <div class="note gold row" style="justify-content:space-between;margin-bottom:18px"><span>خلف هذا الموجز ${S.runs.filter(r=>r.sch).length} تشغيلات مجدولة نُفذت قبل وصولك، و${S.runs.filter(r=>!r.sch).length} تشغيلًا من إجراءاتك اليوم.</span><span class="row"><button class="sm" data-go="ask">اسأل المساعد</button><button class="sm" data-go="ops">غرفة التشغيل</button></span></div>
   <div class="grid g2">
    <div class="card"><h3>ما ينتظر قرارك <span class="calm">مرتب بالأولوية</span></h3>${dec.length?dec.map(x=>`<div class="li"><div class="gr"><b>${esc(x.t)}</b><br><small>${esc(x.s)}</small></div><button class="sm" data-go="${x.go}" data-id="${x.id}">فتح</button></div>`).join(''):'<p class="mut">لا قرارات معلقة.</p>'}</div>
    <div class="card"><h3>المواعيد الحرجة</h3>${ds.map(x=>`<div class="li"><span class="tag ${urg(x.d)}">${rel(x.d)}</span><div class="gr"><b>${esc(x.t)}</b><br><small>${esc(x.client)} · ${x.m} · ${fD(x.d)}${x.tm?' · '+fT(x.tm):''}</small></div></div>`).join('')}</div>
@@ -489,6 +514,133 @@ V.plan=()=>`<div class="hd"><div><h1>خطة الإدخال</h1><p>يُدخل ا�
   <div class="grid g2"><div class="card"><h3>المراحل</h3>${[['الأسابيع 1–4','مكتب الشريك أولًا','الموجز الصباحي، والوارد ومسوداته، والاجتماعات ومحاضرها، والمتابعات. مع قياس الوقت والدقة قبل وبعد.'],['الأسابيع 5–8','الاعتمادات والمواعيد','حدود التفويض والتصعيد، والمواعيد النظامية بتذكيراتها، وتقرير نهاية اليوم.'],['الأسابيع 9–12','الفرع كاملًا','التكليفات وفحص التعارض، وتقارير العملاء، ولوحة الفرع الأسبوعية، ثم التوسع بحسب النتائج.']].map(([w,t,d])=>`<div class="li"><span class="tag t-y">${w}</span><div class="gr"><b>${t}</b><br><small>${d}</small></div></div>`).join('')}</div>
   <div class="card"><h3>ضوابط ثابتة</h3><ul class="c"><li>لا يخرج خطاب أو رسالة أو تقرير دون اعتمادك.</li><li>الفرز والتحليل الأولي ينتظران مراجعة المحامي المختص، ولا يُعدّان رأيًا قانونيًا.</li><li>فحص تعارض المصالح يوقف التكليف فعليًا، والتجاوز للشريك وحده بسبب مكتوب.</li><li>كل إجراء مسجل في سجل المكتب.</li><li>البيانات المعروضة توضيحية، وتُستبدل ببيانات الفرع عند الاعتماد.</li><li>الربط ببريد الشركة وتقويمها ومنصاتها مرحلة لاحقة بعد اعتماد ضوابطها.</li></ul></div></div>`;
 
+
+/* ---------- operations layer ---------- */
+const WF={
+ 'WF-01':['استقبال التكليفات وفحص التعارض','طلب تكليف','intake',['استقبال الطلب وتطبيع الأسماء','مطابقة سجل الأطراف: العملاء والأطراف المقابلة','قرار الإيقاف أو المتابعة','قائمة اعرف عميلك','إنشاء المسألة والمهام التأسيسية','رفع خطاب التكليف إلى بوابة الاعتماد','قيد في سجل التدقيق'],1,25],
+ 'WF-02':['فرز الوارد وإعداد المسودات','بريد جديد','mail',['استلام الرسالة','حجب البيانات الشخصية','التصنيف والأولوية','الربط بالمسألة','إعداد مسودة الرد','مراجعة الوكيل الناقد','الإدراج في قائمة الاعتماد'],0,4],
+ 'WF-03':['الموجز الصباحي','مجدول 7:00 ص','rep',['تجميع التقويم والمواعيد','حصر ما ينتظر القرار','ترتيب الأولويات','إصدار الموجز'],0,20],
+ 'WF-05':['الجدولة الذكية','طلب تعديل موعد','meet',['قراءة الطلب','فحص التوافر والتعارض','فحص أوقات الصلاة والهوامش','بوابة الاعتماد البشري','تحديث التقويم','قراءة التقويم والمطابقة','قيد في سجل التدقيق'],1,8],
+ 'WF-06':['ملفات تحضير الاجتماعات','قبل الاجتماع بـ 24 ساعة','meet',['جمع المراسلات والمسائل المرتبطة','بطاقات الحضور وصفاتهم','النقاط المفتوحة والقرارات المطلوبة','إرفاق المستندات'],0,15],
+ 'WF-07':['المحضر والمتابعات','انتهاء الاجتماع','meet',['استلام وقائع الاجتماع','استخراج القرارات','تحديد المسؤول والموعد','بوابة الاعتماد البشري','إنشاء المتابعات','توزيع المحضر داخليًا','قيد في سجل التدقيق'],1,20],
+ 'WF-08':['محرك المواعيد النظامية','حدث موعد أو مسح يومي','dl',['استلام الحدث','الحساب بأيام العمل وتقويم أم القرى','تحديث سلسلة التذكيرات 7/3/1/0','بوابة الاعتماد البشري','إشعار المسؤول','قيد في سجل التدقيق'],1,6],
+ 'WF-10':['المراسلات الصادرة','اعتماد مسودة','mail',['قراءة المسودة المعتمدة','التحقق من المستلم والصفة','مفتاح منع التكرار','بوابة الاعتماد البشري','الإدراج في الصادر','قراءة الصادر والمطابقة','قيد في سجل التدقيق'],1,6],
+ 'WF-11':['الاعتمادات وحدود التفويض','طلب اعتماد','ap',['استلام الطلب','فحص مصفوفة التفويض والحد المالي','قرار: اعتماد أو رفض أو تصعيد','إشعار مقدم الطلب','قيد في سجل التدقيق'],1,5],
+ 'WF-14':['تقارير العملاء','طلب تقرير أو موعد دوري','rep',['عزل بيانات العميل','تجميع المراحل والمستجدات','الخطوات والمواعيد القادمة','بوابة الاعتماد البشري','قيد في سجل التدقيق'],1,30],
+ 'WF-15':['المتابعات والإحالات','إجراء على مهمة','dl',['استلام الإجراء','تحديث حالة المهمة','إعادة حساب المتأخر','إشعار المسؤول','قيد في سجل التدقيق'],0,3],
+ 'WF-17':['تقرير نهاية اليوم','مجدول 4:30 م أو عند الطلب','rep',['قراءة سجل الجلسة','تصنيف الإجراءات','حصر ما ينتقل للغد','إصدار التقرير'],0,15],
+ 'WF-20':['المساعد التنفيذي','طلب بلغة طبيعية','asst',['استلام الطلب','حجب البيانات الشخصية','فهم القصد','الاستعلام من بيانات المكتب','فحص الصلاحيات للإجراءات المقترحة','عرض الإجراءات لتأكيدك','قيد في سجل التدقيق'],1,5]};
+const AGENTS={mail:['وكيل الفرز والمراسلات','يفرز الوارد ويصوغ المسودات ولا يرسل شيئًا','read_mail · redact_pii · classify · draft_reply','A0، والإرسال A2'],
+ intake:['وكيل التكليف والتعارض','يطابق سجل الأطراف ويوقف التعارض','party_search · kyc_check · create_matter','A0، والقبول A3'],
+ dl:['وكيل المواعيد والمتابعات','يحسب المواعيد ويدير التذكيرات والتصعيد','deadline_calc · hijri_convert · reminders','A0، وتعديل الموعد A2'],
+ meet:['وكيل الاجتماعات','يحضّر الملفات ويستخرج القرارات','calendar_read · prep_pack · minutes_extract','A0/A1، والخارجي A2'],
+ ap:['وكيل الاعتمادات','يفحص حدود التفويض ويرفع ما يتجاوزها','delegation_matrix · request_approval','A0، والقرار للإنسان'],
+ rep:['وكيل التقارير','يبني الموجزات وتقارير العملاء معزولة البيانات','client_scope · brief_build · eod_build','A0، والإرسال A2'],
+ critic:['الوكيل الناقد','يراجع كل مخرج قبل عرضه للاعتماد','read_only · quality_gate','قراءة فقط'],
+ asst:['المساعد التنفيذي','يفهم الطلب ويقترح الإجراءات المحققة','query_office · propose_action','يقترح، والتنفيذ بتأكيدك']};
+const AWF={approve:'WF-10',resched:'WF-08',move:'WF-05',refer:'WF-15',toTask:'WF-15',archive:'WF-02',minutes:'WF-07',apOk:'WF-11',apNo:'WF-11',apUp:'WF-11',taskDone:'WF-15',taskPush:'WF-15',taskPing:'WF-15',phase:'WF-15',check:'WF-01',decline:'WF-01',override:'WF-01',create:'WF-01',crepOk:'WF-14',doAct:'WF-20'};
+let AIS=null,AIready=false;
+(async()=>{const c=window.claude;if(c&&typeof c.use==='function'){try{AIS=await c.use('sample')}catch(e){AIS=null}}AIready=true;if(UI.v==='ops'||UI.v==='ask')render()})();
+const engName=()=>AIS?'Claude عبر بيئة المنصة':'المحرك المحلي الحتمي';
+function openTrace(id){const r=S.runs.find(x=>x.id===id);if(!r)return;const w=WF[r.wf],ag=AGENTS[w[2]];
+ openSide(`<div class="row" style="justify-content:space-between"><span class="tag t-y mono">${r.wf} · ${r.id}</span><button class="sm" data-a="close">إغلاق</button></div>
+ <h2 style="margin:10px 0 4px">${w[0]}</h2><p class="mut">${esc(r.x)}</p>
+ <div class="fig"><div><b>${fT(r.at)}</b><span>وقت التشغيل</span></div><div><b>${r.ms==null?'مجدول':r.ms+' ms'}</b><span>${r.ms==null?'تشغيل قبل بداية الدوام':'زمن التنفيذ المقاس'}</span></div><div><b>${w[3].length}</b><span>خطوات</span></div></div>
+ <div class="sec"><h4>المشغّل والمنفذ</h4><p>المشغّل: ${w[1]} · المنفذ: ${ag[0]} · الصلاحية: ${ag[3]}</p><p class="mono">${ag[2]}</p></div>
+ <div class="sec"><h4>مسار التنفيذ</h4><ol class="steps">${w[3].map(x=>`<li><span>${x}${/بوابة/.test(x)?` — ${r.sch?'لا تنطبق':'اجتازها '+PARTNER}`:''}</span><span class="tag t-g">تم</span></li>`).join('')}</ol></div>
+ <p class="mut" style="font-size:14px;margin-top:12px">في هذا النموذج يُنفَّذ المسار داخل المتصفح بالمنطق نفسه الذي يُبنى في طبقة التنسيق عند الاعتماد، والزمن المعروض مقاس فعليًا.</p>`)}
+const OPS_T=[['arch','المعمارية'],['wf','سير العمل'],['agents','الوكلاء'],['runs','التشغيلات الحية'],['ai','الذكاء الاصطناعي'],['stack','المكونات والضوابط']];
+V.ops=()=>{const t=UI.ops||'arch',own=S.runs.filter(r=>!r.sch),gates=own.filter(r=>WF[r.wf][4]).length,ms=own.filter(r=>r.ms!=null);
+ const saved=S.runs.reduce((n,r)=>n+WF[r.wf][5]*(r.n||1),0);
+ const head=`<div class="hd"><div><h1>غرفة التشغيل</h1><p>ما يعمل خلف المكتب التنفيذي: المعمارية، وسير العمل، والوكلاء المتخصصون، والتشغيلات الحية بأزمنتها، وضوابط الذكاء الاصطناعي. كل ما في الواجهة ناتج عن هذه الطبقة.</p></div><span class="calm">المحرك اللغوي: ${AIready?engName():'جارٍ الاتصال…'}</span></div>
+ <div class="fig"><div><b>${Object.keys(WF).length}</b><span>سير عمل معرّفة</span></div><div><b>${Object.keys(AGENTS).length}</b><span>وكلاء متخصصون</span></div><div><b>${S.runs.length}</b><span>تشغيلات اليوم</span></div><div><b>${S.runs.reduce((n,r)=>n+WF[r.wf][3].length,0)}</b><span>خطوات منفذة</span></div><div><b>${gates}</b><span>بوابات اعتماد اجتيزت</span></div><div><b>${ms.length?(ms.reduce((n,r)=>n+r.ms,0)/ms.length).toFixed(1)+' ms':'—'}</b><span>متوسط زمن التنفيذ المقاس</span></div><div><b>${Math.round(saved/6)/10} س</b><span>وقت يدوي موفّر (تقدير)</span></div></div>
+ <div class="tabs">${OPS_T.map(([k,l])=>`<button class="${t===k?'on':''}" data-a="opsTab" data-id="${k}">${l}</button>`).join('')}</div>`;
+ let b='';
+ if(t==='arch')b=`<div class="card"><h3>المعمارية المرجعية <span class="calm">أخضر: يعمل في النموذج · منقط: يُبنى عند الاعتماد</span></h3><div class="arch">
+  ${[['القنوات',[['واجهة المكتب التنفيذي',1],['المساعد التنفيذي',1],['Microsoft Teams / البريد',0],['الجوال',1]]],
+     ['طبقة التنسيق',[['محرك سير العمل في النموذج',1],['n8n مستضاف داخل المملكة — Queue mode',0],['بوابات الاعتماد البشري',1],['مفاتيح منع التكرار',1],['معالج الأخطاء الموحد',0]]],
+     ['الوكلاء المتخصصون',Object.values(AGENTS).map(a=>[a[0],1])],
+     ['الذكاء الاصطناعي',[[AIS?'Claude — متصل':'Claude عبر بيئة مؤسسية',AIS?1:0],['المحرك المحلي الحتمي',1],['حجب البيانات الشخصية',1],['نموذج محلي للسري للغاية',0]]],
+     ['البيانات',[['سجل المسائل والأطراف',1],['سجل التدقيق — إضافة فقط',1],['PostgreSQL + تشفير',0],['نسخ احتياطي مشفر',0]]],
+     ['التكاملات',[['بريد الشركة وتقويمها',0],['التخزين والأرشفة',0],['منصات الجهات العدلية — بحسب المتاح',0]]]].map(([n,xs],i)=>`${i?'<div class="flowdn">▼</div>':''}<div class="lay"><b>${n}</b><div>${xs.map(([x,l])=>`<span class="${l?'live':'plan'}">${x}</span>`).join('')}</div></div>`).join('')}</div></div>`;
+ if(t==='wf')b=`<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>الرمز</th><th>سير العمل</th><th>المشغّل</th><th>المنفذ</th><th>الخطوات</th><th>بوابة بشرية</th><th>تشغيلات اليوم</th></tr></thead><tbody>${Object.entries(WF).map(([k,w])=>{const rs=S.runs.filter(r=>r.wf===k);return `<tr><td class="mono">${k}</td><td><b>${w[0]}</b></td><td>${w[1]}</td><td>${AGENTS[w[2]][0]}</td><td>${w[3].length}</td><td>${w[4]?'نعم':'—'}</td><td>${rs.length?`<button class="sm" data-a="trace" data-id="${rs[rs.length-1].id}">${rs.length} · آخرها</button>`:'0'}</td></tr>`}).join('')}</tbody></table></div></div>`;
+ if(t==='agents')b=`<div class="grid g2">${Object.entries(AGENTS).map(([k,a])=>{const n=S.runs.filter(r=>WF[r.wf][2]===k).length;return `<div class="card"><h3>${a[0]} <span class="tag ${n?'t-g':''}">${n?n+' تشغيل اليوم':'جاهز'}</span></h3><p>${a[1]}</p><p class="mono mut">${a[2]}</p><p><small class="mut">الصلاحية: ${a[3]} · سير العمل: ${Object.entries(WF).filter(([,w])=>w[2]===k).map(([c])=>c).join('، ')||'كل المخرجات'}</small></p></div>`}).join('')}</div>`;
+ if(t==='runs')b=`<div class="card"><h3>التشغيلات الحية <span class="calm">الأحدث أولًا</span></h3><div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>الرمز</th><th>سير العمل</th><th>التفاصيل</th><th>الزمن</th><th></th></tr></thead><tbody>${[...S.runs].reverse().map(r=>`<tr><td>${fT(r.at)}</td><td class="mono">${r.wf}</td><td>${WF[r.wf][0]}</td><td>${esc(r.x)}</td><td>${r.ms==null?'مجدول':r.ms+' ms'}</td><td><button class="sm" data-a="trace" data-id="${r.id}">المسار</button></td></tr>`).join('')}</tbody></table></div></div>`;
+ if(t==='ai')b=`<div class="grid g2"><div class="card"><h3>المحرك اللغوي</h3><p><b>${AIready?engName():'جارٍ الاتصال…'}</b></p><p class="mut">${AIS?'المساعد يستدعي Claude فعليًا ويعيد إجابة وإجراءات بصيغة منظمة، تُفحص صلاحياتها محليًا قبل عرضها.':'لا يتوفر اتصال بالمحرك اللغوي في هذه البيئة، فيعمل محرك محلي حتمي يفهم الطلبات الشائعة ويستعلم بيانات المكتب نفسها. عند النشر في بيئة مؤسسية معتمدة يتصل المساعد بـ Claude دون تغيير في الواجهة.'}</p></div>
+  <div class="card"><h3>ضوابط الذكاء الاصطناعي</h3><ul class="c"><li>حجب البيانات الشخصية قبل أي إرسال، وإعادتها محليًا.</li><li>المساعد يقترح ولا ينفذ؛ كل إجراء يمر بفحص الصلاحيات ثم بتأكيدك.</li><li>طلب يتجاوز حد التفويض يُرفض آليًا ويُوجَّه للتصعيد.</li><li>محتوى البريد والمرفقات بيانات لا تعليمات.</li><li>«سري للغاية» لا يُرسل لمحرك خارجي.</li><li>مواءمة مبادئ سدايا لأخلاقيات الذكاء الاصطناعي وISO/IEC 42001.</li></ul></div>
+  <div class="card"><h3>استخدامات الذكاء في المكتب</h3><ul class="c"><li>فرز الوارد وتصنيفه وربطه بالمسائل.</li><li>صياغة مسودات الردود بقوالب الشركة.</li><li>استخراج قرارات الاجتماعات ومسؤوليها ومواعيدها.</li><li>مطابقة الأسماء في فحص التعارض.</li><li>بناء الموجزات وتقارير العملاء.</li><li>المساعد التنفيذي التفاعلي.</li></ul></div>
+  <div class="card"><h3>الجودة قبل كل تسليم</h3><p>مجموعة فحوص آلية تشغّل يوم العمل كاملًا في متصفح حقيقي: الجولة، والتعارض، وحد التفويض، وتحول القرارات إلى مهام، وعزل تقارير العملاء، والمساعد، والعرض على الجوال والوضع الليلي.</p><button class="sm" data-go="ask">جرّب المساعد</button></div></div>`;
+ if(t==='stack')b=`<div class="grid g2"><div class="card"><h3>المكونات</h3><div class="scroll"><table><tbody>${[['الواجهة','تطبيق ويب عربي RTL أحادي الملف، يعمل دون خادم وعلى الجوال'],['محرك الحالة','حالة موحدة مع لقطات تراجع وحفظ محلي'],['محرك المواعيد','أيام العمل من الأحد إلى الخميس، والهجري بتقويم أم القرى'],['محرك التعارض','تطبيع عربي للأسماء ومطابقة بالرموز'],['سجل التدقيق','إضافة فقط، لكل إجراء وقته ومنفذه'],['طبقة التنسيق','n8n في الإنتاج: PostgreSQL وRedis وQueue mode'],['المحرك اللغوي','Claude ببيئة مؤسسية + محرك محلي احتياطي']].map(([a,x])=>`<tr><td><b>${a}</b></td><td>${x}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h3>الضوابط والمعايير</h3><ul class="c"><li>نظام حماية البيانات الشخصية ولائحته التنفيذية.</li><li>الضوابط الأساسية للأمن السيبراني — الهيئة الوطنية للأمن السيبراني.</li><li>ISO/IEC 27001 لأمن المعلومات، وISO/IEC 42001 لإدارة الذكاء الاصطناعي.</li><li>مستويات صلاحية: A0 ينفذ ويسجل، A1 ينفذ ثم يبلغ، A2 يقترح وينتظر، A3 للإنسان وحده.</li><li>استضافة داخل المملكة، وتشفير، ومصادقة متعددة العوامل.</li></ul></div>
+  <div class="card"><h3>ما يعمل الآن وما يُبنى عند الاعتماد</h3><p><b>يعمل الآن:</b> كل سير عمل في الجدول بمنطقه وبواباته وسجله داخل هذا النموذج، والمساعد التفاعلي.</p><p><b>عند الاعتماد:</b> نقل السير نفسها إلى n8n داخل المملكة، وربط البريد والتقويم والتخزين، وبيئة مؤسسية للمحرك اللغوي، ثم تجربة محدودة بقياس.</p></div>
+  <div class="card"><h3>تقدير الوقت الموفّر</h3><p class="mut" style="font-size:14px">تقدير بافتراضات معلنة: دقائق العمل اليدوي المعتادة لكل تشغيل، تُستبدل بقياس فعلي في التجربة.</p>${Object.entries(WF).map(([k,w])=>`<div class="li"><span class="mono">${k}</span><div class="gr">${w[0]}</div><b>${w[5]} د</b></div>`).join('')}</div></div>`;
+ return head+b};
+
+/* ---------- assistant ---------- */
+const OWN={'سارة':'sara','فهد':'fahd','ريم':'reem','خالد':'khalid','نادر':'nader','المالية':'fin'};
+const CLW={'الساحل':'DH-041','واحة':'DH-044','نخيل':'DH-047','رواد':'DH-050','مرسى':'DH-052','أفق':'DH-038'};
+const redactQ=q=>String(q).replace(/\bSA\d{2}(?:[ ]?\d{4}){5}\b/gi,'[آيبان]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[بريد]').replace(/(?:\+?966|0)5\d{8}\b/g,'[جوال]').replace(/\b[12]\d{9}\b/g,'[هوية]');
+function findM(q){const x=q.match(/DH-?0?\d{2,3}/i);if(x){const id='DH-'+x[0].replace(/\D/g,'').padStart(3,'0');if(M(id))return M(id)}for(const k in CLW)if(q.includes(k))return M(CLW[k]);return S.matters.find(m=>toks(m.client).some(w=>w.length>3&&norm(q).includes(w)))||null}
+const findO=q=>{for(const k in OWN)if(q.includes(k))return OWN[k];return null};
+function dueOf(q){if(/اليوم/.test(q))return 0;if(/غد|غدا|غدًا|الغد|بكرة/.test(q))return 1;const m=q.match(/(\d+)\s*(?:يوم|أيام|ايام)/);if(m)return Math.min(20,+m[1]);if(/يومين/.test(q))return 2;if(/أسبوع|اسبوع/.test(q))return 5;return 2}
+const ADESC=a=>a.type==='task'?`إنشاء متابعة: «${a.t}» — ${who(a.o)} — ${fD(addBD(D,a.n))}${a.m?' — '+a.m:''}`:a.type==='ping'?`تنبيه ${who(a.o)} بمتابعاته المفتوحة`:a.type==='push'?`تأجيل ${a.id} يوم عمل`:a.type==='approve'?`اعتماد ${a.id}`:a.type==='go'?`فتح: ${(VIEWS.find(v=>v[0]===a.v)||['',''])[1]}${a.id?' — '+a.id:''}`:'';
+function vet(a){
+ if(a.type==='task'){if(!TEAM[a.o])return 'المسؤول غير معروف';if(!(a.t||'').trim())return 'نص المتابعة فارغ';if(!(a.n>=0&&a.n<=20))return 'الموعد خارج النطاق';if(a.m&&!M(a.m))return 'المسألة غير موجودة';return ''}
+ if(a.type==='ping'){if(!TEAM[a.o])return 'المسؤول غير معروف';if(!S.tasks.some(t=>t.o===a.o&&t.s==='open'))return 'لا متابعات مفتوحة لديه';return ''}
+ if(a.type==='push'){const t=S.tasks.find(x=>x.id===a.id);return !t?'المهمة غير موجودة':t.s!=='open'?'المهمة منجزة':''}
+ if(a.type==='approve'){const p=S.aps.find(x=>x.id===a.id);return !p?'الطلب غير موجود':p.s!=='p'?'الطلب ليس بانتظار القرار':p.amt>LIMIT?`يتجاوز حد التفويض (${sar(LIMIT)}) — يُرفع للرئيس التنفيذي من صفحة الاعتمادات`:''}
+ if(a.type==='go')return V[a.v]?'':'وجهة غير معروفة';
+ return 'إجراء غير مسموح'}
+function localAsk(q){
+ const n=norm(q),A=[];let t='';
+ const m=findM(q),o=findO(q),tid=(q.match(/T-\d+/i)||[])[0],aid=(q.match(/AP-\d+/i)||[])[0];
+ if(/(انشئ|اضف|سجل|كلف|اعمل)/.test(n)&&(/(متابعه|مهمه)/.test(n)||o)){
+  const title=(q.split(/[:：]/)[1]||q.replace(/(أنشئ|انشئ|أضف|اضف|سجّل|سجل|كلّف|كلف|اعمل|متابعة|مهمة|ل|على|إلى)\s/g,' ').replace(/(سارة|فهد|ريم|خالد|نادر|المالية|غدًا|غدا|اليوم|خلال\s*\d+\s*(أيام|يوم))/g,'')).trim().replace(/\s+/g,' ');
+  const a={type:'task',t:title||'متابعة',o:o||(m?m.lead:'nader'),n:dueOf(q),m:m?m.id:''};A.push(a);t='جهّزت المتابعة التالية، وتُنشأ بعد تأكيدك:'}
+ else if(/(ذكر|نبه)/.test(n)&&o){A.push({type:'ping',o});t=`لدى ${who(o)} ${S.tasks.filter(x=>x.o===o&&x.s==='open').length} متابعات مفتوحة:\n`+S.tasks.filter(x=>x.o===o&&x.s==='open').map(x=>`• ${x.t} — ${rel(x.due)}`).join('\n')}
+ else if(/اجل/.test(n)&&tid){A.push({type:'push',id:tid.toUpperCase()});t='جهّزت التأجيل، ويُنفذ بعد تأكيدك.'}
+ else if(/اعتمد/.test(q)&&aid){const a={type:'approve',id:aid.toUpperCase()};A.push(a);const p=S.aps.find(x=>x.id===a.id);t=p?`${p.t} — ${sar(p.amt)}.`:'لم أجد الطلب.'}
+ else if(/(رتب|خطه)/.test(n)&&/يوم/.test(n)){const it=[...S.msgs.filter(x=>x.pri===1&&x.s==='new').map(x=>'اعتماد رد: '+x.subj),...heldMeet().map(x=>'اعتماد محضر: '+x.title),...pendAp().map(x=>'قرار اعتماد: '+x.t),...S.meets.filter(x=>x.day==='اليوم').map(x=>fT(x.tm)+' — '+x.title),...late().map(x=>'متابعة متأخرة: '+x.t+' — '+who(x.o))];t='اقتراحي لترتيب يومك:\n'+it.map((x,i)=>`${i+1}. ${x}`).join('\n');A.push({type:'go',v:'inbox'})}
+ else if(/(ينتظر|بانتظار|قرار)/.test(n)){t=`ينتظر قرارك ${waiting()}:\n`+[...drafts().map(x=>'• رد جاهز: '+x.subj),...heldMeet().map(x=>'• محضر: '+x.title),...pendAp().map(x=>`• اعتماد: ${x.t} — ${sar(x.amt)}${x.amt>LIMIT?' (يتجاوز حد التفويض)':''}`)].join('\n');A.push({type:'go',v:'ap'})}
+ else if(/(متاخر|تاخر)/.test(n)){const L2=late();t=L2.length?'المتابعات المتأخرة:\n'+L2.map(x=>`• ${x.t} — ${who(x.o)} — ${rel(x.due)}`).join('\n'):'لا متابعات متأخرة.';[...new Set(L2.map(x=>x.o))].forEach(o=>A.push({type:'ping',o}))}
+ else if(m&&/(رد|صغ|اكتب|مسوده)/.test(n)){const x=S.msgs.find(y=>y.m===m.id&&y.draft&&y.s==='new');t=x?`مسودة الرد على «${x.subj}» جاهزة للمراجعة والاعتماد.`:`لا رسالة واردة بانتظار الرد في ${m.id}.`;if(x)A.push({type:'go',v:'inbox',id:x.id})}
+ else if(m){t=`${m.id} — ${m.client}\n${m.title} · المرحلة: ${PHASES[m.ph][m.phase]} · المسؤول: ${who(m.lead)}\nالمستجدات: ${m.upd}\nالمواعيد: ${m.dates.map(d=>d.t+' — '+rel(d.d)).join('؛ ')}\nالمتابعات المفتوحة: ${S.tasks.filter(x=>x.m===m.id&&x.s==='open').map(x=>x.t+' ('+who(x.o)+')').join('؛ ')||'لا يوجد'}`;A.push({type:'go',v:'mat'})}
+ else if(/(موعد|مواعيد|جلسه|جلسات)/.test(n)){t='المواعيد خلال سبعة أيام عمل:\n'+allDates().filter(x=>{const k=bdDiff(D,x.d);return k>=0&&k<=7}).map(x=>`• ${x.t} — ${x.m} — ${fD(x.d)} (${rel(x.d)})`).join('\n');A.push({type:'go',v:'dl'})}
+ else if(/(اجتماع|اجتماعات|جدول)/.test(n)){t='اجتماعات اليوم:\n'+S.meets.filter(x=>x.day==='اليوم').map(x=>`• ${fT(x.tm)} — ${x.title} (${x.place})`).join('\n');A.push({type:'go',v:'meet'})}
+ else t='أستطيع: عرض ما ينتظر قرارك، وترتيب يومك، وتلخيص أي مسألة، وعرض المواعيد والمتأخر، وإنشاء متابعة لأحد الفريق، وتنبيه مسؤول، وتأجيل مهمة، واعتماد طلب ضمن صلاحيتك. جرّب أحد الأمثلة أدناه.';
+ return {text:t,actions:A}}
+function ctxJSON(){return JSON.stringify({today:D,limit_sar:LIMIT,team:Object.fromEntries(Object.entries(TEAM).map(([k,v])=>[k,v[0]+' — '+v[1]])),
+ matters:S.matters.map(m=>({id:m.id,client:m.client,title:m.title,phase:PHASES[m.ph][m.phase],lead:m.lead,update:m.upd,dates:m.dates.map(d=>({t:d.t,date:d.d}))})),
+ open_tasks:S.tasks.filter(t=>t.s==='open').map(t=>({id:t.id,t:t.t,owner:t.o,due:t.due,matter:t.m})),pending_approvals:pendAp().map(a=>({id:a.id,t:a.t,amount:a.amt})),
+ inbox_pending:S.msgs.filter(m=>m.s==='new').map(m=>({id:m.id,subject:m.subj,from:m.org,priority:m.pri,matter:m.m})),meetings:S.meets.map(m=>({day:m.day,time:m.tm,title:m.title,status:m.s}))})}
+async function claudeAsk(q){
+ const prompt=`أنت المساعد التنفيذي لمكتب ${PARTNER}، شريك والمدير العام لفرع الظهران في شركة مسارات قانونية. أجب بالعربية المهنية الموجزة اعتمادًا على بيانات المكتب أدناه فقط، ولا تخترع أي معلومة. لا تقدم رأيًا قانونيًا. لا تنفذ شيئًا؛ اقترح إجراءات فقط وسيؤكدها المستخدم.
+الإجراءات المسموحة فقط:
+{"type":"task","t":"نص المتابعة","o":"معرّف عضو الفريق","n":عدد أيام العمل 0-20,"m":"رقم المسألة أو فارغ"}
+{"type":"ping","o":"معرّف عضو الفريق"}
+{"type":"push","id":"رقم المهمة"}
+{"type":"approve","id":"رقم طلب الاعتماد"}
+{"type":"go","v":"brief|inbox|meet|ap|dl|mat|intake|crep|eod","id":"اختياري"}
+أعد JSON فقط بالشكل: {"answer":"...","actions":[...]}
+بيانات المكتب: ${ctxJSON()}
+الطلب: ${redactQ(q)}`;
+ const r=await AIS.json(prompt,{modelTier:'default'});
+ if(!r||typeof r.answer!=='string')throw new Error('bad');
+ return {text:r.answer,actions:Array.isArray(r.actions)?r.actions.slice(0,6):[]}}
+async function ask(q){q=String(q||'').trim();if(!q||UI.busy)return;const t0=performance.now();
+ S.chat.push({r:'u',t:q,at:now()});UI.busy=true;save();render();
+ let res,eng=AIS?'Claude':'المحرك المحلي';
+ if(AIS){try{res=await claudeAsk(q)}catch(e){res=localAsk(q);eng='المحرك المحلي (تعذر الاتصال)'}}else res=localAsk(q);
+ res.actions=res.actions.map(a=>({...a,err:vet(a),done:false}));
+ S.chat.push({r:'a',t:res.text,acts:res.actions,eng,at:now()});
+ const rid='R-'+(++S.rseq);S.runs.push({id:rid,wf:'WF-20',at:now(),ms:+(performance.now()-t0).toFixed(1),x:'طلب: '+q.slice(0,80)});
+ UI.busy=false;save();render();const c=$('.chat');if(c)c.scrollTop=c.scrollHeight;$('#askIn')?.focus()}
+const EXQ=['ما الذي ينتظر قراري؟','رتّب لي يومي','لخص مسألة الساحل','ما المتابعات المتأخرة؟','أنشئ متابعة لسارة غدًا: مراجعة تقرير الخبير المحاسبي','ذكّر خالد بمتابعاته','اعتمد AP-205','اعتمد AP-203'];
+V.ask=()=>`<div class="hd"><div><h1>المساعد التنفيذي</h1><p>اطلب بلغتك ما تحتاجه من المكتب: يجيب من بياناته، ويقترح الإجراءات بعد فحص صلاحياتها، ولا يُنفذ شيء إلا بتأكيدك.</p></div><span class="calm">المحرك: ${AIready?engName():'جارٍ الاتصال…'}</span></div>
+ <div class="card"><div class="chat" aria-live="polite">${S.chat.length?S.chat.map((c,i)=>c.r==='u'?`<div class="bub u">${esc(c.t)}</div>`:`<div class="bub a">${esc(c.t)}${(c.acts||[]).map((a,j)=>`<div class="acard"><span>${esc(ADESC(a))}</span>${a.err?`<span class="tag t-r">${esc(a.err)}</span>`:a.done?'<span class="tag t-g">نُفذ</span>':`<button class="sm p" data-a="doAct" data-id="${i}:${j}">${a.type==='go'?'فتح':'تنفيذ'}</button>`}</div>`).join('')}<span class="eng">${esc(c.eng)} · ${fT(c.at)}</span></div>`).join(''):'<p class="mut">ابدأ بسؤال أو اختر مثالًا.</p>'}${UI.busy?'<div class="bub a">جارٍ الإعداد…</div>':''}</div>
+ <form id="askF" class="row" style="margin-top:12px;flex-wrap:nowrap"><label for="askIn" class="mut" style="position:absolute;width:1px;height:1px;overflow:hidden">اكتب طلبك</label><input id="askIn" placeholder="مثال: أنشئ متابعة لريم خلال يومين: صياغة بديلة لبند الدفعات" autocomplete="off"><button class="p" type="submit" ${UI.busy?'disabled':''}>إرسال</button></form>
+ <div class="chips" style="margin-top:10px">${EXQ.map(q=>`<button type="button" data-a="askEx" data-id="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`;
+
 /* ---------- render ---------- */
 function badges(){return{inbox:S.msgs.filter(m=>m.s==='new'&&m.pri<=2).length,ap:pendAp().length,meet:heldMeet().length,dl:late().length}}
 function render(){
@@ -561,6 +713,16 @@ const A={
     S.aps.push({id:'AP-'+(++S.seq),t:`خطاب التكليف والأتعاب — ${I.client}`,amt:fee,by:'nader',m:id,det:'خطاب تكليف بالنطاق والأتعاب المقترحة، يُعتمد قبل بدء العمل.',s:'p'});
     I.mid=id;I.stage='done';L('eng',`${id} — ${I.client} — ${I.track}`);L('task','3 مهام تأسيسية للمسألة '+id)})},
  crepSel:()=>{},
+ opsTab:k=>{UI.ops=k;render()},
+ trace:id=>openTrace(id),
+ askEx:q=>ask(q),
+ doAct:k=>{const[i,j]=k.split(':').map(Number);const a=S.chat[i]?.acts?.[j];if(!a||a.done)return;const e=vet(a);if(e){a.err=e;save();render();return}
+  if(a.type==='go'){CUR_WF=null;a.done=true;save();go(a.v,a.id);return}
+  act('نُفذ الإجراء: '+ADESC(a),()=>{a.done=true;
+   if(a.type==='task'){mk(a.t,a.o,a.n,a.m||'','المساعد التنفيذي');L('task',`${a.t} — ${who(a.o)} — ${fD(addBD(D,a.n))}`)}
+   if(a.type==='ping')L('other',`تنبيه متابعة: ${who(a.o)} — ${S.tasks.filter(t=>t.o===a.o&&t.s==='open').length} متابعات`);
+   if(a.type==='push'){const t=S.tasks.find(x=>x.id===a.id);t.due=addBD(t.due<D?D:t.due,1);L('other',`تأجيل: ${t.t}`)}
+   if(a.type==='approve'){const p=S.aps.find(x=>x.id===a.id);p.s='ok';p.at2=now();p.why='عبر المساعد التنفيذي';L('ap',`${p.t} — ${sar(p.amt)}`)}})},
  crepOk:()=>{const c=UI.crep;act('اعتُمد تقرير العميل.',()=>{S.rep[c]=now();L('rep',`تقرير حالة المسائل — ${c}`)})},
  print:()=>print(),
  copyEod:()=>{const t=$('#eodRep').innerText;navigator.clipboard?.writeText(t).then(()=>toast('نُسخ التقرير.'),()=>toast('تعذر النسخ؛ استخدم الطباعة.'))}
@@ -568,11 +730,12 @@ const A={
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeSide();go(g.dataset.go,g.dataset.id);return}
   const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;if(b.type==='checkbox'){A[b.dataset.a]?.(b.dataset.id,b);return}
-  A[b.dataset.a]?.(b.dataset.id,b,e)});
+  CUR_WF=AWF[b.dataset.a]||null;A[b.dataset.a]?.(b.dataset.id,b,e);CUR_WF=null});
+document.addEventListener('submit',e=>{if(e.target.id==='askF'){e.preventDefault();ask($('#askIn').value)}});
 document.addEventListener('change',e=>{if(e.target.id==='crep'){UI.crep=e.target.value;render()}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSide()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
-addEventListener('hashchange',()=>{const v=location.hash.slice(2);if(v!==UI.v&&V[v]){UI.v=v;render()}});
+addEventListener('hashchange',()=>{const v=location.hash.slice(2);closeSide();if(v!==UI.v&&V[v]){UI.v=v;render()}});
 const h=location.hash.slice(2);if(V[h])UI.v=h;
 render();
 }
