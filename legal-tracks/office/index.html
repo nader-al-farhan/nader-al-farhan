@@ -178,6 +178,7 @@ td{border-bottom:1px solid var(--line);padding:11px 8px;vertical-align:top}
 .dec{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.dec input{grid-column:1/-1}
 }
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--sub);font-size:13px}.stack td:empty{display:none}}
+@media(max-width:600px){.tour{padding:12px 14px;bottom:8px;inset-inline-end:8px;width:calc(100vw - 16px)}.tour p{font-size:14px;margin:2px 0}.tour h3{font-size:15.5px}.tour .dots{margin:6px 0}#toast{bottom:auto;top:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{aside,.top,.mnav,.tour,#toast,.np{display:none!important}.app{display:block}.view{padding:0}.rep{box-shadow:none;border:0}body{background:#fff}}
 </style>
@@ -638,14 +639,14 @@ async function ask(q){q=String(q||'').trim();if(!q||UI.busy)return;const t0=perf
 const EXQ=['ما الذي ينتظر قراري؟','رتّب لي يومي','لخص مسألة الساحل','ما المتابعات المتأخرة؟','أنشئ متابعة لسارة غدًا: مراجعة تقرير الخبير المحاسبي','ذكّر خالد بمتابعاته','اعتمد AP-205','اعتمد AP-203'];
 V.ask=()=>`<div class="hd"><div><h1>المساعد التنفيذي</h1><p>اطلب بلغتك ما تحتاجه من المكتب: يجيب من بياناته، ويقترح الإجراءات بعد فحص صلاحياتها، ولا يُنفذ شيء إلا بتأكيدك.</p></div><span class="calm">المحرك: ${AIready?engName():'جارٍ الاتصال…'}</span></div>
  <div class="card"><div class="chat" aria-live="polite">${S.chat.length?S.chat.map((c,i)=>c.r==='u'?`<div class="bub u">${esc(c.t)}</div>`:`<div class="bub a">${esc(c.t)}${(c.acts||[]).map((a,j)=>`<div class="acard"><span>${esc(ADESC(a))}</span>${a.err?`<span class="tag t-r">${esc(a.err)}</span>`:a.done?'<span class="tag t-g">نُفذ</span>':`<button class="sm p" data-a="doAct" data-id="${i}:${j}">${a.type==='go'?'فتح':'تنفيذ'}</button>`}</div>`).join('')}<span class="eng">${esc(c.eng)} · ${fT(c.at)}</span></div>`).join(''):'<p class="mut">ابدأ بسؤال أو اختر مثالًا.</p>'}${UI.busy?'<div class="bub a">جارٍ الإعداد…</div>':''}</div>
- <form id="askF" class="row" style="margin-top:12px;flex-wrap:nowrap"><label for="askIn" class="mut" style="position:absolute;width:1px;height:1px;overflow:hidden">اكتب طلبك</label><input id="askIn" placeholder="مثال: أنشئ متابعة لريم خلال يومين: صياغة بديلة لبند الدفعات" autocomplete="off"><button class="p" type="submit" ${UI.busy?'disabled':''}>إرسال</button></form>
+ <div id="askF" class="row" style="margin-top:12px;flex-wrap:nowrap"><label for="askIn" class="mut" style="position:absolute;width:1px;height:1px;overflow:hidden">اكتب طلبك</label><input id="askIn" placeholder="مثال: أنشئ متابعة لريم خلال يومين: صياغة بديلة لبند الدفعات" autocomplete="off"><button class="p" type="button" data-a="askSend" ${UI.busy?'disabled':''}>إرسال</button></div>
  <div class="chips" style="margin-top:10px">${EXQ.map(q=>`<button type="button" data-a="askEx" data-id="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`;
 
 /* ---------- render ---------- */
 function badges(){return{inbox:S.msgs.filter(m=>m.s==='new'&&m.pri<=2).length,ap:pendAp().length,meet:heldMeet().length,dl:late().length}}
 function render(){
   const b=badges();
-  const nav=VIEWS.map(([k,l])=>`<a href="#/${k}" class="${UI.v===k?'on':''}" ${UI.v===k?'aria-current="page"':''}>${l}${b[k]?`<em class="${k==='dl'||k==='inbox'?'hot':''}">${b[k]}</em>`:''}</a>`).join('');
+  const nav=VIEWS.map(([k,l])=>`<a href="#/${k}" data-go="${k}" class="${UI.v===k?'on':''}" ${UI.v===k?'aria-current="page"':''}>${l}${b[k]?`<em class="${k==='dl'||k==='inbox'?'hot':''}">${b[k]}</em>`:''}</a>`).join('');
   $('#nav').innerHTML=nav;$('#mnav').innerHTML=nav;
   $('#today').innerHTML=`<b>${fD(D)}</b> · ${fH(D)} · ${PARTNER} — شريك والمدير العام لفرع الظهران`;
   $('#view').innerHTML=V[UI.v]();
@@ -655,14 +656,15 @@ function render(){
 }
 function go(v,id){if(!V[v])v='brief';UI.v=v;
   if(id){if(v==='inbox')UI.msg=id;if(v==='meet')UI.meet=id;if(v==='dl')UI.dl=id}
-  if(location.hash!=='#/'+v)history.replaceState(null,'','#/'+v);render();scrollTo(0,0);
+  try{if(location.hash!=='#/'+v)history.replaceState(null,'','#/'+v)}catch(e){}render();scrollTo(0,0);
   if(v==='ap'&&id)setTimeout(()=>document.getElementById(id)?.scrollIntoView({block:'center'}),30)}
 function openSide(h){$('#side').innerHTML=h;$('#ov').classList.add('on');$('#side').querySelector('button')?.focus()}
 function closeSide(){$('#ov').classList.remove('on')}
 const mk=(t,o,n,m,src)=>{const id='T-'+(++S.seq);S.tasks.push({id,t,o,due:addBD(D,n),m,src,s:'open',made:1});return id};
 
 const A={
- reset:()=>{if(confirm('إعادة اليوم من بدايته؟ ستُمحى إجراءات هذه الجلسة.')){S=seed();save();UI.intake=null;go('brief')}},
+ reset:()=>openSide(`<h2>إعادة اليوم من بدايته؟</h2><p class="mut" style="margin:10px 0 16px">ستُمحى إجراءات هذه الجلسة ويعود المكتب إلى صباح اليوم.</p><div class="row"><button class="p" data-a="resetYes">نعم، أعد اليوم</button><button data-a="close">إلغاء</button></div>`),
+ resetYes:()=>{closeSide();S=seed();save();UI.intake=null;go('brief');toast('أُعيد اليوم من بدايته.')},
  tourStart:()=>{S.tour={on:true,i:0};save();go('brief')},
  tourGo:()=>{const s=TOUR[S.tour.i];s.go?.();go(s.v)},
  tourNext:()=>{S.tour.i++;save();const s=TOUR[S.tour.i];if(s){s.go?.();go(s.v)}else render()},
@@ -716,6 +718,7 @@ const A={
  opsTab:k=>{UI.ops=k;render()},
  trace:id=>openTrace(id),
  askEx:q=>ask(q),
+ askSend:()=>ask($('#askIn').value),
  doAct:k=>{const[i,j]=k.split(':').map(Number);const a=S.chat[i]?.acts?.[j];if(!a||a.done)return;const e=vet(a);if(e){a.err=e;save();render();return}
   if(a.type==='go'){CUR_WF=null;a.done=true;save();go(a.v,a.id);return}
   act('نُفذ الإجراء: '+ADESC(a),()=>{a.done=true;
@@ -724,14 +727,14 @@ const A={
    if(a.type==='push'){const t=S.tasks.find(x=>x.id===a.id);t.due=addBD(t.due<D?D:t.due,1);L('other',`تأجيل: ${t.t}`)}
    if(a.type==='approve'){const p=S.aps.find(x=>x.id===a.id);p.s='ok';p.at2=now();p.why='عبر المساعد التنفيذي';L('ap',`${p.t} — ${sar(p.amt)}`)}})},
  crepOk:()=>{const c=UI.crep;act('اعتُمد تقرير العميل.',()=>{S.rep[c]=now();L('rep',`تقرير حالة المسائل — ${c}`)})},
- print:()=>print(),
- copyEod:()=>{const t=$('#eodRep').innerText;navigator.clipboard?.writeText(t).then(()=>toast('نُسخ التقرير.'),()=>toast('تعذر النسخ؛ استخدم الطباعة.'))}
+ print:()=>{try{print()}catch(e){}toast('إن لم تظهر نافذة الطباعة هنا فافتح الملف في المتصفح مباشرة.')},
+ copyEod:()=>{const el=$('#eodRep'),t=el.innerText;const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const g=getSelection();g.removeAllRanges();g.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?'نُسخ التقرير.':'حُدد نص التقرير؛ انسخه بالضغط المطوّل أو Ctrl+C.')};try{navigator.clipboard.writeText(t).then(()=>toast('نُسخ التقرير.'),sel)}catch(e){sel()}}
 };
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeSide();go(g.dataset.go,g.dataset.id);return}
   const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;if(b.type==='checkbox'){A[b.dataset.a]?.(b.dataset.id,b);return}
   CUR_WF=AWF[b.dataset.a]||null;A[b.dataset.a]?.(b.dataset.id,b,e);CUR_WF=null});
-document.addEventListener('submit',e=>{if(e.target.id==='askF'){e.preventDefault();ask($('#askIn').value)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='askIn'&&!e.isComposing){e.preventDefault();ask(e.target.value)}});
 document.addEventListener('change',e=>{if(e.target.id==='crep'){UI.crep=e.target.value;render()}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSide()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
